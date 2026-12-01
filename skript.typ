@@ -4,7 +4,7 @@
 // Nur ein Kapitel setzen, z.B. 5 (im Editor deutlich schneller); none = alles.
 // Lange Kapitel sind in Teile gespalten: 5.2 setzt nur Teil 2 von Kapitel 5.
 // Auf der Kommandozeile hat „--input kapitel=5“ (oder 5.2) bzw. „--input kapitel=alle“ Vorrang.
-#let nurKapitel = if "kapitel" in sys.inputs { if sys.inputs.kapitel == "alle" { none } else { sys.inputs.kapitel } } else { 6 }
+#let nurKapitel = if "kapitel" in sys.inputs { if sys.inputs.kapitel == "alle" { none } else { sys.inputs.kapitel } } else { 7 }
 
 // imports
   #import "@preview/ctheorems:2.0.0": *
@@ -3039,6 +3039,7 @@
 ]<rechnenMaechtigkeit>
 
 == Endliche Mengen
+<KardinalitätEndlich>
 
 #skript[
   Wir können nun formal nachbauen, was wir zuvor nur mit Rückgriff auf die Intuition einer „Anzahl von Elementen“ definieren konnten, nämlich die Kardinalität endlicher Mengen.
@@ -3266,55 +3267,95 @@
 <sec:zaehlen>
 
 #skript[
-  In diesem Kapitel geht es darum, die Größe endlicher Mengen zu bestimmen. Einiges davon können wir schon. Wir tragen es zusammen und ergänzen es um ein paar einfache Ergebnisse. Dafür brauchen wir zunächst eine Schreibweise für Produkte absteigender Zahlen.
+  In diesem Kapitel bestimmen wir die Größe endlicher Mengen, zum Beispiel die Anzahl wohlgeformter Klammerausdrücke einer gegebenen Länge. Wir werden nicht mehr übermäßig formal vorgehen wie in @KardinalitätEndlich, insbesondere schalten den gesunden Menschenverstand wieder an. Wir beginnen mit ein paar grundlegenden Ergebnisse. Dafür brauchen wir eine Schreibweise für Produkte absteigender Zahlen.
 ]
 
 #notation[Fakultät und fallende Faktorielle][
-  Für $n, k ∈ ℕ$ ist die *fallende Faktorielle* („$n$ fallend $k$“) das Produkt der $k$ Zahlen von $n$ abwärts:
-  $ n^(underline(k)) := n ⋅ (n-1) ⋅ … ⋅ (n-k+1) = product_(i=0)^(k-1) (n-i). $
-  Die *Fakultät* von $n$ („$n$ Fakultät“) ist $n! := n^(underline(n)) = n ⋅ (n-1) ⋅ … ⋅ 1$.
+  Für $n, k ∈ ℕ$ sei
+  $ n^(underline(k)) := product_(i=0)^(k-1) (n-i) = n ⋅ (n-1) ⋅ … ⋅ (n-k+1), $
+  gelesen „$n$ hoch $k$ fallend“. Der wichtigste Spezialfall ist die *Fakultät*
+   $n! := n^(underline(n)) = n ⋅ (n-1) ⋅ … ⋅ 1$.
 ]
 
-#beispiel[
-  Es gilt $5^(underline(2)) = 5 ⋅ 4 = 20$ und $4! = 4 ⋅ 3 ⋅ 2 ⋅ 1 = 24$. Als leeres Produkt (@leeresProdukt) gilt $n^(underline(0)) = 1$, insbesondere $0! = 1$. Für $k > n$ ist $0$ einer der Faktoren, also $n^(underline(k)) = 0$, zum Beispiel $2^(underline(3)) = 2 ⋅ 1 ⋅ 0 = 0$.
+#uebung[
+  Bestimmen Sie
+  $5^(underline(2))$,
+  $5!$,
+  $2^(underline(5))$,
+  $5^(underline(0))$
+   sowie
+  $0!$
+]
+
+#loesung[
+  Die „normalen“ Fälle sind
+  $ 5^(underline(2)) = 5⋅4 = 20
+    "und" 5! = 5⋅4⋅3⋅2⋅1 = 120 $
+  Gilt $k > n$ so kommt der Faktor 0 im Produkt vor:
+  $ 2^(underline(5)) = 2⋅1⋅0⋅(-1)⋅(-2) = 0. $
+  Ist $k = 0$ so entsteht ein leeres Produkt, daher gilt
+  $ 5^(underline(0)) = 1 "und" 0! = 0^(underline(0)) = 1. $
+]
+
+#definition[Permutation][
+  Sei $A$ eine Menge. Eine Bijektion $f : A → A$ heißt auch *Permutation*.
 ]
 
 #satz[Was wir schon zählen können][
   #set enum(numbering: "(1)")
-  Seien $A$ und $B$ endliche Mengen mit $a := |A|$ und $b := |B|$, und sei $n ∈ ℕ$. Dann gilt:
-  + $|A × B| = a ⋅ b$ und $|A^n| = a^n$.
-  + $|B^A| = b^a$, d.h. es gibt $b^a$ Funktionen von $A$ nach $B$.
-  + $|2^A| = 2^a$.
-  + $|A ∪ B| = a + b - |A ∩ B|$, insbesondere $|A ∪ B| = a + b$, falls $A$ und $B$ disjunkt sind.
-  + Es gibt genau $b^(underline(a))$ Injektionen von $A$ nach $B$.
-  + Es gibt genau $a!$ Bijektionen von $A$ nach $A$. Diese heißen *Permutationen* von $A$.
+  Seien $A$ und $B$ endliche Mengen. In Abhängigkeit von $|A|$ und $|B|$ können wir die Kardinalität folgender Mengen bestimmen.
+  #table(
+    columns: 3,
+    align: (center,left,left),
+    [(1)],[Kartes. Produkt:], [$|A × B| = |A| ⋅ |B|$ und $|A^n| = |A|^n$.],
+    [(2)],[Potenzmenge:],[$|2^A| = 2^a$.],
+    [(3)],[Vereinigung:],[$|A ∪ B| = a + b - |A ∩ B|$],
+    [(4)],[Funktionen:],[$|B^A| = |B|^(|A|)$.],
+    [(5)],[Injektionen:],[$|{f ∈ B^A | f "injektiv"}| = |B|^(underline(|A|))$],
+    [(6)],[Permutationen:],[$|{f ∈ A^A | f "bijektiv"}| = |A|!$]
+  )
+
 ]<zaehlenBisher>
 
-#begründung[
-  / (1)–(4): Siehe @produktgroesse, @tupelanzahl, @funktionenanzahl, @potenzmengengroesse und @kardinalitaeten.
-  / (5): Sei $A = {x_1,…,x_a}$. Wir legen eine Injektion $f : A → B$ fest, indem wir die Funktionswerte nacheinander wählen. Für $f(x_1)$ gibt es $b$ Möglichkeiten. Für $f(x_2)$ ist jedes Element außer $f(x_1)$ erlaubt, das sind $b - 1$ Möglichkeiten. Allgemein ist $f(x_i)$ jedes der $b - (i-1)$ Elemente von $B ∖ {f(x_1),…,f(x_(i-1))}$. Insgesamt sind das $b ⋅ (b-1) ⋅ … ⋅ (b-a+1) = b^(underline(a))$ Möglichkeiten.
-  / (6): Nach @endlichInjSurj ist eine Funktion $A → A$ genau dann bijektiv, wenn sie injektiv ist. Nach (5) gibt es davon $a^(underline(a)) = a!$.
+#beweis[
+  / (1)–(4): Siehe @produktgroesse, @tupelanzahl, @potenzmengengroesse, @kardinalitaeten und @funktionenanzahl.
+  / (5): Sei $A = {x_1,…,x_(|A|)}$. Wir legen eine Injektion $f : A → B$ fest, indem wir nacheinander verschiedene Funktionswerte wählen. Wir wählen also $f(x_1) ∈ B$, dann $f(x₂) ∈ B ∖ {x₁}$, dann $f(x₃) ∈ B ∖ {x₁,x₂}$, usw. Allgemein gibt es für $f(x_i)$ genau $|B| - i + 1$ Möglichkeiten. Insgesamt ergibt das
+        $ |B| ⋅ (|B|-1) ⋅ … ⋅ (|B|-|A|+1) = |B|^(underline(|A|)) "Möglichkeiten." $ 
+        Obiges Argument funktioniert nur für $|A| ≤ |B| + 1$, weil sich sonst eine negative Anzahl von Möglichkeiten ergeben kann. Die Formel stimmt für $|A| > |B|$ trotzdem: Dann liefert sie $0$ und das ist nach dem Schubfachprinzip richtig.
+  / (6): Nach (5) gibt es $|A|^(underline(|A|)) = |A|!$ Injektionen von $A$ nach $A$. Nach @endlichInjSurj sind diese automatisch bijektiv.#qedhere 
 ]
 
-#bemerkung[
-  Für $a > b$ ist $b^(underline(a)) = 0$, es gibt dann also keine Injektion von $A$ nach $B$. Das passt zum Schubfachprinzip (@schubfachFormal).
+#technik[Bijektiver Beweis][
+  / (a): Für zwei Mengen wollen wir $|A| = |B|$ zeigen. Es genügt eine Bijektion $f : A → B$ anzugeben.
+  / (b): Gegeben zwei Zahlen $a,b ∈ ℕ$. Wir wollen $a = b$ zeigen. Wir definieren dazu zwei Mengen $A$ und $B$ für die $|A| = a$ und $|B| = b$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|A| = |B|$ mit (a).
 ]
 
 - Technik
     (a): Gleichmächtigkeit durch Bijektion zeigen
     (b): „Bijektiver Beweis“ Gleichheit von Zahlen durch Kombinatorische Interpretation
-- Technik: Zeigen, dass eine Funktion bijektiv ist, indem man eine Funktion angibt und prüft, dass es sich um die Umkehrfunktion handelt.
-#satz[
-  Seien $f: X → Y$ und $g: Y → X$ Funktionen.
-  Gilt $g ∘ f = id_X$ und $f ∘ g = id_Y$, so sind $f$ und $g$ bijektiv und $f^(-1) = g$.
+#satz[Bijektion durch Angabe der Umkehrung][
+  Seien $f: X → Y$ und $g: Y → X$ Funktionen mit
+  $ g(f(x)) = x "für alle" x ∈ X quad "und" quad f(g(y)) = y "für alle" y ∈ Y. $
+  Dann ist $f$ bijektiv mit $f^(-1) = g$. Insbesondere gilt $|X| = |Y|$.
 ]
 #beweis[
-  Die Identitäten $id_X$ und $id_Y$ sind bijektiv. Wegen $id_X = g ∘ f$ folgt aus @halbeUmkehrungen (1), dass $f$ injektiv ist. Wegen $id_Y = f ∘ g$ folgt aus @halbeUmkehrungen (2), dass $f$ surjektiv ist. Also ist $f$ bijektiv. Nach @umkehrfunktion gibt es die Umkehrfunktion $f^(-1) : Y → X$. Für jedes $y ∈ Y$ gilt
+  Die Voraussetzung besagt $g ∘ f = id_X$ und $f ∘ g = id_Y$. Die Identitäten $id_X$ und $id_Y$ sind bijektiv. Wegen $id_X = g ∘ f$ folgt aus @halbeUmkehrungen (1), dass $f$ injektiv ist. Wegen $id_Y = f ∘ g$ folgt aus @halbeUmkehrungen (2), dass $f$ surjektiv ist. Also ist $f$ bijektiv. Nach @umkehrfunktion gibt es die Umkehrfunktion $f^(-1) : Y → X$. Für jedes $y ∈ Y$ gilt
     $ g(y) = g(f(f^(-1)(y))) = (g ∘ f)(f^(-1)(y)) = f^(-1)(y). $
+  Weil $f$ eine Bijektion von $X$ nach $Y$ ist, gilt nach Definition $|X| = |Y|$.
+]
+
+#technik[Gleichmächtigkeit durch Angabe der Umkehrung][
+  Seien $X$ und $Y$ Mengen. Wir wollen $|X| = |Y|$ zeigen. Wir geben dazu zwei Abbildungsvorschriften $f$ und $g$ an und prüfen:
+  + $f(x) ∈ Y$ für alle $x ∈ X$ und $g(y) ∈ X$ für alle $y ∈ Y$;\
+   es liegen also Funktionen $f : X → Y$ und $g : Y → X$ vor.
+  + $g(f(x)) = x$ für alle $x ∈ X$,
+  + $f(g(y)) = y$ für alle $y ∈ Y$.
 ]
 
 #bemerkung[
-  $g ∘ f = id_X$ genügt nicht. Zum Beispiel ist $f : ℕ → ℕ$, $n ↦ 2n$ sicher nicht bijektiv, aber für $g : ℕ → ℕ, n ↦ ⌊n/2⌋$ gilt $g ∘ f = id_ℕ$.
+  Man braucht alle drei Punkte. Ist zum Beispiel $X = {0,…,5}$ und $Y = {0,…,10}$ und $f$ und $g$ die Vorschriften
+  $ f: x ↦ 2x, quad g : y ↦ ⌊y/2⌋ $
+  so ergeben sich zwar Funktionen $f : X → Y$ und $g : Y → X$ und es gilt $g(f(x)) = x$ für alle $x ∈ X$, aber es gilt trotzdem $|X| ≠ |Y|$.
 ]
 
 
