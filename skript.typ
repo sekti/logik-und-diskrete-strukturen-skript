@@ -3338,13 +3338,13 @@
 #technik[Bijektiver Beweis][
   / (a): Gegeben zwei Anzahlen $x,y ∈ ℕ$. Wir wollen $x = y$ zeigen. Wir definieren dazu zwei Mengen $X$ und $Y$ für die $|X| = x$ und $|Y| = y$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|X| = |Y|$.
   / (b): Um $|X| = |Y|$ zu zeigen konstruieren wir eine Bijektion $f : X → Y$.#footnote[In @sec:cardinality ist das ja sogar die Definition von Gleichmächtigkeit.]
-  / (c): Um eine Bijektion zwischen $X$ und $Y$ finden geben wir zwei Abbildungsvorschriften#footnote[Wir drücken uns hier darum einen Definitionsbereich und Zielbereich anzugeben.] $f$ und $g$ an und prüfen:
+  / (c): Um eine Bijektion zwischen $X$ und $Y$ finden geben wir zwei Funktionen#footnote[Wir drücken uns hier bewusst darum einen Definitionsbereich und Zielbereich anzugeben.] $f$ und $g$ an und prüfen:
         + für alle $x ∈ X$ gilt $f(x) ∈ Y$ und $g(f(x)) = x$ und
         + für alle $y ∈ Y$ gilt $g(y) ∈ X$ und $f(g(y)) = y$.
 ]<bijektiverBeweis>
 
 #beweis[
-  Nur *(c)* braucht eine Begründung. Zur Prüfung von $f(x) ∈ Y$ gehören eigentlich zwei Dinge: Die Vorschrift $f$ muss auf jedes $x ∈ X$ anwendbar sein und dabei ein Element von $Y$ liefern. Das zeigt, dass wir $f$ als Funktion $f : X → Y$ auffassen können. Analog ergibt sich eine Funktion $g : Y → X$. Die übrigen Bedingungen liefern $g ∘ f = id_X$ und $f ∘ g = id_Y$ und @bijektion-durch-umkehrung zeigt dass $f$ bijektiv ist.
+  Nur *(c)* braucht eine Begründung. Zur Prüfung von $f(x) ∈ Y$ gehören eigentlich zwei Dinge: Die Funktion $f$ muss auf jedes $x ∈ X$ anwendbar sein und dabei ein Element von $Y$ liefern. Das zeigt, dass wir $f$ als Funktion $f : X → Y$ auffassen können. #footnote[Genauergesagt betrachten wir die Eischränkung von $f$ auf $X$, das heißt $f|_X : X → Y$ mit $f|_X = {(x,y) ∈ f | x ∈ X}$.] Analog ergibt sich eine Funktion $g : Y → X$. Die übrigen Bedingungen liefern $g ∘ f = id_X$ und $f ∘ g = id_Y$ und @bijektion-durch-umkehrung zeigt dass $f$ bijektiv ist.
 ]
 
 #beispiel(slides: "titel")[Jacken und Gäste][
@@ -3361,20 +3361,33 @@
 == Binomialkoeffizienten
 
 #skript[
-  Wie viele Teilmengen der Größe $k$ hat eine $n$-elementige Menge? Die Antwort darauf sind die Binomialkoeffizienten, die wohl wichtigsten Zahlen der Kombinatorik.
+  Sie kennen Binomialkoeffizienten $binom(n,k)$ mit $n,k ∈ ℕ$ und $k ≤ n$ bereits aus der Schule. Wir beginnen mit einer nützlichen Variante an wo oben eine Menge steht.
 ]
 
-#definition[Menge der $k$-Teilmengen][
-  Sei $A$ eine Menge und $k ∈ ℤ$. Die Menge der *$k$-Teilmengen* von $A$ ist
+#notation[Menge der $k$-elementigen Teilmengen][
+  Sei $A$ eine Menge und $k ∈ ℤ$. Die Menge der $k$-elementigen Teilmengen von $A$ ist
   $ binom(A, k) := {B ⊆ A | |B| = k}. $
 ]<kTeilmengen>
 
-#beispiel[
-  Für $A = {1,2,3,4}$ gilt
-  $ binom(A, 2) = {{1,2},{1,3},{1,4},{2,3},{2,4},{3,4}}. $
-  Auch für andere Werte von $k$ ist die Definition sinnvoll:
-  $ binom(A, 0) = {∅}, quad binom(A, 4) = {A}, quad binom(A, 5) = ∅ quad "und" quad binom(A, -1) = ∅. $
+#uebung[
+  Sei $A = {1,2,3,4}$. Bestimmen Sie folgende Binomialkoeffizienten:
+  + Die "normalen" Fälle $binom(A,1)$ und $binom(A,2)$.
+  + Die Randfälle $binom(A,0)$ und $binom(A,4)$.
+  + Die Sonderfälle $binom(A,23)$ und $binom(A,-1)$.
 ]
+#loesung[
+  + Es gilt
+      $ binom(A, 1) &= {{1},{2},{3},{4}} "und"\
+        binom(A, 2) &= {{1,2},{1,3},{1,4},{2,3},{2,4},{3,4}}. $
+  + Die Randfälle haben je ein Element: $binom(A, 0) = {∅}$ und $binom(A,4) = {A}$.
+  + Die Sonderfälle ergeben leere Mengen: $binom(A, 23) = binom(A, -1) = ∅$.
+]
+
+#beispiel(slides: "titel")[Kompakte Graphdefinition][
+  Ein Graph ist ein Paar $G = (V,E)$ aus einer endlichen nichtleeren Menge $V$ und $E ⊆ binom(V,2)$.
+]
+
+
 
 #satz[Anzahl der $k$-Teilmengen][
   Sei $A$ eine endliche Menge und $k ∈ ℕ$. Dann gilt
@@ -3382,64 +3395,28 @@
 ]<anzahlTeilmengen>
 
 #beweis[
-  Die Idee: Wählt man $k$ Elemente von $A$ nacheinander aus, so gibt es dafür $|A|^(underline(k))$ Möglichkeiten. Jede $k$-Teilmenge entsteht dabei aber in $k!$ verschiedenen Reihenfolgen.
-
-  Genauer zählen wir die Menge $I$ der Injektionen $f : {1,…,k} → A$ auf zwei Weisen (@doppeltesAbzählen). Nach @zaehlenBisher (5) gilt $|I| = |A|^(underline(k))$. Andererseits ist das Bild $f({1,…,k})$ jeder Injektion $f ∈ I$ eine $k$-Teilmenge von $A$. Zu festem $B ∈ binom(A, k)$ sind die Injektionen mit Bild $B$ genau die Bijektionen von ${1,…,k}$ nach $B$. Davon gibt es $k!$, mit derselben Begründung wie in @zaehlenBisher (6). Also gilt $|I| = abs(binom(A, k)) ⋅ k!$. Gleichsetzen und Teilen durch $k!$ liefert die Behauptung.
+  Wir zählen die Anzahl der Folgen $(a₁,a₂,…,a_k)$ von $k$ verschiedenen Elemente aus $A$ auf zwei Weisen ab (@doppeltesAbzählen).
+  + Einerseits sind dies genau die Injektionen von ${1,…,k}$ nach $A$, wovon es $|A|^(underline(k))$ gibt.
+  + Andererseits können wir zunächst die Menge $B ∈ binom(A,k)$ der Elemente festlegen, die in der Folge vorkommen sollen und sie anschließend in eine Reihenfolge bringen, also eine Bijektion von ${1,…,k}$ nach $B$ wählen. Es ergeben sich $|binom(A,k)|⋅k!$ Möglichkeiten.
+  Umstellen von $|A|^(underline(k)) = |binom(A,k)|⋅k!$ ergibt die Behauptung.
 ]
 
 #notation[Binomialkoeffizient][
   Für $n ∈ ℕ$ und $k ∈ ℤ$ ist der *Binomialkoeffizient* „$n$ über $k$“ (englisch „$n$ choose $k$“)
   $ binom(n, k) := cases(
-    (n^(underline(k)))/(k!) & "falls" k ≥ 0,
-    0 & "falls" k < 0.
+    (n^(underline(k)))/(k!) = (n!)/(k! ⋅ (n-k)!) & "falls" 0 ≤ k ≤ n,
+    0 & "sonst".
   ) $
-  Für $0 ≤ k ≤ n$ gilt wegen $n! = n^(underline(k)) ⋅ (n-k)!$ auch
-  $ binom(n, k) = (n!)/(k! ⋅ (n-k)!). $
-  Für $k > n$ enthält $n^(underline(k))$ den Faktor $0$, also gilt $binom(n, k) = 0$.
 ]
 
 #korollar[
   Sei $A$ eine endliche Menge und $k ∈ ℤ$. Dann gilt $abs(binom(A, k)) = binom(|A|, k)$.
 ]<binomZaehlt>
 
-#beweis[
-  Für $k ≥ 0$ folgt das aus @anzahlTeilmengen. Für $k < 0$ sind beide Seiten $0$.
-]
-
 #bemerkung[
-  Die Zahl $binom(n, k)$ ist also die Anzahl der Möglichkeiten, aus $n$ Elementen $k$ auszuwählen, ohne dass es auf die Reihenfolge ankommt. Beispielsweise gibt es beim Lotto „6 aus 49“
+  Die Zahl $binom(n, k)$ ist also die Anzahl der Möglichkeiten, aus $n$ Elementen $k$ auszuwählen, wenn die Reihenfolge egal ist. Beispielsweise gibt es beim Lotto „6 aus 49“
   $ binom(49, 6) = (49 ⋅ 48 ⋅ 47 ⋅ 46 ⋅ 45 ⋅ 44)/(6 ⋅ 5 ⋅ 4 ⋅ 3 ⋅ 2 ⋅ 1) = 13.983.816 $
   mögliche Tipps.
-]
-
-=== Anwendung auf Graphen
-
-#beispiel[Kantenmengen][
-  Für jeden Graphen $G = (V,E)$ gilt ${{v,w} | v,w ∈ V, v ≠ w} = binom(V, 2)$. Die Bedingung an die Kantenmenge schreibt sich also kurz als $E ⊆ binom(V, 2)$.
-]
-
-#korollar[Kantenzahl][
-  Jeder Graph mit $n$ Knoten und $m$ Kanten erfüllt
-  $ m ≤ binom(n, 2) = (n(n-1))/2. $
-  Gleichheit gilt genau für vollständige Graphen.
-]<kantenzahlSchranke>
-
-#beweis[
-  Aus $E ⊆ binom(V, 2)$ folgt $m = |E| ≤ abs(binom(V, 2)) = binom(n, 2) = (n ⋅ (n-1))/(2!)$. Gleichheit gilt genau dann, wenn $E = binom(V, 2)$ ist, also wenn alle möglichen Kanten vorhanden sind.
-]
-
-#korollar[Anzahl der Graphen][
-  Für $n ≥ 1$ gibt es genau $2^binom(n, 2)$ Graphen mit Knotenmenge ${1,…,n}$.
-]<anzahlGraphen>
-
-#beweis[
-  Sei $V := {1,…,n}$. Ein Graph mit Knotenmenge $V$ ist durch seine Kantenmenge $E ⊆ binom(V, 2)$ festgelegt, und jede solche Teilmenge ist erlaubt. Nach @zaehlenBisher (2) ist die gesuchte Anzahl also $|2^binom(V, 2)| = 2^binom(n, 2)$.
-]
-
-#bemerkung[Unbeschriftete Graphen zählen][
-  Viele der Graphen aus @anzahlGraphen sind zueinander isomorph. Für $n = 4$ gibt es $2^6 = 64$ Graphen mit Knotenmenge ${1,2,3,4}$, aber nur $11$ unbeschriftete Graphen mit $4$ Knoten (siehe @unbeschriftet). Drei davon, nämlich die mit drei Kanten, haben wir in @uebVierKnoten gefunden. Unbeschriftete Graphen zu zählen ist viel schwieriger, eine einfache Formel dafür gibt es nicht.
-
-  Eine untere Schranke ist aber leicht: Benennt man die Knoten eines Graphen mit Knotenmenge ${1,…,n}$ durch eine Permutation von ${1,…,n}$ um, so erhält man einen isomorphen Graphen mit derselben Knotenmenge. Umgekehrt entsteht jeder isomorphe Graph mit dieser Knotenmenge auf diese Weise. Jede Äquivalenzklasse enthält also höchstens $n!$ Graphen mit Knotenmenge ${1,…,n}$. Daher gibt es mindestens $2^binom(n, 2) slash n!$ unbeschriftete Graphen mit $n$ Knoten.
 ]
 
 === Rechenregeln
@@ -3450,13 +3427,12 @@
 ]<binomSymmetrie>
 
 #beweis[
-  Sei $A := {1,…,n}$. Nach @binomZaehlt genügt es, $abs(binom(A, k)) = abs(binom(A, n-k))$ zu zeigen. Wir verwenden @bijektiverBeweis mit den Abbildungsvorschriften
-  $ f(B) := A ∖ B quad "und" quad g(C) := A ∖ C. $
-  Für $B ∈ binom(A, k)$ gilt $|A ∖ B| = n - k$, also $f(B) ∈ binom(A, n-k)$, und $g(f(B)) = A ∖ (A ∖ B) = B$. Genauso gilt für $C ∈ binom(A, n-k)$, dass $g(C) ∈ binom(A, k)$ und $f(g(C)) = C$.
-]
-
-#bemerkung[
-  Für $0 ≤ k ≤ n$ sieht man die Symmetrie auch direkt an der Formel $binom(n, k) = (n!)/(k! ⋅ (n-k)!)$. Der bijektive Beweis erklärt aber, _warum_ sie gilt: Eine $k$-Teilmenge auszuwählen ist dasselbe, wie die $n-k$ übrigen Elemente auszuwählen.
+  Man kann das leicht durch Rechnen prüfen, aber wir nutzen die Gelegenheit um einen bijektiven Beweis zu führen.
+  Sei dazu $A := {1,…,n}$. Mit
+  $ 𝒳 := binom(A,k) "und" 𝒴 := binom(A,n-k) "folgt" |𝒳| = binom(n,k) "und" |𝒴| = binom(n,n-k). $
+  Es genügt also eine Bijektion zwischen $𝒳$ und $𝒴$ anzugeben. Hier drängt sich die Komplementbildung $B ↦ B^C$ bezüglich $A$ auf. Formal nehmen wir diese Vorschrift sowohl für $f$ als auch für $g$ her. Gemäß @bijektiverBeweis sind folgende Dinge zu prüfen, die offensichtlich gelten:
+  $ "für alle" X ∈ 𝒳: quad X^C ∈ 𝒴 "sowie" (X^C)^C = X, \
+    "für alle" Y ∈ 𝒴: quad Y^C ∈ 𝒳 "sowie" (Y^C)^C = Y. qedhere $
 ]
 
 #satz[Additionssatz][
@@ -3465,20 +3441,17 @@
 ]<additionssatz>
 
 #beweis[
-  Wir geben zwei Beweise.
-  / Rechnerisch: Für $k < 0$ sind alle drei Terme gleich $0$. Für $k = 0$ lautet die Gleichung $1 = 1 + 0$. Sei also $k ≥ 1$. Wir verwenden $(n-1)^(underline(k)) = (n-1)^(underline(k-1)) ⋅ (n-k)$ und $n^(underline(k)) = n ⋅ (n-1)^(underline(k-1))$:
-    $ binom(n-1, k) + binom(n-1, k-1)
-      &= ((n-1)^(underline(k)))/(k!) + ((n-1)^(underline(k-1)))/((k-1)!) \
-      &= ((n-1)^(underline(k-1)) ⋅ (n-k))/(k!) + ((n-1)^(underline(k-1)) ⋅ k)/(k!) \
-      &= (n ⋅ (n-1)^(underline(k-1)))/(k!) = (n^(underline(k)))/(k!) = binom(n, k). $
-  / Kombinatorisch: Sei $A := {1,…,n}$ und $A' := {1,…,n-1}$. Wir zerlegen $binom(A, k)$ in die disjunkten Mengen
-    $ X_0 := {B ∈ binom(A, k) | n ∉ B} quad "und" quad X_1 := {B ∈ binom(A, k) | n ∈ B}. $
-    Es gilt $X_0 = binom(A', k)$, also $|X_0| = binom(n-1, k)$. Die Vorschriften $f(B) := B ∖ {n}$ und $g(C) := C ∪ {n}$ liefern eine Bijektion zwischen $X_1$ und $binom(A', k-1)$, also gilt $|X_1| = binom(n-1, k-1)$. Mit @zaehlenBisher (3) folgt
-    $ binom(n, k) = abs(binom(A, k)) = |X_0| + |X_1| = binom(n-1, k) + binom(n-1, k-1). qedhere $
+  Ein rechnerischer Beweis ist wieder möglich, aber langweilig. Wir verwenden eine kombinatorische Interpretation (KI). Sei dafür $A$ eine Menge mit $n$ Elementen und $a₀ ∈ A$ beliebig. 
+  $ binom(n,k) &=^("KI") |binom(A,k)| = |{B | B ∈ binom(A,k)}|\
+  &= |{B | B ∈ binom(A,k), a₀ ∈ B} ∪ {B | B ∈ binom(A,k), a₀ ∉ B}|#weil[disjunkt]\
+  &= |{B | B ∈ binom(A,k), a₀ ∈ B}| ∪ |{B | B ∈ binom(A,k), a₀ ∉ B}|\
+  &= |{B' ∪ {a₀} | B' ∈ binom(A ∖ {a₀}, k-1)}| ∪ |{B | B ∈ binom(A ∖ {a₀}, k)}|\
+  &= |binom(A ∖ {a₀}, k-1)| + |binom(A ∖ {a₀}, k)| =^("KI") binom(n-1,k-1) + binom(n-1,k). qedhere
+  $
 ]
 
-#bemerkung[Pascalsches Dreieck][
-  Wir schreiben die Binomialkoeffizienten zeilenweise auf, in Zeile $n$ die Zahlen $binom(n, 0), …, binom(n, n)$. Am Rand steht dann immer $binom(n, 0) = binom(n, n) = 1$. Nach @additionssatz ist jeder andere Eintrag die Summe der beiden schräg darüberstehenden Einträge.
+#bemerkung(slides: 1)[Pascalsches Dreieck][
+  Das Pascalsche Dreieck ist eine geometrische Anordnung der Binomialkoeffienten. In Zeile $n$ stehen die Zahlen $binom(n, 0), …, binom(n, n)$ wie folgt.
   #align(center, grid(
     columns: (1.2em,) * 13,
     row-gutter: 0.6em,
@@ -3494,16 +3467,16 @@
       }
     }
   ))
-  Die Symmetrie aus @binomSymmetrie sieht man als Spiegelsymmetrie des Dreiecks.
 ]
 
 === Der Binomialsatz
 
 #beispiel[Ausmultiplizieren][
-  Multipliziert man $(x+y)^3 = (x+y) ⋅ (x+y) ⋅ (x+y)$ aus, so wählt man aus jedem der drei Faktoren einen Summanden und bildet das Produkt. Die Summe über alle $2^3 = 8$ Wahlmöglichkeiten ist
-  $ (x+y)^3 &= x x x + x x y + x y x + x y y + y x x + y x y + y y x + y y y \
+  Beim Ausmultipliziert von $(x+y)^3$ erhält man:
+  $ (x+y)^3 &= (x+y) ⋅ (x+y) ⋅ (x+y)\
+    &= x x x + x x y + x y x + x y y + y x x + y x y + y y x + y y y \
     &= x^3 + 3 x^2 y + 3 x y^2 + y^3. $
-  Der Koeffizient $3$ vor $x^2 y$ zählt die Wahlen, bei denen in genau zwei der drei Faktoren $x$ gewählt wird. Das sind $binom(3, 2) = 3$ viele.
+  Man sieht: Weil man aus jeder der drei Klammern entweder $x$ oder $y$ wählen kann, ergeben sich zunächst $8$ Summanden, alle von der Form $x^k y^(k')$ mit $k+k' = 3$. Die letzte Zeile ergibt sich durch zusammenfassen gleicher Terme. Der Koeffizient $3$ vor $x^2 y$ zählt die Wahlen, bei denen in genau zwei der drei Faktoren $x$ gewählt wird. Das sind $binom(3, 2) = 3$ viele. Durch Verallgemeinerung dieses Beispiel erhält man folgenden Satz, dessen formalen Beweis wir weglassen.
 ]
 
 #satz[Binomialsatz][
@@ -3511,108 +3484,79 @@
   $ (x+y)^n = sum_(k=0)^n binom(n, k) x^k y^(n-k). $
 ]<binomialsatz>
 
-#beweis[
-  Wir multiplizieren $(x+y)^n = (x+y) ⋅ … ⋅ (x+y)$ aus. Dabei wählen wir aus jedem der $n$ Faktoren einen der Summanden $x$ oder $y$ und bilden das Produkt der gewählten Summanden. Die Summe dieser Produkte über alle $2^n$ Wahlmöglichkeiten ist $(x+y)^n$.
-
-  Eine Wahl ist festgelegt durch die Menge $K ⊆ {1,…,n}$ der Faktoren, aus denen $x$ gewählt wird. Das zugehörige Produkt ist $x^(|K|) y^(n-|K|)$. Fasst man die Summanden mit gleichem $k = |K|$ zusammen, erhält man mit @binomZaehlt
-  $ (x+y)^n &= sum_(K ⊆ {1,…,n}) x^(|K|) y^(n-|K|) \
-    &= sum_(k=0)^n abs(binom({1,…,n}, k)) ⋅ x^k y^(n-k) = sum_(k=0)^n binom(n, k) x^k y^(n-k). qedhere $
-]
-
 #korollar[Summe der Binomialkoeffizienten][
   Für alle $n ∈ ℕ$ gilt
   $ sum_(k=0)^n binom(n, k) = 2^n. $
 ]<binomSumme>
 
 #beweis[
-  Wir geben zwei Beweise.
-  / Mit dem Binomialsatz: Setze $x = y = 1$ in @binomialsatz.
-  / Kombinatorisch: Sei $A := {1,…,n}$. Jede Teilmenge von $A$ liegt in genau einer der Mengen $binom(A, 0), …, binom(A, n)$. Mit @zaehlenBisher (2) und (3) folgt
-    $ 2^n = |2^A| = sum_(k=0)^n abs(binom(A, k)) = sum_(k=0)^n binom(n, k). qedhere $
+  Man nutze den Binomialsatz mit $x = y = 1$.
+]
+#beweis[alternativ][
+  Erhellender ist es eine kombinatorische Interpretation zu verwenden. Sei dazu $A$ eine Menge der Größe $n$. Dann gilt:
+  $ 2^n = 2^(|A|) = |2^A| = |union.big_(k = 0)^n binom(A,k)| = sum_(k=0)^n |binom(A,k)| = sum_(k=0)^n binom(n,k). qedhere $
 ]
 
 #uebung[
   Sei $n ≥ 1$. Zeigen Sie $sum_(k=0)^n (-1)^k binom(n, k) = 0$. Was bedeutet das für die Teilmengen einer $n$-elementigen Menge?
 ]
 
+/*
 #loesung[
   Mit $x = -1$ und $y = 1$ liefert @binomialsatz
   $ sum_(k=0)^n (-1)^k binom(n, k) = (-1 + 1)^n = 0^n = 0, $
   wobei $n ≥ 1$ benötigt wird. In der Summe werden die Teilmengen gerader Größe positiv und die Teilmengen ungerader Größe negativ gezählt. Es gibt also gleich viele Teilmengen gerader wie ungerader Größe. Mit @binomSumme sind es jeweils $2^(n-1)$.
-]
+]*/
 
-=== Sterne und Striche
+=== Stars and Bars
 
 #beispiel[Bonbons verteilen][
-  Wir verteilen $7$ gleiche Bonbons an $3$ Kinder, wobei ein Kind auch leer ausgehen darf. Eine Verteilung ist ein Tripel $(a_1, a_2, a_3) ∈ ℕ^3$ mit $a_1 + a_2 + a_3 = 7$. Wir notieren sie als Folge von $7$ Sternen (Bonbons) und $2$ Strichen (Grenzen zwischen den Kindern):
-  $ (2, 0, 5) quad arrow.l.r quad ⋆ ⋆ | | ⋆ ⋆ ⋆ ⋆ ⋆ \
-    (3, 3, 1) quad arrow.l.r quad ⋆ ⋆ ⋆ | ⋆ ⋆ ⋆ | ⋆ $
-  Jede Folge aus $7$ Sternen und $2$ Strichen beschreibt genau eine Verteilung. Eine solche Folge hat $9$ Positionen und ist dadurch festgelegt, an welchen $2$ davon Striche stehen. Es gibt also $binom(9, 2) = 36$ Verteilungen.
+  Wieviele Möglichkeiten gibt es $n = 7$ gleiche Bonbons an $k = 3$ Kinder zu verteilen? Gemäß folgendem Satz ist die Antwort $binom(7+3-1,3-1) = binom(9,2) = 36$.
 ]
 
-#satz[Sterne und Striche][
-  Seien $t ∈ ℕ$ und $ℓ ∈ ℕ⁺$. Dann gilt
-  $ |{(a_1, …, a_ℓ) ∈ ℕ^ℓ | a_1 + … + a_ℓ = t}| = binom(t + ℓ - 1, ℓ - 1). $
+#satz[Stars and Bars][
+  Seien $n ∈ ℕ$ und $k ∈ ℕ⁺$. Dann gilt
+  $ |{(a_1, …, a_k) ∈ ℕ^k | a_1 + … + a_k = n}| = binom(n + k - 1, k - 1). $
 ]<sterneStriche>
 
 #beweis[
-  Sei $X$ die Menge der Tupel auf der linken Seite und $Y := binom({1,…,t+ℓ-1}, ℓ-1)$. Wie im Beispiel ordnen wir einem Tupel die Positionen der Striche zu. Vor dem $i$-ten Strich stehen $a_1 + … + a_i$ Sterne und $i - 1$ Striche, er steht also an Position $a_1 + … + a_i + i$. Wir setzen
-  $ f(a_1, …, a_ℓ) := {p_1, …, p_(ℓ-1)} quad "mit" quad p_i := a_1 + … + a_i + i. $
-  Umgekehrt zählen wir bei gegebenen Strichpositionen die Sterne zwischen zwei Strichen. Für $C = {p_1, …, p_(ℓ-1)} ∈ Y$ mit $p_1 < … < p_(ℓ-1)$ sowie $p_0 := 0$ und $p_ℓ := t + ℓ$ setzen wir
-  $ g(C) := (p_1 - p_0 - 1, med p_2 - p_1 - 1, med …, med p_ℓ - p_(ℓ-1) - 1). $
-  Wir prüfen die Bedingungen aus @bijektiverBeweis:
-  + Für $a ∈ X$ gilt $p_i - p_(i-1) = a_i + 1 ≥ 1$, also $p_1 < … < p_(ℓ-1)$. Außerdem gilt $p_1 ≥ 1$ und $p_(ℓ-1) = t - a_ℓ + ℓ - 1 ≤ t + ℓ - 1$. Also ist $f(a) ∈ Y$. Die Formel für $p_i$ liefert auch $p_ℓ = t + ℓ$, daher sind die Einträge von $g(f(a))$ genau $p_i - p_(i-1) - 1 = a_i$.
-  + Für $C ∈ Y$ sind die Einträge von $g(C)$ natürliche Zahlen, weil $p_0 < p_1 < … < p_ℓ$ gilt. Ihre Summe ist $p_ℓ - p_0 - ℓ = t$, also $g(C) ∈ X$. Schließlich ist die $i$-te Teilsumme von $g(C)$ gleich $p_i - p_0 - i = p_i - i$, also gilt $f(g(C)) = C$.#qedhere
+  Sei $W = {❘,⋆}^*$ die Menge der Wörter, die aus Sternen und Strichen bestehen. Wir definieren eine Funktion $f : ℕ^* → W$. Der Funktionswert des Wortes $(a₁,…,a_k)$ entsteht indem für jedes $a_i$ entsprechend viele Sterne notieren und zwischen zwei Folgengliedern einen Strich notieren. Am Beispiel:
+  $ (2, 0, 5, 1, 0) ↦ ⋆ ⋆ ❘ ❘ ⋆ ⋆ ⋆ ⋆ ⋆ ❘ ⋆ ❘. $
+  Wir definieren zudem eine Funktion $g : W → ℕ^*$. Diese nimmt ein Wort $w ∈ W$ her, trennt es anhand der Striche in Teilwörter und zählt die Anzahl der Sterne in jedem Teilwort. Die Anzahlen ergeben die Folge. Am Beispiel:
+  $ ⋆ ⋆ ❘ ❘ ⋆ ⋆ ⋆ ⋆ ⋆ ❘ ⋆ ❘ ↦ (2, 0, 5, 1, 0). $
+  Wir definieren
+  $ X &:= {(a₁,…,a_k) ∈ ℕ^k | a₁ + … + a_k = n},\
+    Y &:= {w ∈ W | w "enthält" n "Sterne und" k-1 "Striche"  }. $
+  Man sieht den Definitionen an:
+  - für $x ∈ X$ gilt $f(x) ∈ Y$ und $(g ∘ f)(x) = x$.
+  - für $y ∈ Y$ gilt $g(y) ∈ X$ und $(f ∘ g)(y) = y$.
+  Somit gilt $|X| = |Y|$ nach @bijektiverBeweis. Die Größe von $Y$ ist $binom(n+k-1,k)$, da jedes $w ∈ Y$ ein Wort der Länge $n+k-1$ ist und durch die Menge der Positionen der $k$ Sterne eindeutig bestimmt ist.
 ]
 
 #uebung[
-  Seien $t, ℓ ∈ ℕ⁺$. Wie viele Tupel $(a_1, …, a_ℓ) ∈ (ℕ⁺)^ℓ$ mit $a_1 + … + a_ℓ = t$ gibt es? (Jetzt soll also jedes Kind mindestens ein Bonbon bekommen.)
+  Sei $n ∈ ℕ$ eine Anzahl Bonbons und $k ∈ ℕ$ eine Anzahl Kinder mit $n ≥ k$. Bestimmen Sie die Anzahl der Möglichkeiten die Bonbons zu verteilen, sodass jedes Kind mindestens eines erhält. Geben Sie zudem eine formale Definition der gesuchten Größe an.
 ]
 
 #loesung[
-  Gilt $t < ℓ$, so gibt es keine solchen Tupel. Sei also $t ≥ ℓ$. Wir geben jedem Kind vorab ein Bonbon und verteilen die übrigen $t - ℓ$ beliebig. Formal sind $(a_1, …, a_ℓ) ↦ (a_1 - 1, …, a_ℓ - 1)$ und $(b_1, …, b_ℓ) ↦ (b_1 + 1, …, b_ℓ + 1)$ zueinander inverse Abbildungen zwischen den gesuchten Tupeln und den Tupeln in $ℕ^ℓ$ mit Summe $t - ℓ$. Nach @sterneStriche gibt es also
-  $ binom(t - ℓ + ℓ - 1, ℓ - 1) = binom(t - 1, ℓ - 1) $
-  solche Tupel. Diese Formel stimmt auch für $t < ℓ$, denn dann gilt $t - 1 < ℓ - 1$.
+  Wir dürfen uns vorstellen, dass wir jedem Kind bereits das eine Pflichtbonbon ausgehändigt haben. Die Frage ist lediglich wieviele Möglichkeiten es gibt die verbleibenden $n-k$ Bonbons auf die Kinder zu verteilen. Nach @sterneStriche ergibt sich $binom(n-k+k-1,k-1) = binom(n-1,k-1)$. Formal gesucht ist die Anzahl der Möglichkeiten eine Zahl $n$ als geordnete Summe von genau $k$ Zahlen aus $ℕ⁺$ darzustellen, also die Kardinalität von:
+   $ {(a_1, …, a_k) ∈ (ℕ ∖ {0})^k | a_1 + … + a_k = n} $
 ]
 
 === Multinomialkoeffizienten
 
+#beispiel(slides: "titel")[MISSISSIPPI][
+  Wie viele Wörter entstehen durch Umordnen der Buchstaben von MISSISSIPPI? Das Wort hat $11$ Buchstaben. Wären sie alle verschieden ergäbe das $11!$ Anordnungen. Weil die Anordnungen gleicher Buchstaben egal ist, ergibt sich
+  $ (11!)/(1! ⋅ 4! ⋅ 4! ⋅ 2!) = 34.650 $
+]
+
 #skript[
-  Binomialkoeffizienten zählen die Möglichkeiten, eine Menge in zwei Teile vorgegebener Größe zu zerlegen: die ausgewählten Elemente und die übrigen. Multinomialkoeffizienten verallgemeinern das auf mehr als zwei Teile.
+  Bei solche Zählprobleme spielen Multinomialkoeffizienten eine Rolle, die wir hier nur definieren wollen.
 ]
 
 #notation[Multinomialkoeffizient][
   Seien $r ∈ ℕ⁺$ und $k_1, …, k_r ∈ ℕ$ mit $k_1 + … + k_r = n$. Der *Multinomialkoeffizient* ist
-  $ binom(n, k_1, …, k_r) := (n!)/(k_1! ⋅ … ⋅ k_r!). $
+  $ binom(n, k_1, …, k_r) := (n!)/(k_1 ! ⋅ … ⋅ k_r !). $
   Für $r = 2$ gilt $binom(n, k, n-k) = binom(n, k)$.
-]
-
-#satz[Multinomialkoeffizienten zählen][
-  Seien $r ∈ ℕ⁺$ und $k_1, …, k_r ∈ ℕ$ mit $k_1 + … + k_r = n$. Sei $W$ die Menge der Tupel $w ∈ {1,…,r}^n$, in denen für jedes $i ∈ {1,…,r}$ der Eintrag $i$ genau $k_i$-mal vorkommt. Dann gilt
-  $ |W| = binom(n, k_1) ⋅ binom(n - k_1, k_2) ⋅ … ⋅ binom(n - k_1 - … - k_(r-1), k_r) = binom(n, k_1, …, k_r). $
-]<multinomial>
-
-#beweis[
-  Wir schreiben $s_i := k_1 + … + k_i$ für $i ∈ {0,…,r}$. Insbesondere gilt $s_0 = 0$ und $s_r = n$. Das allgemeine Produkt auf der rechten Seite ist $product_(i=1)^r binom(n - s_(i-1), k_i)$.
-  / Erste Gleichung (Bijektion): Einem Tupel $w = (w_1, …, w_n) ∈ W$ ordnen wir das Tupel $(B_1, …, B_r)$ der Positionsmengen $B_i := {j ∈ {1,…,n} | w_j = i}$ zu. Diese Mengen sind paarweise disjunkt, es gilt $|B_i| = k_i$ und ihre Vereinigung ist ${1,…,n}$. Umgekehrt legt jedes solche Tupel $(B_1, …, B_r)$ genau ein $w ∈ W$ fest. Die Zuordnung ist also eine Bijektion, und wir zählen die Tupel $(B_1, …, B_r)$. Dafür wählen wir die Mengen nacheinander. Für $B_1$ gibt es $binom(n, k_1)$ Möglichkeiten. Danach sind noch $n - s_1$ Positionen frei, aus denen wir $B_2$ wählen. Dafür gibt es $binom(n - s_1, k_2)$ Möglichkeiten, und so weiter. Für $B_i$ gibt es jeweils $binom(n - s_(i-1), k_i)$ Möglichkeiten.
-  / Zweite Gleichung (Rechnen): Wegen $n - s_(i-1) - k_i = n - s_i$ gilt
-    $ product_(i=1)^r binom(n - s_(i-1), k_i)
-      &= product_(i=1)^r ((n - s_(i-1))!)/(k_i! ⋅ (n - s_i)!) \
-      &= (n!)/(k_1! ⋅ … ⋅ k_r!) ⋅ (1)/((n - s_r)!)
-      = binom(n, k_1, …, k_r). $
-    Im mittleren Schritt kürzen sich die Fakultäten $(n - s_1)!, …, (n - s_(r-1))!$ weg. Am Ende haben wir $(n - s_r)! = 0! = 1$ verwendet.
-]
-
-#beispiel[MISSISSIPPI][
-  Wie viele Wörter entstehen durch Umordnen der Buchstaben von MISSISSIPPI? Das Wort hat $11$ Buchstaben, davon $1$-mal M, $4$-mal I, $4$-mal S und $2$-mal P. Nach @multinomial gibt es
-  $ binom(11, 1, 4, 4, 2) = (11!)/(1! ⋅ 4! ⋅ 4! ⋅ 2!) = 34.650 $
-  solche Wörter.
-]
-
-#bemerkung[Multinomialsatz][
-  Der Binomialsatz verallgemeinert sich zu
-  $ (x_1 + … + x_r)^n = sum_(k_1 + … + k_r = n) binom(n, k_1, …, k_r) x_1^(k_1) ⋅ … ⋅ x_r^(k_r), $
-  wobei über alle $(k_1, …, k_r) ∈ ℕ^r$ mit $k_1 + … + k_r = n$ summiert wird. Der Beweis verläuft wie beim Binomialsatz: Ein Summand nach dem Ausmultiplizieren entspricht einem Tupel in ${1,…,r}^n$, das für jeden Faktor angibt, welches $x_i$ gewählt wurde.
 ]
 
 == Catalanzahlen und Binärbäume
