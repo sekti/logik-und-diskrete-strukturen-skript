@@ -3337,24 +3337,24 @@
 ]
 #technik[Bijektiver Beweis][
   / (a): Gegeben zwei Anzahlen $x,y ∈ ℕ$. Wir wollen $x = y$ zeigen. Wir definieren dazu zwei Mengen $X$ und $Y$ für die $|X| = x$ und $|Y| = y$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|X| = |Y|$.
-  / (b): Um $|X| = |Y|$ zu zeigen konstruieren wir eine Bijektion $f : X → Y$.#footnote[In @sec:cardinality ist das ja sogar die Definition von Gleichmächtigkeit.]
-  / (c): Um eine Bijektion zwischen $X$ und $Y$ finden geben wir zwei Funktionen#footnote[Wir drücken uns hier bewusst darum einen Definitionsbereich und Zielbereich anzugeben.] $f$ und $g$ an und prüfen:
+  / (b): Um $|X| = |Y|$ zu zeigen, konstruieren wir eine Bijektion $f : X → Y$.#footnote[In @sec:cardinality ist das ja sogar die Definition von Gleichmächtigkeit.]
+  / (c): Um eine Bijektion zwischen $X$ und $Y$ zu finden, geben wir zwei Funktionen#footnote[Wir drücken uns hier bewusst darum, einen Definitionsbereich und Zielbereich anzugeben.] $f$ und $g$ an und prüfen:
         + für alle $x ∈ X$ gilt $f(x) ∈ Y$ und $g(f(x)) = x$ und
         + für alle $y ∈ Y$ gilt $g(y) ∈ X$ und $f(g(y)) = y$.
 ]<bijektiverBeweis>
 
 #beweis[
-  Nur *(c)* braucht eine Begründung. Zur Prüfung von $f(x) ∈ Y$ gehören eigentlich zwei Dinge: Die Funktion $f$ muss auf jedes $x ∈ X$ anwendbar sein und dabei ein Element von $Y$ liefern. Das zeigt, dass wir $f$ als Funktion $f : X → Y$ auffassen können. #footnote[Genauergesagt betrachten wir die Eischränkung von $f$ auf $X$, das heißt $f|_X : X → Y$ mit $f|_X = {(x,y) ∈ f | x ∈ X}$.] Analog ergibt sich eine Funktion $g : Y → X$. Die übrigen Bedingungen liefern $g ∘ f = id_X$ und $f ∘ g = id_Y$ und @bijektion-durch-umkehrung zeigt dass $f$ bijektiv ist.
+  Nur *(c)* braucht eine Begründung. Zur Prüfung von $f(x) ∈ Y$ gehören eigentlich zwei Dinge: Die Funktion $f$ muss auf jedes $x ∈ X$ anwendbar sein und dabei ein Element von $Y$ liefern. Das zeigt, dass wir $f$ als Funktion $f : X → Y$ auffassen können. #footnote[Genauer gesagt betrachten wir die Einschränkung von $f$ auf $X$, das heißt $f|_X : X → Y$ mit $f|_X = {(x,y) ∈ f | x ∈ X}$.] Analog ergibt sich eine Funktion $g : Y → X$. Die übrigen Bedingungen liefern $g ∘ f = id_X$ und $f ∘ g = id_Y$ und @bijektion-durch-umkehrung zeigt, dass $f$ bijektiv ist.
 ]
 
 #beispiel(slides: "titel")[Jacken und Gäste][
-  Um zu zeigen, dass die Anzahl $x$ an Jacken und die Anzahl $y$ an Gästen in einem Restaurant gleich sind, genügt es eine Bijektion zwischen der Menge $X$ an Jacken und der Menge $Y$ an Gästen anzugeben.
+  Um zu zeigen, dass die Anzahl $x$ an Jacken und die Anzahl $y$ an Gästen in einem Restaurant gleich sind, genügt es, eine Bijektion zwischen der Menge $X$ an Jacken und der Menge $Y$ an Gästen anzugeben.
 ]
 
 #beispiel(slides: "titel")[Namen und Personen][
   Gegeben eine Menge $X$ an Namen auf einer Liste und eine Menge $Y$ von Personen im Raum. Um eine Bijektion herzustellen, kleben wir neben jeden Namen $x$ ein Bild $f(x)$ und wir versehen jede Person $y$ mit einem Namensschild $g(y)$. Jetzt ist zu prüfen:
-  + Für jeden Namen $x ∈ X$ ist auf $f(x)$ abgebildete Person im Raum ($f(x) ∈ Y$) und trägt ein Namensschild mit Beschriftung $x$ (also $g(f(x)) = x$).
-  + Für jede Person $y ∈ Y$ ist der Name $g(y)$ auf der Liste verzeichnet ($g(y) ∈ X$) und mit einem Bild von $y$ versehen ($f(g(y)) = x$).
+  + Für jeden Namen $x ∈ X$ ist die auf $f(x)$ abgebildete Person im Raum ($f(x) ∈ Y$) und trägt ein Namensschild mit Beschriftung $x$ (also $g(f(x)) = x$).
+  + Für jede Person $y ∈ Y$ ist der Name $g(y)$ auf der Liste verzeichnet ($g(y) ∈ X$) und mit einem Bild von $y$ versehen ($f(g(y)) = y$).
   Beide Schritte sind notwendig. Prüfen wir nur Schritt 1, so könnten Personen im Raum sein, die nicht auf der Liste sind. Prüfen wir nur Schritt 2, so könnte die Liste Personen verzeichnen, die gar nicht anwesend sind.
 ]
 
@@ -3384,7 +3384,8 @@
 ]
 
 #beispiel(slides: "titel")[Kompakte Graphdefinition][
-  Ein Graph ist ein Paar $G = (V,E)$ aus einer endlichen nichtleeren Menge $V$ und $E ⊆ binom(V,2)$.
+  Ein Graph ist ein Paar $G = (V,E)$ aus einer endlichen nichtleeren Menge $V$ und $E ⊆ binom(V,2)$. Mit dem folgenden @anzahlTeilmengen ergibt sich daraus die Schranke
+  $ |E| ≤ abs(binom(V, 2)) = (n(n-1))/2. $
 ]
 
 
@@ -3396,9 +3397,9 @@
 
 #beweis[
   Wir zählen die Anzahl der Folgen $(a₁,a₂,…,a_k)$ von $k$ verschiedenen Elementen aus $A$ auf zwei Weisen ab (@doppeltesAbzählen).
-  + Einerseits sind dies genau die Injektionen von ${1,…,k}$ nach $A$, wovon es $|A|^(underline(k))$ gibt.
-  + Andererseits können wir zunächst die Menge $B ∈ binom(A,k)$ der Elemente festlegen, die in der Folge vorkommen sollen, und sie anschließend in eine Reihenfolge bringen, also eine Bijektion von ${1,…,k}$ nach $B$ wählen. Es ergeben sich $|binom(A,k)|⋅k!$ Möglichkeiten.
-  Umstellen von $|A|^(underline(k)) = |binom(A,k)|⋅k!$ ergibt die Behauptung.
+  + Einerseits sind dies genau die Injektionen von ${1,…,k}$ nach $A$, wovon es nach @zaehlenBisher (5) genau $|A|^(underline(k))$ gibt.
+  + Andererseits können wir zunächst die Menge $B ∈ binom(A,k)$ der Elemente festlegen, die in der Folge vorkommen sollen, und sie anschließend in eine Reihenfolge bringen, also eine Bijektion von ${1,…,k}$ nach $B$ wählen. Davon gibt es $k!$, mit derselben Begründung wie in @zaehlenBisher (6). Es ergeben sich $abs(binom(A,k))⋅k!$ Möglichkeiten.
+  Umstellen von $|A|^(underline(k)) = abs(binom(A,k))⋅k!$ ergibt die Behauptung.
 ]
 
 #notation[Binomialkoeffizient][
@@ -3429,10 +3430,10 @@
 #beweis[
   Man kann das leicht durch Rechnen prüfen, aber wir nutzen die Gelegenheit, um einen bijektiven Beweis zu führen.
   Sei dazu $A := {1,…,n}$. Mit
-  $ 𝒳 := binom(A,k) "und" 𝒴 := binom(A,n-k) "folgt" |𝒳| = binom(n,k) "und" |𝒴| = binom(n,n-k). $
-  Es genügt also, eine Bijektion zwischen $𝒳$ und $𝒴$ anzugeben. Hier drängt sich die Komplementbildung $B ↦ B^C$ bezüglich $A$ auf. Formal nehmen wir diese Vorschrift sowohl für $f$ als auch für $g$ her. Gemäß @bijektiverBeweis sind folgende Dinge zu prüfen, die offensichtlich gelten:
-  $ "für alle" X ∈ 𝒳: quad X^C ∈ 𝒴 "sowie" (X^C)^C = X, \
-    "für alle" Y ∈ 𝒴: quad Y^C ∈ 𝒳 "sowie" (Y^C)^C = Y. qedhere $
+  $ X := binom(A,k) "und" Y := binom(A,n-k) "folgt" |X| = binom(n,k) "und" |Y| = binom(n,n-k). $
+  Es genügt also, eine Bijektion zwischen $X$ und $Y$ anzugeben. Hier drängt sich die Komplementbildung $x ↦ x^C$ bezüglich $A$ auf. Formal nehmen wir diese Vorschrift sowohl für $f$ als auch für $g$ her. Gemäß @bijektiverBeweis sind folgende Dinge zu prüfen, die offensichtlich gelten:
+  $ "für alle" x ∈ X: quad x^C ∈ Y "sowie" (x^C)^C = x, \
+    "für alle" y ∈ Y: quad y^C ∈ X "sowie" (y^C)^C = y. qedhere $
 ]
 
 #satz[Additionssatz][
@@ -3441,17 +3442,17 @@
 ]<additionssatz>
 
 #beweis[
-  Ein rechnerischer Beweis ist wieder möglich, aber langweilig. Wir verwenden eine kombinatorische Interpretation (KI). Sei dafür $A$ eine Menge mit $n$ Elementen und $a₀ ∈ A$ beliebig. 
-  $ binom(n,k) &=^("KI") |binom(A,k)| = |{B | B ∈ binom(A,k)}|\
-  &= |{B | B ∈ binom(A,k), a₀ ∈ B} ∪ {B | B ∈ binom(A,k), a₀ ∉ B}|#weil[disjunkt]\
-  &= |{B | B ∈ binom(A,k), a₀ ∈ B}| ∪ |{B | B ∈ binom(A,k), a₀ ∉ B}|\
-  &= |{B' ∪ {a₀} | B' ∈ binom(A ∖ {a₀}, k-1)}| ∪ |{B | B ∈ binom(A ∖ {a₀}, k)}|\
-  &= |binom(A ∖ {a₀}, k-1)| + |binom(A ∖ {a₀}, k)| =^("KI") binom(n-1,k-1) + binom(n-1,k). qedhere
+  Ein rechnerischer Beweis ist wieder möglich, aber langweilig. Wir verwenden eine kombinatorische Interpretation (KI). Sei dafür $A$ eine Menge mit $n$ Elementen und $a₀ ∈ A$ beliebig.
+  $ &binom(n,k) =^("KI") abs(binom(A,k))#weil[disjunkte Zerlegung]\
+  &= abs({B ∈ binom(A,k) mid(|) a₀ ∈ B}) + abs({B ∈ binom(A,k) mid(|) a₀ ∉ B})\
+  &= abs({B' ∪ {a₀} mid(|) B' ∈ binom(A ∖ {a₀}, k-1)}) + abs(binom(A ∖ {a₀}, k))#weil[$B' ↦ B' ∪ {a₀}$\ ist injektiv]\
+  &= abs(binom(A ∖ {a₀}, k-1)) + abs(binom(A ∖ {a₀}, k)) =^("KI") binom(n-1,k-1) + binom(n-1,k). qedhere
   $
 ]
 
 #bemerkung(slides: 1)[Pascalsches Dreieck][
   Das Pascalsche Dreieck ist eine geometrische Anordnung der Binomialkoeffizienten. In Zeile $n$ stehen die Zahlen $binom(n, 0), …, binom(n, n)$ wie folgt.
+  #skript[Nach @additionssatz ist jeder Eintrag im Inneren die Summe der beiden schräg darüberstehenden Einträge.]
   #align(center, grid(
     columns: (1.2em,) * 13,
     row-gutter: 0.6em,
@@ -3494,7 +3495,7 @@
 ]
 #beweis[alternativ][
   Erhellender ist es, eine kombinatorische Interpretation zu verwenden. Sei dazu $A$ eine Menge der Größe $n$. Dann gilt:
-  $ 2^n = 2^(|A|) = |2^A| = |union.big_(k = 0)^n binom(A,k)| = sum_(k=0)^n |binom(A,k)| = sum_(k=0)^n binom(n,k). qedhere $
+  $ 2^n = 2^(|A|) = |2^A| = abs(union.big_(k = 0)^n binom(A,k)) = sum_(k=0)^n abs(binom(A,k)) = sum_(k=0)^n binom(n,k). qedhere $
 ]
 
 #uebung[
@@ -3511,12 +3512,12 @@
 === Stars and Bars
 
 #beispiel[Bonbons verteilen][
-  Wie viele Möglichkeiten gibt es, $n = 7$ gleiche Bonbons an $k = 3$ Kinder zu verteilen? Gemäß folgendem Satz ist die Antwort $binom(7+3-1,3-1) = binom(9,2) = 36$.
+  Wie viele Möglichkeiten gibt es, $n = 7$ gleiche Bonbons an $k = 3$ Kinder zu verteilen? Eine Verteilung ist ein Tupel $(a_1, a_2, a_3) ∈ ℕ^3$ mit $a_1 + a_2 + a_3 = 7$, wobei $a_i$ die Anzahl der Bonbons von Kind $i$ ist. Gemäß folgendem Satz ist die Antwort $binom(7+3-1,3-1) = binom(9,2) = 36$.
 ]
 
 #satz[Stars and Bars][
   Seien $n ∈ ℕ$ und $k ∈ ℕ⁺$. Dann gilt
-  $ |{(a_1, …, a_k) ∈ ℕ^k | a_1 + … + a_k = n}| = binom(n + k - 1, k - 1). $
+  $ abs({(a_1, …, a_k) ∈ ℕ^k mid(|) a_1 + … + a_k = n}) = binom(n + k - 1, k - 1). $
 ]<sterneStriche>
 
 #beweis[
@@ -3530,11 +3531,11 @@
   Man sieht den Definitionen an:
   - für $x ∈ X$ gilt $f(x) ∈ Y$ und $(g ∘ f)(x) = x$.
   - für $y ∈ Y$ gilt $g(y) ∈ X$ und $(f ∘ g)(y) = y$.
-  Somit gilt $|X| = |Y|$ nach @bijektiverBeweis. Die Größe von $Y$ ist $binom(n+k-1,k)$, da jedes $w ∈ Y$ ein Wort der Länge $n+k-1$ ist und durch die Menge der Positionen der $k$ Sterne eindeutig bestimmt ist.
+  Somit gilt $|X| = |Y|$ nach @bijektiverBeweis. Die Größe von $Y$ ist $binom(n+k-1,k-1)$, da jedes $w ∈ Y$ ein Wort der Länge $n+k-1$ ist und durch die Menge der Positionen der $k-1$ Striche eindeutig bestimmt ist.
 ]
 
 #uebung[
-  Sei $n ∈ ℕ$ eine Anzahl Bonbons und $k ∈ ℕ$ eine Anzahl Kinder mit $n ≥ k$. Bestimmen Sie die Anzahl der Möglichkeiten, die Bonbons zu verteilen, sodass jedes Kind mindestens eines erhält. Geben Sie zudem eine formale Definition der gesuchten Größe an.
+  Sei $n ∈ ℕ$ eine Anzahl Bonbons und $k ∈ ℕ⁺$ eine Anzahl Kinder mit $n ≥ k$. Bestimmen Sie die Anzahl der Möglichkeiten, die Bonbons zu verteilen, sodass jedes Kind mindestens eines erhält. Geben Sie zudem eine formale Definition der gesuchten Größe an.
 ]
 
 #loesung[
