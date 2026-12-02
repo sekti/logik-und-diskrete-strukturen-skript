@@ -3257,7 +3257,6 @@
   Ein Programm _entscheidet_ eine Menge $L ⊆ ℕ$, wenn es bei jeder Eingabe $n ∈ ℕ$ anhält und genau dann „ja“ ausgibt, wenn $n ∈ L$ gilt. Jedes Programm entscheidet höchstens eine Menge.
   Weil es überabzählbar viele Teilmengen von $ℕ$ gibt, muss es eine Menge $L ⊆ ℕ$ geben, die kein Programm entscheidet, d.h. es gibt _unentscheidbare Mengen_.#footnote[Dieses Argument liefert keine konkrete unentscheidbare Menge. Dass es auch _interessante_ unentscheidbare Probleme gibt, etwa das Halteproblem, ist Inhalt einer späteren Vorlesung über Formale Sprachen und Berechenbarkeit. Auch dort ist ein Diagonalargument der Kern des Beweises.]
 ]
-#stichpunktgrenze
 ]
 
 #if zeige(7) [
@@ -3559,6 +3558,8 @@
   $ binom(n, k_1, …, k_r) := (n!)/(k_1 ! ⋅ … ⋅ k_r !). $
   Für $r = 2$ gilt $binom(n, k, n-k) = binom(n, k)$.
 ]
+
+#stichpunktgrenze
 
 == Catalanzahlen und Binärbäume
 
