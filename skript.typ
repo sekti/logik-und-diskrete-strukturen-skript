@@ -3298,21 +3298,20 @@
 ]
 
 #definition[Permutation][
-  Sei $A$ eine Menge. Eine Bijektion $f : A → A$ heißt auch *Permutation*.
+  Sei $A$ eine Menge. Eine Bijektion $f : A → A$ heißt auch *Permutation* von $A$.
 ]
 
 #satz[Was wir schon zählen können][
   #set enum(numbering: "(1)")
-  Seien $A$ und $B$ endliche Mengen. In Abhängigkeit von $|A|$ und $|B|$ können wir die Kardinalität folgender Mengen bestimmen.
+  Seien $A$ und $B$ endliche Mengen und $n ∈ ℕ$. Dann gilt:
   #table(
     columns: 3,
-    align: (center,left,left),
-    [(1)],[Kartes. Produkt:], [$|A × B| = |A| ⋅ |B|$ und $|A^n| = |A|^n$.],
-    [(2)],[Potenzmenge:],[$|2^A| = 2^a$.],
-    [(3)],[Vereinigung:],[$|A ∪ B| = a + b - |A ∩ B|$],
-    [(4)],[Funktionen:],[$|B^A| = |B|^(|A|)$.],
-    [(5)],[Injektionen:],[$|{f ∈ B^A | f "injektiv"}| = |B|^(underline(|A|))$],
-    [(6)],[Permutationen:],[$|{f ∈ A^A | f "bijektiv"}| = |A|!$]
+    [*(1)*],[Kartes. Produkt:], [$|A × B| = |A| ⋅ |B|$ und $|A^n| = |A|^n$],
+    [*(2)*],[Potenzmenge:],[$|2^A| = 2^(|A|)$],
+    [*(3)*],[Vereinigung:],[$|A ∪ B| = |A| + |B| - |A ∩ B|$],
+    [*(4)*],[Funktionen:],[$|B^A| = |B|^(|A|)$],
+    [*(5)*],[Injektionen:],[$|{f ∈ B^A | f "injektiv"}| = |B|^(underline(|A|))$],
+    [*(6)*],[Permutationen:],[$|{f ∈ A^A | f "bijektiv"}| = |A|!$]
   )
 
 ]<zaehlenBisher>
@@ -3325,39 +3324,39 @@
   / (6): Nach (5) gibt es $|A|^(underline(|A|)) = |A|!$ Injektionen von $A$ nach $A$. Nach @endlichInjSurj sind diese automatisch bijektiv.#qedhere 
 ]
 
-#technik[Bijektiver Beweis][
-  / (a): Für zwei Mengen wollen wir $|A| = |B|$ zeigen. Es genügt eine Bijektion $f : A → B$ anzugeben.
-  / (b): Gegeben zwei Zahlen $a,b ∈ ℕ$. Wir wollen $a = b$ zeigen. Wir definieren dazu zwei Mengen $A$ und $B$ für die $|A| = a$ und $|B| = b$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|A| = |B|$ mit (a).
-]
-
-- Technik
-    (a): Gleichmächtigkeit durch Bijektion zeigen
-    (b): „Bijektiver Beweis“ Gleichheit von Zahlen durch Kombinatorische Interpretation
 #satz[Bijektion durch Angabe der Umkehrung][
-  Seien $f: X → Y$ und $g: Y → X$ Funktionen mit
-  $ g(f(x)) = x "für alle" x ∈ X quad "und" quad f(g(y)) = y "für alle" y ∈ Y. $
-  Dann ist $f$ bijektiv mit $f^(-1) = g$. Insbesondere gilt $|X| = |Y|$.
-]
+  Seien $f: X → Y$ und $g: Y → X$ Funktionen mit $g ∘ f = id_X "und" f ∘ g = id_Y$.
+  Dann ist $f$ bijektiv mit $f^(-1) = g$.
+]<bijektion-durch-umkehrung>
 #beweis[
-  Die Voraussetzung besagt $g ∘ f = id_X$ und $f ∘ g = id_Y$. Die Identitäten $id_X$ und $id_Y$ sind bijektiv. Wegen $id_X = g ∘ f$ folgt aus @halbeUmkehrungen (1), dass $f$ injektiv ist. Wegen $id_Y = f ∘ g$ folgt aus @halbeUmkehrungen (2), dass $f$ surjektiv ist. Also ist $f$ bijektiv. Nach @umkehrfunktion gibt es die Umkehrfunktion $f^(-1) : Y → X$. Für jedes $y ∈ Y$ gilt
-    $ g(y) = g(f(f^(-1)(y))) = (g ∘ f)(f^(-1)(y)) = f^(-1)(y). $
-  Weil $f$ eine Bijektion von $X$ nach $Y$ ist, gilt nach Definition $|X| = |Y|$.
+  Die Identitäten $id_X$ und $id_Y$ sind bijektiv.
+  $ id_X &= g ∘ f quad ⇒^(#[@halbeUmkehrungen] (1)) quad f "ist injektiv" \ 
+    id_Y &= f ∘ g quad ⇒^(#[@halbeUmkehrungen] (2)) quad f "ist surjektiv" $
+  Also ist $f$ bijektiv. Nach @umkehrfunktion gibt es die Umkehrfunktion $f^(-1) : Y → X$ und es gilt
+  $ g = g ∘ id_Y = g ∘ (f ∘ f^(-1)) = (g ∘ f) ∘ f^(-1) = id_X ∘ f^(-1) = f^(-1). qedhere $
+]
+#technik[Bijektiver Beweis][
+  / (a): Gegeben zwei Anzahlen $x,y ∈ ℕ$. Wir wollen $x = y$ zeigen. Wir definieren dazu zwei Mengen $X$ und $Y$ für die $|X| = x$ und $|Y| = y$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|X| = |Y|$.
+  / (b): Um $|X| = |Y|$ zu zeigen konstruieren wir eine Bijektion $f : X → Y$.#footnote[In @sec:cardinality ist das ja sogar die Definition von Gleichmächtigkeit.]
+  / (c): Um eine Bijektion zwischen $X$ und $Y$ finden geben wir zwei Abbildungsvorschriften#footnote[Wir drücken uns hier darum einen Definitionsbereich und Zielbereich anzugeben.] $f$ und $g$ an und prüfen:
+        + für alle $x ∈ X$ gilt $f(x) ∈ Y$ und $g(f(x)) = x$ und
+        + für alle $y ∈ Y$ gilt $g(y) ∈ X$ und $f(g(y)) = y$.
 ]
 
-#technik[Gleichmächtigkeit durch Angabe der Umkehrung][
-  Seien $X$ und $Y$ Mengen. Wir wollen $|X| = |Y|$ zeigen. Wir geben dazu zwei Abbildungsvorschriften $f$ und $g$ an und prüfen:
-  + $f(x) ∈ Y$ für alle $x ∈ X$ und $g(y) ∈ X$ für alle $y ∈ Y$;\
-   es liegen also Funktionen $f : X → Y$ und $g : Y → X$ vor.
-  + $g(f(x)) = x$ für alle $x ∈ X$,
-  + $f(g(y)) = y$ für alle $y ∈ Y$.
+#beweis[
+  Nur *(c)* braucht eine Begründung. Zur Prüfung von $f(x) ∈ Y$ gehören eigentlich zwei Dinge: Die Vorschrift $f$ muss auf jedes $x ∈ X$ anwendbar sein und dabei ein Element von $Y$ liefern. Das zeigt, dass wir $f$ als Funktion $f : X → Y$ auffassen können. Analog ergibt sich eine Funktion $g : Y → X$. Die übrigen Bedingungen liefern $g ∘ f = id_X$ und $f ∘ g = id_Y$ und @bijektion-durch-umkehrung zeigt dass $f$ bijektiv ist.
 ]
 
-#bemerkung[
-  Man braucht alle drei Punkte. Ist zum Beispiel $X = {0,…,5}$ und $Y = {0,…,10}$ und $f$ und $g$ die Vorschriften
-  $ f: x ↦ 2x, quad g : y ↦ ⌊y/2⌋ $
-  so ergeben sich zwar Funktionen $f : X → Y$ und $g : Y → X$ und es gilt $g(f(x)) = x$ für alle $x ∈ X$, aber es gilt trotzdem $|X| ≠ |Y|$.
+#beispiel(slides: "titel")[Jacken und Gäste][
+  Um zu zeigen, dass die Anzahl $x$ an Jacken und die Anzahl $y$ an Gästen in einem Restaurant gleich sind, genügt es eine Bijektion zwischen der Menge $X$ an Jacken und der Menge $Y$ an Gästen anzugeben.
 ]
 
+#beispiel(slides: "titel")[Namen und Personen][
+  Gegeben eine Menge $X$ an Namen auf einer Liste und eine Menge $Y$ von Personen im Raum. Um eine Bijektion herzustellen, kleben wir neben jeden Namen $x$ ein Bild $f(x)$ und wir versehen jede Person $y$ mit einem Namensschild $g(y)$. Jetzt ist zu prüfen:
+  + Für jeden Namen $x ∈ X$ ist auf $f(x)$ abgebildete Person im Raum ($f(x) ∈ Y$) und trägt ein Namensschild mit Beschriftung $x$ (also $g(f(x)) = x$).
+  + Für jede Person $y ∈ Y$ ist der Name $g(y)$ auf der Liste verzeichnet ($g(y) ∈ X$) und mit einem Bild von $y$ versehen ($f(g(y)) = x$).
+  Beide Schritte sind notwendig. Prüfen wir nur Schritt 1, so könnten Personen im Raum sein, die nicht auf der Liste sind. Prüfen wir nur Schritt 2, so könnte die Liste Personen verzeichnen, die gar nicht anwesend sind.
+]
 
 == Binomialkoeffizienten
 
