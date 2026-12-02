@@ -3361,7 +3361,7 @@
 == Binomialkoeffizienten
 
 #skript[
-  Sie kennen Binomialkoeffizienten $binom(n,k)$ mit $n,k ∈ ℕ$ und $k ≤ n$ bereits aus der Schule. Wir beginnen mit einer nützlichen Variante an wo oben eine Menge steht.
+  Sie kennen Binomialkoeffizienten $binom(n,k)$ mit $n,k ∈ ℕ$ und $k ≤ n$ bereits aus der Schule. Wir beginnen mit einer nützlichen Variante, bei der oben eine Menge steht.
 ]
 
 #notation[Menge der $k$-elementigen Teilmengen][
@@ -3395,9 +3395,9 @@
 ]<anzahlTeilmengen>
 
 #beweis[
-  Wir zählen die Anzahl der Folgen $(a₁,a₂,…,a_k)$ von $k$ verschiedenen Elemente aus $A$ auf zwei Weisen ab (@doppeltesAbzählen).
+  Wir zählen die Anzahl der Folgen $(a₁,a₂,…,a_k)$ von $k$ verschiedenen Elementen aus $A$ auf zwei Weisen ab (@doppeltesAbzählen).
   + Einerseits sind dies genau die Injektionen von ${1,…,k}$ nach $A$, wovon es $|A|^(underline(k))$ gibt.
-  + Andererseits können wir zunächst die Menge $B ∈ binom(A,k)$ der Elemente festlegen, die in der Folge vorkommen sollen und sie anschließend in eine Reihenfolge bringen, also eine Bijektion von ${1,…,k}$ nach $B$ wählen. Es ergeben sich $|binom(A,k)|⋅k!$ Möglichkeiten.
+  + Andererseits können wir zunächst die Menge $B ∈ binom(A,k)$ der Elemente festlegen, die in der Folge vorkommen sollen, und sie anschließend in eine Reihenfolge bringen, also eine Bijektion von ${1,…,k}$ nach $B$ wählen. Es ergeben sich $|binom(A,k)|⋅k!$ Möglichkeiten.
   Umstellen von $|A|^(underline(k)) = |binom(A,k)|⋅k!$ ergibt die Behauptung.
 ]
 
@@ -3427,10 +3427,10 @@
 ]<binomSymmetrie>
 
 #beweis[
-  Man kann das leicht durch Rechnen prüfen, aber wir nutzen die Gelegenheit um einen bijektiven Beweis zu führen.
+  Man kann das leicht durch Rechnen prüfen, aber wir nutzen die Gelegenheit, um einen bijektiven Beweis zu führen.
   Sei dazu $A := {1,…,n}$. Mit
   $ 𝒳 := binom(A,k) "und" 𝒴 := binom(A,n-k) "folgt" |𝒳| = binom(n,k) "und" |𝒴| = binom(n,n-k). $
-  Es genügt also eine Bijektion zwischen $𝒳$ und $𝒴$ anzugeben. Hier drängt sich die Komplementbildung $B ↦ B^C$ bezüglich $A$ auf. Formal nehmen wir diese Vorschrift sowohl für $f$ als auch für $g$ her. Gemäß @bijektiverBeweis sind folgende Dinge zu prüfen, die offensichtlich gelten:
+  Es genügt also, eine Bijektion zwischen $𝒳$ und $𝒴$ anzugeben. Hier drängt sich die Komplementbildung $B ↦ B^C$ bezüglich $A$ auf. Formal nehmen wir diese Vorschrift sowohl für $f$ als auch für $g$ her. Gemäß @bijektiverBeweis sind folgende Dinge zu prüfen, die offensichtlich gelten:
   $ "für alle" X ∈ 𝒳: quad X^C ∈ 𝒴 "sowie" (X^C)^C = X, \
     "für alle" Y ∈ 𝒴: quad Y^C ∈ 𝒳 "sowie" (Y^C)^C = Y. qedhere $
 ]
@@ -3451,7 +3451,7 @@
 ]
 
 #bemerkung(slides: 1)[Pascalsches Dreieck][
-  Das Pascalsche Dreieck ist eine geometrische Anordnung der Binomialkoeffienten. In Zeile $n$ stehen die Zahlen $binom(n, 0), …, binom(n, n)$ wie folgt.
+  Das Pascalsche Dreieck ist eine geometrische Anordnung der Binomialkoeffizienten. In Zeile $n$ stehen die Zahlen $binom(n, 0), …, binom(n, n)$ wie folgt.
   #align(center, grid(
     columns: (1.2em,) * 13,
     row-gutter: 0.6em,
@@ -3472,11 +3472,11 @@
 === Der Binomialsatz
 
 #beispiel[Ausmultiplizieren][
-  Beim Ausmultipliziert von $(x+y)^3$ erhält man:
+  Beim Ausmultiplizieren von $(x+y)^3$ erhält man:
   $ (x+y)^3 &= (x+y) ⋅ (x+y) ⋅ (x+y)\
     &= x x x + x x y + x y x + x y y + y x x + y x y + y y x + y y y \
     &= x^3 + 3 x^2 y + 3 x y^2 + y^3. $
-  Man sieht: Weil man aus jeder der drei Klammern entweder $x$ oder $y$ wählen kann, ergeben sich zunächst $8$ Summanden, alle von der Form $x^k y^(k')$ mit $k+k' = 3$. Die letzte Zeile ergibt sich durch zusammenfassen gleicher Terme. Der Koeffizient $3$ vor $x^2 y$ zählt die Wahlen, bei denen in genau zwei der drei Faktoren $x$ gewählt wird. Das sind $binom(3, 2) = 3$ viele. Durch Verallgemeinerung dieses Beispiel erhält man folgenden Satz, dessen formalen Beweis wir weglassen.
+  Man sieht: Weil man aus jeder der drei Klammern entweder $x$ oder $y$ wählen kann, ergeben sich zunächst $8$ Summanden, alle von der Form $x^k y^(k')$ mit $k+k' = 3$. Die letzte Zeile ergibt sich durch Zusammenfassen gleicher Terme. Der Koeffizient $3$ vor $x^2 y$ zählt die Wahlen, bei denen in genau zwei der drei Faktoren $x$ gewählt wird. Das sind $binom(3, 2) = 3$ viele. Durch Verallgemeinerung dieses Beispiels erhält man folgenden Satz, dessen formalen Beweis wir weglassen.
 ]
 
 #satz[Binomialsatz][
@@ -3493,7 +3493,7 @@
   Man nutze den Binomialsatz mit $x = y = 1$.
 ]
 #beweis[alternativ][
-  Erhellender ist es eine kombinatorische Interpretation zu verwenden. Sei dazu $A$ eine Menge der Größe $n$. Dann gilt:
+  Erhellender ist es, eine kombinatorische Interpretation zu verwenden. Sei dazu $A$ eine Menge der Größe $n$. Dann gilt:
   $ 2^n = 2^(|A|) = |2^A| = |union.big_(k = 0)^n binom(A,k)| = sum_(k=0)^n |binom(A,k)| = sum_(k=0)^n binom(n,k). qedhere $
 ]
 
@@ -3511,7 +3511,7 @@
 === Stars and Bars
 
 #beispiel[Bonbons verteilen][
-  Wieviele Möglichkeiten gibt es $n = 7$ gleiche Bonbons an $k = 3$ Kinder zu verteilen? Gemäß folgendem Satz ist die Antwort $binom(7+3-1,3-1) = binom(9,2) = 36$.
+  Wie viele Möglichkeiten gibt es, $n = 7$ gleiche Bonbons an $k = 3$ Kinder zu verteilen? Gemäß folgendem Satz ist die Antwort $binom(7+3-1,3-1) = binom(9,2) = 36$.
 ]
 
 #satz[Stars and Bars][
@@ -3520,7 +3520,7 @@
 ]<sterneStriche>
 
 #beweis[
-  Sei $W = {❘,⋆}^*$ die Menge der Wörter, die aus Sternen und Strichen bestehen. Wir definieren eine Funktion $f : ℕ^* → W$. Der Funktionswert des Wortes $(a₁,…,a_k)$ entsteht indem für jedes $a_i$ entsprechend viele Sterne notieren und zwischen zwei Folgengliedern einen Strich notieren. Am Beispiel:
+  Sei $W = {❘,⋆}^*$ die Menge der Wörter, die aus Sternen und Strichen bestehen. Wir definieren eine Funktion $f : ℕ^* → W$. Der Funktionswert der Folge $(a₁,…,a_k)$ entsteht, indem wir für jedes $a_i$ entsprechend viele Sterne notieren und zwischen je zwei Folgengliedern einen Strich. Am Beispiel:
   $ (2, 0, 5, 1, 0) ↦ ⋆ ⋆ ❘ ❘ ⋆ ⋆ ⋆ ⋆ ⋆ ❘ ⋆ ❘. $
   Wir definieren zudem eine Funktion $g : W → ℕ^*$. Diese nimmt ein Wort $w ∈ W$ her, trennt es anhand der Striche in Teilwörter und zählt die Anzahl der Sterne in jedem Teilwort. Die Anzahlen ergeben die Folge. Am Beispiel:
   $ ⋆ ⋆ ❘ ❘ ⋆ ⋆ ⋆ ⋆ ⋆ ❘ ⋆ ❘ ↦ (2, 0, 5, 1, 0). $
@@ -3534,23 +3534,23 @@
 ]
 
 #uebung[
-  Sei $n ∈ ℕ$ eine Anzahl Bonbons und $k ∈ ℕ$ eine Anzahl Kinder mit $n ≥ k$. Bestimmen Sie die Anzahl der Möglichkeiten die Bonbons zu verteilen, sodass jedes Kind mindestens eines erhält. Geben Sie zudem eine formale Definition der gesuchten Größe an.
+  Sei $n ∈ ℕ$ eine Anzahl Bonbons und $k ∈ ℕ$ eine Anzahl Kinder mit $n ≥ k$. Bestimmen Sie die Anzahl der Möglichkeiten, die Bonbons zu verteilen, sodass jedes Kind mindestens eines erhält. Geben Sie zudem eine formale Definition der gesuchten Größe an.
 ]
 
 #loesung[
-  Wir dürfen uns vorstellen, dass wir jedem Kind bereits das eine Pflichtbonbon ausgehändigt haben. Die Frage ist lediglich wieviele Möglichkeiten es gibt die verbleibenden $n-k$ Bonbons auf die Kinder zu verteilen. Nach @sterneStriche ergibt sich $binom(n-k+k-1,k-1) = binom(n-1,k-1)$. Formal gesucht ist die Anzahl der Möglichkeiten eine Zahl $n$ als geordnete Summe von genau $k$ Zahlen aus $ℕ⁺$ darzustellen, also die Kardinalität von:
+  Wir dürfen uns vorstellen, dass wir jedem Kind bereits das eine Pflichtbonbon ausgehändigt haben. Die Frage ist lediglich, wie viele Möglichkeiten es gibt, die verbleibenden $n-k$ Bonbons auf die Kinder zu verteilen. Nach @sterneStriche ergibt sich $binom(n-k+k-1,k-1) = binom(n-1,k-1)$. Formal gesucht ist die Anzahl der Möglichkeiten eine Zahl $n$ als geordnete Summe von genau $k$ Zahlen aus $ℕ⁺$ darzustellen, also die Kardinalität von:
    $ {(a_1, …, a_k) ∈ (ℕ ∖ {0})^k | a_1 + … + a_k = n} $
 ]
 
 === Multinomialkoeffizienten
 
 #beispiel(slides: "titel")[MISSISSIPPI][
-  Wie viele Wörter entstehen durch Umordnen der Buchstaben von MISSISSIPPI? Das Wort hat $11$ Buchstaben. Wären sie alle verschieden ergäbe das $11!$ Anordnungen. Weil die Anordnungen gleicher Buchstaben egal ist, ergibt sich
+  Wie viele Wörter entstehen durch Umordnen der Buchstaben von MISSISSIPPI? Das Wort hat $11$ Buchstaben. Wären sie alle verschieden, ergäbe das $11!$ Anordnungen. Weil die Anordnung gleicher Buchstaben untereinander egal ist, ergibt sich
   $ (11!)/(1! ⋅ 4! ⋅ 4! ⋅ 2!) = 34.650 $
 ]
 
 #skript[
-  Bei solche Zählprobleme spielen Multinomialkoeffizienten eine Rolle, die wir hier nur definieren wollen.
+  Bei solchen Zählproblemen spielen Multinomialkoeffizienten eine Rolle, die wir hier nur definieren wollen.
 ]
 
 #notation[Multinomialkoeffizient][
