@@ -3252,12 +3252,7 @@
 ]
 
 #bemerkung(slides: "titel")[Ausblick: Mehr Probleme als Programme][
-  Ein Programm ist eine endliche Folge von Bits, in diesem Sinne also ein Element von ${0,1}^*$. Nach @binaerfolgen gibt es daher nur abzählbar viele Programme.
-
-  Ein Programm _entscheidet_ eine Menge $L ⊆ ℕ$, wenn es bei jeder Eingabe $n ∈ ℕ$ anhält und genau dann „ja“ ausgibt, wenn $n ∈ L$ gilt. Zum Beispiel entscheidet ein Programm die Menge der Primzahlen, wenn es bei Eingabe einer Primzahl „ja“ ausgibt und sonst „nein“. Jedes Programm entscheidet höchstens eine Menge.
-  Weil es überabzählbar viele Teilmengen von $ℕ$ gibt, muss es eine Menge $L ⊆ ℕ$ geben, die kein Programm entscheidet, d.h. es gibt _unentscheidbare Mengen_.
-  
-  Dieses Argument liefert keine konkrete unentscheidbare Menge. Dass es auch _interessante_ unentscheidbare Probleme gibt, etwa das sogenannte Halteproblem, ist Inhalt einer späteren Vorlesung über Formale Sprachen und Berechenbarkeit. Auch dort ist ein Diagonalargument der Kern des Beweises.
+  Ein Programm ist eine endliche Folge von Bits, in diesem Sinne also ein Element von ${0,1}^*$. Nach @binaerfolgen gibt es daher nur abzählbar viele Programme. Dummerweise gibt es überabzählbar viele _Probleme_ (in einem Sinne, den wir hier nicht formalisieren). Das zeigt bereits, dass es nicht für jedes Problem ein Programm gibt, dass es löst. Ein berühmtes solches Problem ist das _Halteproblem_, das Sie in einer späteren Vorlesung kennenlernen. Auch dort ist ein Diagonalargument der Kern des Beweises.
 ]
 ]
 
@@ -3380,7 +3375,7 @@
 
 #uebung[
   Sei $A = {1,2,3,4}$. Bestimmen Sie:
-  + Die Binomialkoeffizienten $binom(A,1)$, $binom(A,2)$ und $binom(A,3)$.
+  + $binom(A,1)$, $binom(A,2)$ und $binom(A,3)$.
   + Die Randfälle $binom(A,0)$ und $binom(A,4)$.
   + Die Sonderfälle $binom(A,23)$ und $binom(A,-1)$.
 ]
