@@ -3239,7 +3239,7 @@
   Nach @cantor und @teilmengenFunktionen gilt $ |ℕ| < |2^ℕ| = |{0,1}^ℕ|. qedhere $
 ]
 
-#bemerkung[Knoten und Äste im unendlichen Binärbaum][
+#bemerkung(slides: "titel")[Knoten und Äste im unendlichen Binärbaum][
   Im unendlichen Binärbaum aus @unendlicherGraph sind die Knoten die endlichen Binärfolgen. Ein _Ast_ ist ein unendlicher Weg, der an der Wurzel beginnt. Er entspricht einer unendlichen Binärfolge. Nach @binaerfolgen hat der Baum also abzählbar viele Knoten, aber überabzählbar viele Äste.
 
 ]
@@ -3254,8 +3254,10 @@
 #bemerkung(slides: "titel")[Ausblick: Mehr Probleme als Programme][
   Ein Programm ist eine endliche Folge von Bits, in diesem Sinne also ein Element von ${0,1}^*$. Nach @binaerfolgen gibt es daher nur abzählbar viele Programme.
 
-  Ein Programm _entscheidet_ eine Menge $L ⊆ ℕ$, wenn es bei jeder Eingabe $n ∈ ℕ$ anhält und genau dann „ja“ ausgibt, wenn $n ∈ L$ gilt. Jedes Programm entscheidet höchstens eine Menge.
-  Weil es überabzählbar viele Teilmengen von $ℕ$ gibt, muss es eine Menge $L ⊆ ℕ$ geben, die kein Programm entscheidet, d.h. es gibt _unentscheidbare Mengen_.#footnote[Dieses Argument liefert keine konkrete unentscheidbare Menge. Dass es auch _interessante_ unentscheidbare Probleme gibt, etwa das Halteproblem, ist Inhalt einer späteren Vorlesung über Formale Sprachen und Berechenbarkeit. Auch dort ist ein Diagonalargument der Kern des Beweises.]
+  Ein Programm _entscheidet_ eine Menge $L ⊆ ℕ$, wenn es bei jeder Eingabe $n ∈ ℕ$ anhält und genau dann „ja“ ausgibt, wenn $n ∈ L$ gilt. Zum Beispiel entscheidet ein Programm die Menge der Primzahlen, wenn es bei Eingabe einer Primzahl „ja“ ausgibt und sonst „nein“. Jedes Programm entscheidet höchstens eine Menge.
+  Weil es überabzählbar viele Teilmengen von $ℕ$ gibt, muss es eine Menge $L ⊆ ℕ$ geben, die kein Programm entscheidet, d.h. es gibt _unentscheidbare Mengen_.
+  
+  Dieses Argument liefert keine konkrete unentscheidbare Menge. Dass es auch _interessante_ unentscheidbare Probleme gibt, etwa das sogenannte Halteproblem, ist Inhalt einer späteren Vorlesung über Formale Sprachen und Berechenbarkeit. Auch dort ist ein Diagonalargument der Kern des Beweises.
 ]
 ]
 
@@ -3266,7 +3268,7 @@
 <sec:zaehlen>
 
 #skript[
-  In diesem Kapitel bestimmen wir die Größe endlicher Mengen, zum Beispiel die Anzahl wohlgeformter Klammerausdrücke einer gegebenen Länge. Wir werden nicht mehr übermäßig formal vorgehen wie in @KardinalitätEndlich, insbesondere schalten den gesunden Menschenverstand wieder an. Wir beginnen mit ein paar grundlegenden Ergebnisse. Dafür brauchen wir eine Schreibweise für Produkte absteigender Zahlen.
+  In diesem Kapitel, das auch *Kombinatorik* heißen könnte, bestimmen wir die Größe endlicher Mengen, zum Beispiel die Anzahl wohlgeformter Klammerausdrücke einer gegebenen Länge. Wir werden nicht mehr übermäßig formal vorgehen wie in @KardinalitätEndlich, insbesondere schalten den gesunden Menschenverstand wieder an. Wir beginnen mit ein paar grundlegenden Ergebnisse. Dafür brauchen wir eine Schreibweise für Produkte absteigender Zahlen.
 ]
 
 #notation[Fakultät und fallende Faktorielle][
@@ -3334,20 +3336,27 @@
   Also ist $f$ bijektiv. Nach @umkehrfunktion gibt es die Umkehrfunktion $f^(-1) : Y → X$ und es gilt
   $ g = g ∘ id_Y = g ∘ (f ∘ f^(-1)) = (g ∘ f) ∘ f^(-1) = id_X ∘ f^(-1) = f^(-1). qedhere $
 ]
+
+#notation[Einschränkung einer Funktion][
+  Ist $f : A → B$ eine Funktion und $X ⊆ A$ dann nennen wir
+  $ f|_X := {(a,b) ∈ f | a ∈ X } $
+  die *Einschränkung* von $f$ auf $A$. Es ergibt sich eine Funktion $f|_X : X → Y$ mit $f|_(X)(x) = f(x)$ für alle $x ∈ X$.
+]
+
 #technik[Bijektiver Beweis][
-  / (a): Gegeben zwei Anzahlen $x,y ∈ ℕ$. Wir wollen $x = y$ zeigen. Wir definieren dazu zwei Mengen $X$ und $Y$ für die $|X| = x$ und $|Y| = y$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|X| = |Y|$.
-  / (b): Um $|X| = |Y|$ zu zeigen, konstruieren wir eine Bijektion $f : X → Y$.#footnote[In @sec:cardinality ist das ja sogar die Definition von Gleichmächtigkeit.]
-  / (c): Um eine Bijektion zwischen $X$ und $Y$ zu finden, geben wir zwei Funktionen#footnote[Wir drücken uns hier bewusst darum, einen Definitionsbereich und Zielbereich anzugeben.] $f$ und $g$ an und prüfen:
+  / (a): Gegeben zwei Anzahlen $a,b ∈ ℕ$. Wir wollen $a = b$ zeigen. Wir definieren dazu zwei Mengen $X$ und $Y$ für die $|X| = a$ und $|Y| = b$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|X| = |Y|$.
+  / (b): Wir wollen $|X| = |Y|$ zeigen. Wir konstruieren dazu eine Bijektion $f : X → Y$.#footnote[In @sec:cardinality ist das ja sogar die Definition von Gleichmächtigkeit.]
+  / (c): Wir wollen eine Bijektion zwischen $X$ und $Y$ finden. Wir geben dazu zwei Funktionen#footnote[Wir drücken uns hier bewusst darum, einen Definitionsbereich und Zielbereich anzugeben.] $f$ und $g$ an und prüfen:
         + für alle $x ∈ X$ gilt $f(x) ∈ Y$ und $g(f(x)) = x$ und
         + für alle $y ∈ Y$ gilt $g(y) ∈ X$ und $f(g(y)) = y$.
 ]<bijektiverBeweis>
 
 #beweis[
-  Nur *(c)* braucht eine Begründung. Zur Prüfung von $f(x) ∈ Y$ gehören eigentlich zwei Dinge: Die Funktion $f$ muss auf jedes $x ∈ X$ anwendbar sein und dabei ein Element von $Y$ liefern. Das zeigt, dass wir $f$ als Funktion $f : X → Y$ auffassen können. #footnote[Genauer gesagt betrachten wir die Einschränkung von $f$ auf $X$, das heißt $f|_X : X → Y$ mit $f|_X = {(x,y) ∈ f | x ∈ X}$.] Analog ergibt sich eine Funktion $g : Y → X$. Die übrigen Bedingungen liefern $g ∘ f = id_X$ und $f ∘ g = id_Y$ und @bijektion-durch-umkehrung zeigt, dass $f$ bijektiv ist.
+  Nur *(c)* braucht eine Begründung. Zur Prüfung von $f(x) ∈ Y$ gehören eigentlich zwei Dinge: Die Funktion $f$ muss auf jedes $x ∈ X$ anwendbar sein und dabei ein Element von $Y$ liefern. Wir erhalten also eine Funktion $f|_X : X → Y$. Analog ergibt sich eine Funktion $g|_Y : Y → X$. Die übrigen Bedingungen liefern $g|_Y ∘ f|_X = id_X$ und $f|_X ∘ g|_Y = id_Y$ und @bijektion-durch-umkehrung zeigt, dass $f|_X$ bijektiv ist.
 ]
 
 #beispiel(slides: "titel")[Jacken und Gäste][
-  Um zu zeigen, dass die Anzahl $x$ an Jacken und die Anzahl $y$ an Gästen in einem Restaurant gleich sind, genügt es, eine Bijektion zwischen der Menge $X$ an Jacken und der Menge $Y$ an Gästen anzugeben.
+  Um zu zeigen, dass die Anzahl $a$ an Jacken und die Anzahl $b$ an Gästen in einem Restaurant gleich sind, genügt es, eine Bijektion zwischen der Menge $X$ an Jacken und der Menge $Y$ an Gästen anzugeben.
 ]
 
 #beispiel(slides: "titel")[Namen und Personen][
@@ -3363,33 +3372,35 @@
   Sie kennen Binomialkoeffizienten $binom(n,k)$ mit $n,k ∈ ℕ$ und $k ≤ n$ bereits aus der Schule. Wir beginnen mit einer nützlichen Variante, bei der oben eine Menge steht.
 ]
 
-#notation[Menge der $k$-elementigen Teilmengen][
-  Sei $A$ eine Menge und $k ∈ ℤ$. Die Menge der $k$-elementigen Teilmengen von $A$ ist
+#notation[Mengenwertiger Binomialkoeffizient][
+  Sei $A$ eine Menge und $k ∈ ℤ$. Wir schreiben
   $ binom(A, k) := {B ⊆ A | |B| = k}. $
+  für die Menge der $k$-elementigen Teilmengen von $A$.
 ]<kTeilmengen>
 
 #uebung[
-  Sei $A = {1,2,3,4}$. Bestimmen Sie folgende Binomialkoeffizienten:
-  + Die "normalen" Fälle $binom(A,1)$ und $binom(A,2)$.
+  Sei $A = {1,2,3,4}$. Bestimmen Sie:
+  + Die Binomialkoeffizenten $binom(A,1)$, $binom(A,2)$ und $binom(A,3)$.
   + Die Randfälle $binom(A,0)$ und $binom(A,4)$.
   + Die Sonderfälle $binom(A,23)$ und $binom(A,-1)$.
 ]
 #loesung[
   + Es gilt
-      $ binom(A, 1) &= {{1},{2},{3},{4}} "und"\
-        binom(A, 2) &= {{1,2},{1,3},{1,4},{2,3},{2,4},{3,4}}. $
+      $ binom(A, 1) &= {{1},{2},{3},{4}},\
+        binom(A, 2) &= {{1,2},{1,3},{1,4},{2,3},{2,4},{3,4}} "und"\
+        binom(A, 3) &= {{1,2,3},{1,2,4},{1,3,4},{2,3,4}}. $
   + Die Randfälle haben je ein Element: $binom(A, 0) = {∅}$ und $binom(A,4) = {A}$.
   + Die Sonderfälle ergeben leere Mengen: $binom(A, 23) = binom(A, -1) = ∅$.
 ]
 
 #beispiel(slides: "titel")[Kompakte Graphdefinition][
   Ein Graph ist ein Paar $G = (V,E)$ aus einer endlichen nichtleeren Menge $V$ und $E ⊆ binom(V,2)$. Mit dem folgenden @anzahlTeilmengen ergibt sich daraus die Schranke
-  $ |E| ≤ abs(binom(V, 2)) = (n(n-1))/2. $
+  $ |E| ≤ abs(binom(V, 2)) = (|V|(|V|-1))/2. $
 ]
 
 
 
-#satz[Anzahl der $k$-Teilmengen][
+#satz[
   Sei $A$ eine endliche Menge und $k ∈ ℕ$. Dann gilt
   $ abs(binom(A, k)) = (|A|^(underline(k)))/(k!). $
 ]<anzahlTeilmengen>
@@ -3401,7 +3412,7 @@
   Umstellen von $|A|^(underline(k)) = abs(binom(A,k))⋅k!$ ergibt die Behauptung.
 ]
 
-#notation[Binomialkoeffizient][
+#notation[Numerischer Binomialkoeffizient][
   Für $n ∈ ℕ$ und $k ∈ ℤ$ ist der *Binomialkoeffizient* „$n$ über $k$“ (englisch „$n$ choose $k$“)
   $ binom(n, k) := cases(
     (n^(underline(k)))/(k!) = (n!)/(k! ⋅ (n-k)!) & "falls" 0 ≤ k ≤ n,
@@ -3413,7 +3424,7 @@
   Sei $A$ eine endliche Menge und $k ∈ ℤ$. Dann gilt $abs(binom(A, k)) = binom(|A|, k)$.
 ]<binomZaehlt>
 
-#bemerkung[
+#bemerkung(slides: "titel")[Lotto][
   Die Zahl $binom(n, k)$ ist also die Anzahl der Möglichkeiten, aus $n$ Elementen $k$ auszuwählen, wenn die Reihenfolge egal ist. Beispielsweise gibt es beim Lotto „6 aus 49“
   $ binom(49, 6) = (49 ⋅ 48 ⋅ 47 ⋅ 46 ⋅ 45 ⋅ 44)/(6 ⋅ 5 ⋅ 4 ⋅ 3 ⋅ 2 ⋅ 1) = 13.983.816 $
   mögliche Tipps.
@@ -3430,7 +3441,7 @@
   Man kann das leicht durch Rechnen prüfen, aber wir nutzen die Gelegenheit, um einen bijektiven Beweis zu führen.
   Sei dazu $A := {1,…,n}$. Mit
   $ X := binom(A,k) "und" Y := binom(A,n-k) "folgt" |X| = binom(n,k) "und" |Y| = binom(n,n-k). $
-  Es genügt also, eine Bijektion zwischen $X$ und $Y$ anzugeben. Hier drängt sich die Komplementbildung $x ↦ x^C$ bezüglich $A$ auf. Formal nehmen wir diese Vorschrift sowohl für $f$ als auch für $g$ her. Gemäß @bijektiverBeweis sind folgende Dinge zu prüfen, die offensichtlich gelten:
+  Es genügt also, eine Bijektion zwischen $X$ und $Y$ anzugeben. Wir wenden @bijektiverBeweis an. In den Rollen von sowohl $f$ als auch $g$ dient die Komplementbildung bzgl $A$, also $2^A → 2^A$ mit $x ↦ x^C$. Folgende Dinge sind zu prüfen; es ist offensichtlich, dass sie gelten:
   $ "für alle" x ∈ X: quad x^C ∈ Y "sowie" (x^C)^C = x, \
     "für alle" y ∈ Y: quad y^C ∈ X "sowie" (y^C)^C = y. qedhere $
 ]
