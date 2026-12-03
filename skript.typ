@@ -3268,7 +3268,7 @@
 <sec:zaehlen>
 
 #skript[
-  In diesem Kapitel, das auch *Kombinatorik* heißen könnte, bestimmen wir die Größe endlicher Mengen, zum Beispiel die Anzahl wohlgeformter Klammerausdrücke einer gegebenen Länge. Wir werden nicht mehr übermäßig formal vorgehen wie in @KardinalitätEndlich, insbesondere schalten den gesunden Menschenverstand wieder an. Wir beginnen mit ein paar grundlegenden Ergebnisse. Dafür brauchen wir eine Schreibweise für Produkte absteigender Zahlen.
+  In diesem Kapitel, das auch *Kombinatorik* heißen könnte, bestimmen wir die Größe endlicher Mengen, zum Beispiel die Anzahl wohlgeformter Klammerausdrücke einer gegebenen Länge. Wir werden nicht mehr übermäßig formal vorgehen wie in @KardinalitätEndlich, insbesondere schalten wir den gesunden Menschenverstand wieder an. Wir beginnen mit ein paar grundlegenden Ergebnissen. Dafür brauchen wir eine Schreibweise für Produkte absteigender Zahlen.
 ]
 
 #notation[Fakultät und fallende Faktorielle][
@@ -3338,21 +3338,21 @@
 ]
 
 #notation[Einschränkung einer Funktion][
-  Ist $f : A → B$ eine Funktion und $X ⊆ A$ dann nennen wir
-  $ f|_X := {(a,b) ∈ f | a ∈ X } $
-  die *Einschränkung* von $f$ auf $A$. Es ergibt sich eine Funktion $f|_X : X → Y$ mit $f|_(X)(x) = f(x)$ für alle $x ∈ X$.
+  Ist $f : U → V$ eine Funktion und $X ⊆ U$, dann nennen wir
+  $ f|_X := {(u,v) ∈ f | u ∈ X } $
+  die *Einschränkung* von $f$ auf $X$. Es ergibt sich eine Funktion $f|_X : X → V$ mit $f|_(X)(x) = f(x)$ für alle $x ∈ X$.
 ]
 
 #technik[Bijektiver Beweis][
-  / (a): Gegeben zwei Anzahlen $a,b ∈ ℕ$. Wir wollen $a = b$ zeigen. Wir definieren dazu zwei Mengen $X$ und $Y$ für die $|X| = a$ und $|Y| = b$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|X| = |Y|$.
+  / (a): Gegeben zwei Anzahlen $a,b ∈ ℕ$. Wir wollen $a = b$ zeigen. Wir definieren dazu zwei Mengen $X$ und $Y$, für die $|X| = a$ und $|Y| = b$ gilt. Dies nennt man kombinatorische Interpretation. Wir zeigen dann $|X| = |Y|$.
   / (b): Wir wollen $|X| = |Y|$ zeigen. Wir konstruieren dazu eine Bijektion $f : X → Y$.#footnote[In @sec:cardinality ist das ja sogar die Definition von Gleichmächtigkeit.]
-  / (c): Wir wollen eine Bijektion zwischen $X$ und $Y$ finden. Wir geben dazu zwei Funktionen#footnote[Wir drücken uns hier bewusst darum, einen Definitionsbereich und Zielbereich anzugeben.] $f$ und $g$ an und prüfen:
+  / (c): Wir wollen eine Bijektion zwischen $X$ und $Y$ finden. Wir geben dazu zwei Funktionen $f : U → V$ und $g : V → U$ zwischen Mengen $U ⊇ X$ und $V ⊇ Y$ an und prüfen:
         + für alle $x ∈ X$ gilt $f(x) ∈ Y$ und $g(f(x)) = x$ und
         + für alle $y ∈ Y$ gilt $g(y) ∈ X$ und $f(g(y)) = y$.
 ]<bijektiverBeweis>
 
 #beweis[
-  Nur *(c)* braucht eine Begründung. Zur Prüfung von $f(x) ∈ Y$ gehören eigentlich zwei Dinge: Die Funktion $f$ muss auf jedes $x ∈ X$ anwendbar sein und dabei ein Element von $Y$ liefern. Wir erhalten also eine Funktion $f|_X : X → Y$. Analog ergibt sich eine Funktion $g|_Y : Y → X$. Die übrigen Bedingungen liefern $g|_Y ∘ f|_X = id_X$ und $f|_X ∘ g|_Y = id_Y$ und @bijektion-durch-umkehrung zeigt, dass $f|_X$ bijektiv ist.
+  Nur *(c)* braucht eine Begründung. Wegen $f(x) ∈ Y$ für alle $x ∈ X$ ist die Einschränkung eine Funktion $f|_X : X → Y$. Analog ist $g|_Y : Y → X$ eine Funktion. Die übrigen Bedingungen liefern $g|_Y ∘ f|_X = id_X$ und $f|_X ∘ g|_Y = id_Y$ und @bijektion-durch-umkehrung zeigt, dass $f|_X$ bijektiv ist.
 ]
 
 #beispiel(slides: "titel")[Jacken und Gäste][
@@ -3374,13 +3374,13 @@
 
 #notation[Mengenwertiger Binomialkoeffizient][
   Sei $A$ eine Menge und $k ∈ ℤ$. Wir schreiben
-  $ binom(A, k) := {B ⊆ A | |B| = k}. $
+  $ binom(A, k) := {B ⊆ A | |B| = k} $
   für die Menge der $k$-elementigen Teilmengen von $A$.
 ]<kTeilmengen>
 
 #uebung[
   Sei $A = {1,2,3,4}$. Bestimmen Sie:
-  + Die Binomialkoeffizenten $binom(A,1)$, $binom(A,2)$ und $binom(A,3)$.
+  + Die Binomialkoeffizienten $binom(A,1)$, $binom(A,2)$ und $binom(A,3)$.
   + Die Randfälle $binom(A,0)$ und $binom(A,4)$.
   + Die Sonderfälle $binom(A,23)$ und $binom(A,-1)$.
 ]
@@ -3441,7 +3441,7 @@
   Man kann das leicht durch Rechnen prüfen, aber wir nutzen die Gelegenheit, um einen bijektiven Beweis zu führen.
   Sei dazu $A := {1,…,n}$. Mit
   $ X := binom(A,k) "und" Y := binom(A,n-k) "folgt" |X| = binom(n,k) "und" |Y| = binom(n,n-k). $
-  Es genügt also, eine Bijektion zwischen $X$ und $Y$ anzugeben. Wir wenden @bijektiverBeweis an. In den Rollen von sowohl $f$ als auch $g$ dient die Komplementbildung bzgl $A$, also $2^A → 2^A$ mit $x ↦ x^C$. Folgende Dinge sind zu prüfen; es ist offensichtlich, dass sie gelten:
+  Es genügt also, eine Bijektion zwischen $X$ und $Y$ anzugeben. Wir wenden @bijektiverBeweis an. Sowohl als $f$ als auch als $g$ verwenden wir die Komplementbildung bzgl. $A$, also $2^A → 2^A$ mit $x ↦ x^C$. Folgende Dinge sind zu prüfen; es ist offensichtlich, dass sie gelten:
   $ "für alle" x ∈ X: quad x^C ∈ Y "sowie" (x^C)^C = x, \
     "für alle" y ∈ Y: quad y^C ∈ X "sowie" (y^C)^C = y. qedhere $
 ]
