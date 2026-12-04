@@ -3212,8 +3212,6 @@
   Die direkte Verbindung sieht man folgendermaßen. Angenommen, $ℳ$ wäre die Menge aller Mengen. Die Identität $id_ℳ : ℳ → ℳ$ nimmt die Rolle von $f$ im Beweis von @cantor ein. Die Diagonalmenge ist dann $D = {x ∈ ℳ | x ∉ x} = R$. Statt der Surjektivität benutzen wir, dass $D$ eine Menge ist und damit selbst in $ℳ$ liegt. Für $y := D$ gilt also $id_ℳ (y) = D$, und wie im Beweis folgt der Widerspruch $D ∈ D ⇔ D ∉ D$.
 ]
 
-#stand[nach Mittwoch 25.11.2026]
-
 #beobachtung[Teilmengen und Binärfolgen][
   #set enum(numbering: "(1)")
   + Für jede Menge $A$ entspricht $2^A$ den Funktionen von $A$ nach ${0,1}$:
@@ -3425,6 +3423,8 @@
   mögliche Tipps.
 ]
 
+#stand[nach Mittwoch 25.11.2026]
+
 === Rechenregeln
 
 #satz[Symmetrie][
@@ -3569,25 +3569,37 @@
 
 == Catalanzahlen und Binärbäume
 
-- Def: Ein *Binärbaum* ist rekursiv definiert: Ein Binärbaum ist entweder leer oder besteht aus einer Wurzel mit einem linken und einem rechten Binärbaum als Teilbäumen. (als rekursive Def schreiben)
-- (über die Anzahl Blätter oder Anzahl Knoten etwas sagen für später)
-- Illustratation.
-- Bemerkung: Hier kommt es auf die Reihenfolge an: Die beiden Binärbäume mit Wurzel und einem Kind (links bzw. rechts) sind verschieden, obwohl sie als Graphen isomorph sind.
-- Bemerkung: Die rekursive Definition passt zur strukturellen Induktion und zu rekursiven Datentypen in der Programmierung.
+- Def: Ein *Binärbaum* ist rekursiv definiert:
+  • ∅ ist ein Binärbaum.
+  • Sind T₁ und T₂ Binärbäume, so ist (T₁,T₂) ein Binärbaum.
+- Illustratation verschiedener Binärbäume. Auch zwei als Graphen Isomorphe Bäume, die als Binärbäume verschieden sind.
+- Bildunterschrift:
+  • ∅ wird dargestellt als ...
+  • (T₁,T₂) wird dargestellt als Kringel mit Linie nach links zu Darstellung von T₁ und Linie nach rechts zu einer Darstellung von T₂.
+- Die Anzahl (innerer) Knoten eines Binärbaums ist rekursive definiert als
+   |T| = cases(0 falls ∅, 1+|T₁|+|T₂| falls (T₁,T₂))
+- Bemerkung: Die rekursive Definition passt zu rekursiven Datentypen in der Programmierung. In der Programmierung sind in den inneren Knoten normalerweise Daten abgespeichert. Leere Binärbäume werden durch Nullzeiger repräsentiert.
 
-- Def: $C_n :=$ Anzahl der Binärbäume mit $n$ Knoten.
-  - Kleine Werte von Hand: $C_0 = 1$, $C_1 = 1$, $C_2 = 2$, $C_3 = 5$.
-- Satz (Rekursion): $C_(n+1) = sum_(i=0)^n C_i ⋅ C_(n-i)$.
-  - Beweis: Fallunterscheidung nach der Größe $i$ des linken Teilbaums. Die rekursive Definition der Binärbäume liefert direkt eine Bijektion.
-- Satz (Bijektion): Es gibt genauso viele wohlgeformte Klammerausdrücke mit $n$ Klammerpaaren wie Binärbäume mit $n$ Knoten.
-  - Beweis: Bijektion angeben; Rückrichtung über die rekursive Struktur.
-  - Bemerkung: Beide Objekte kennen wir schon: Klammerausdrücke aus der strukturellen Induktion, Binärbäume aus dem Kapitel über Funktionen.
-- Weitere Beispiele (jeweils Bijektion zu einem der obigen Objekte):
-  - Gitterwege von $(0,0)$ nach $(n,n)$, die nie oberhalb der Diagonale verlaufen (Dyck-Pfade)
-  - Triangulierungen eines konvexen Polygons
+- Def: $T_n :=$ Anzahl der Binärbäume mit $n$ Knoten.
+- Def: Catalanzahlen über $C₀ := 1$ und die Rekursion
+  $C_(n+1) = sum_(i=0)^n C_i ⋅ C_(n-i)$
+- Übung:
+  • Bestimmen Sie $T₀$, $T₁$, $T₂$, $T₃$.
+  • Bestimmen Sie $C₀$, $C₁$, $C₂$, $C₃$.
+- Satz (Rekursion): Es gilt $T_n = C_n$.
+  - Zeige: Es gilt $T₀ = C₀$ und es gilt die selbe Rekursion.
+  - Beweis: Fallunterscheidung nach der Größe $i$ des linken Teilbaums.
+- Def: (Dyck-Pfade, Aussprache „Di:k“) Gitterwege in schrägem Gitter von $(0,0)$ nach $(2n,0)$, die oberhalb der nie oberhalb der Diagonale verlaufen.
+- Illustration.
+- Satz: Sei $D_n$ die Anzahl der Dyck Pfade. D_n erfüllt genau die selbe Rekursion.
+  - Beweis: Fallunterscheidung nach der ersten Position wo der Dyck Pfad wieder bei $y = 0$ ist.
+  - Illustration.
+- Satz: Bijektion zwischen Dyck Pfaden und wohlgeformten Klammerausdrücken.
+  - die eine Richtung ist, dass Klammerausdruckspräfixe immer mindestens so viele "(" wie ")" haben. Schon gezeigt.
+  - die andere Richtung nutzt die Zerlegung aus dem Beweis vorher und starke Induktion über n.
+- Korollar: Die Anzahl der wohlgeformten Klammerausdrücke folgt auch der selben Rekursion. Man nennt Sie auch *Dyck Worte*.
 - Satz (geschlossene Formel): $C_n = 1/(n+1) binom(2n, n)$.
   - Beweis mit dem Spiegelungsprinzip
-- Bemerkung: $C_n$ zählt *geordnete* Bäume, nicht Isomorphieklassen von Bäumen. Bei Binärbäumen sind linkes und rechtes Kind unterscheidbar; als Graphen wären viele dieser Bäume isomorph.
 ]
 
 #if zeige(8) [
