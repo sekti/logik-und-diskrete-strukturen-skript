@@ -53,7 +53,15 @@
 //   gespiegelt: Index j: Die Schritte ab j werden zusätzlich an der Höhe nach
 //               j Schritten gespiegelt (in Rot) gezeichnet.
 //   linie:      Höhe einer gestrichelten Hilfslinie.
-#let dyckbild(w, s: 0.65, farben: (), gespiegelt: none, linie: none) = canvas(length: 1em, {
+//   von, bis:   kleinste bzw. größte gezeichnete Höhe (sonst automatisch).
+//               Damit lassen sich mehrere Bilder auf dieselbe Grundlinie bringen.
+//   gepunktet:  Liste von (von, bis): diese Schritte werden fein gepunktet gezeichnet.
+//   achse:      Liste von (x, inhalt): Beschriftungen unter der x-Achse.
+//   texte:      Liste von (x, y, inhalt): Beschriftungen an Gitterposition (x, y).
+//   verboten:   (a, b): Der Streifen zwischen x = a und x = b und zwischen
+//               y = 0 und y = 1 wird grau hinterlegt.
+#let dyckbild(w, s: 0.65, farben: (), gespiegelt: none, linie: none, von: none, bis: none,
+  gepunktet: (), achse: (), texte: (), verboten: none) = canvas(length: 1em, {
   import draw: *
   let schritte = w.clusters().filter(c => c != " ").map(c => if c == "(" or c == "↑" { 1 } else { -1 })
   let n = schritte.len()
@@ -63,10 +71,16 @@
     let h = hoehen.at(gespiegelt)
     hoehen.slice(gespiegelt).map(y => 2 * h - y)
   }
-  let ymin = calc.min(0, ..hoehen, ..spiegel, if linie == none { 0 } else { linie })
-  let ymax = calc.max(0, ..hoehen, ..spiegel)
+  let ymin = calc.min(0, ..hoehen, ..spiegel, if linie == none { 0 } else { linie },
+    if von == none { 0 } else { von })
+  let ymax = calc.max(0, ..hoehen, ..spiegel, if bis == none { 0 } else { bis })
   let p(x, y) = (x * s, y * s)
 
+  // Verbotener Bereich über der x-Achse
+  if verboten != none {
+    let (a, b) = verboten
+    rect(p(a, 0), p(b, 1), fill: luma(88%), stroke: none)
+  }
   // Gitterpunkte, auch die nicht erreichbaren mit ungerader Koordinatensumme
   for x in range(n + 1) {
     for y in range(ymin, ymax + 1) {
@@ -89,7 +103,22 @@
   for i in range(n) {
     let farbe = black
     for (von, bis, f) in farben { if von <= i and i < bis { farbe = f } }
-    line(p(i, hoehen.at(i)), p(i + 1, hoehen.at(i + 1)), stroke: (paint: farbe, thickness: 1.2pt))
+    let strich = (paint: farbe, thickness: 1.2pt)
+    for (von, bis) in gepunktet {
+      if von <= i and i < bis { strich.insert("dash", "dotted"); strich.insert("thickness", 0.9pt) }
+    }
+    line(p(i, hoehen.at(i)), p(i + 1, hoehen.at(i + 1)), stroke: strich)
   }
-  for i in range(n + 1) { circle(p(i, hoehen.at(i)), radius: 0.07, fill: black, stroke: none) }
+  // Ecken; innerhalb eines gefärbten Stücks in dessen Farbe
+  for i in range(n + 1) {
+    let farbe = black
+    for (von, bis, f) in farben { if von < i and i < bis { farbe = f } }
+    circle(p(i, hoehen.at(i)), radius: 0.07, fill: farbe, stroke: none)
+  }
+  // Beschriftungen
+  for (x, inhalt) in achse {
+    line(p(x, 0), (x * s, -0.25), stroke: (paint: luma(55%), thickness: 0.5pt))
+    content((x * s, ymin * s - 0.35), anchor: "north", inhalt)
+  }
+  for (x, y, inhalt) in texte { content(p(x, y), inhalt) }
 })

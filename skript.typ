@@ -3577,21 +3577,22 @@
 }
 
 #skript[
-  Wir kommen auf die Frage aus der Einleitung zurück: Wie viele wohlgeformte Klammerausdrücke mit $n$ Klammerpaaren gibt es? Die Antwort sind die Catalanzahlen. Sie zählen auch Binärbäume und gewisse Gitterwege, und wir beginnen mit den Binärbäumen.
+  In diesem Abschnitt lernen wir Catalanzahlen kennen. Sie zählen wohlgeformte Klammerausdrücke, Binärbäume und gewisse Gitterwege, jeweils von einer gewissen Länge oder Größe.
 ]
+
+=== Binärbäume
 
 #definition[Binärbaum][
   Die Menge der *Binärbäume* ist rekursiv definiert:
   + Der *leere Baum* $∅$ ist ein Binärbaum.
   + Sind $L$ und $R$ Binärbäume, so ist auch $(L,R)$ ein Binärbaum. Man nennt $L$ den *linken* und $R$ den *rechten Teilbaum*.
-  Implizit: Nichts anderes ist ein Binärbaum.
 ]<binaerbaumDef>
 
-#notation[Darstellung von Binärbäumen][
-  Wir zeichnen $∅$ als kleines Quadrat. Einen Binärbaum $(L,R)$ zeichnen wir als Kreis, von dem eine Linie nach links unten zur Zeichnung von $L$ und eine Linie nach rechts unten zur Zeichnung von $R$ führt. Die Kreise heißen *(innere) Knoten*, die Quadrate *äußere Knoten*.
+#notation(slides: 0)[Darstellung von Binärbäumen][
+  Wir zeichnen $∅$ als kleines Quadrat. Einen Binärbaum $(L,R)$ zeichnen wir als Kreis, von dem eine Linie nach links unten zur Zeichnung von $L$ und eine Linie nach rechts unten zur Zeichnung von $R$ führt. Die Kreise heißen *(innere) Knoten*, die Quadrate *äußere Knoten*. Anders als bei Graphen hat die relative Position der Knoten in der Zeichnung eine Bedeutung.
 ]
 
-#abbildung(caption: [Einige Binärbäume, jeweils gezeichnet und als geschachteltes Tupel.])[
+#abbildung(caption: [Verschiedene Binärbäume, jeweils gezeichnet und als geschachteltes Tupel.])[
   #grid(
     columns: 5,
     column-gutter: 1.5em,
@@ -3606,18 +3607,15 @@
   )
 ]<binaerbaumBild>
 
-#bemerkung[Links und rechts][
-  Die Binärbäume $((∅,∅),∅)$ und $(∅,(∅,∅))$ sind verschieden, denn ihre linken Teilbäume sind verschieden. Betrachtet man nur die Kreise und die Linien zwischen ihnen als Graph, so erhält man in beiden Fällen einen Pfad mit zwei Knoten. Als Graphen sind die beiden also isomorph. Bei Binärbäumen kommt es dagegen darauf an, ob ein Teilbaum links oder rechts hängt.
+#bemerkung(slides: "titel")[Binärbäume in der Programmierung][
+  Die rekursive Definition entspricht einem rekursiven Datentyp. In Programmen speichert man in den inneren Knoten in der Regel zusätzlich Daten und der leere Baum wird durch einen Nullzeiger dargestellt.
 ]
 
-#definition[Knotenzahl][
-  Die Anzahl $knoten(T)$ der (inneren) Knoten eines Binärbaums $T$ ist rekursiv definiert durch
-  $ knoten(∅) := 0 quad "und" quad knoten((L,R)) := 1 + knoten(L) + knoten(R). $
+#beobachtung[Knotenzahl][
+  Die Anzahl innerer Knoten eines Binärbaums $B$ ist
+  $ knoten(B) := cases(0 & "falls" B = ∅, 1 + knoten(L) + knoten(R) & "falls" B = (L,R).) $
 ]
 
-#bemerkung[Binärbäume in der Programmierung][
-  Die rekursive Definition entspricht einem rekursiven Datentyp. In Programmen speichert man in den inneren Knoten in der Regel zusätzlich Daten, etwa Zahlen oder Namen. Der leere Baum wird meist durch einen Nullzeiger dargestellt. Viele Algorithmen auf Binärbäumen folgen genau der rekursiven Struktur, so wie die Definition von $knoten$.
-]
 
 #definition[Catalanzahlen][
   Die *Catalanzahlen* $C_0, C_1, C_2, …$ sind rekursiv definiert durch $C_0 := 1$ und
@@ -3625,16 +3623,21 @@
 ]<catalanDef>
 
 #notation[
-  Für $n ∈ ℕ$ sei $T_n$ die Anzahl der Binärbäume $T$ mit $knoten(T) = n$.
+  Für $n ∈ ℕ$ sei $T_n$ die Anzahl der Binärbäume $B$ mit $knoten(B) = n$.
 ]
 
 #uebung[
-  + Bestimmen Sie $T_0$, $T_1$, $T_2$ und $T_3$, indem Sie alle Binärbäume mit höchstens drei Knoten zeichnen.
+  + Bestimmen Sie $T_0$, $T_1$, $T_2$ und $T_3$, indem Sie alle Binärbäume mit höchstens drei Knoten angeben.
   + Bestimmen Sie $C_0$, $C_1$, $C_2$ und $C_3$.
 ]
 
 #loesung[
-  + Der einzige Binärbaum ohne Knoten ist $∅$, der einzige mit einem Knoten ist $(∅,∅)$. Mit zwei Knoten gibt es $((∅,∅),∅)$ und $(∅,(∅,∅))$. Die fünf Binärbäume mit drei Knoten zeigt @catalanBild. Also gilt $T_0 = 1$, $T_1 = 1$, $T_2 = 2$ und $T_3 = 5$.
+  + Wir zeichnen jeweils alle Binärbäume mit der gegebenen Knotenzahl:
+    #let mb(t) = box(baseline: 45%, binbaumbild(t, sx: 0.45, sy: 0.75))
+    $ T_0 &= abs({thin #mb(none) thin }) = 1, \
+      T_1 &= abs({thin #mb((none, none)) thin }) = 1, \
+      T_2 &= abs({thin #mb(((none, none), none)) thin, quad #mb((none, (none, none))) thin }) = 2, \
+      T_3 &= abs({thin #mb((none, (none, (none, none)))) thin, quad #mb((none, ((none, none), none))) thin, quad #mb(((none, none), (none, none))) thin, quad #mb(((none, (none, none)), none)) thin, quad #mb((((none, none), none), none)) thin }) = 5. $
   + Es gilt $C_0 = 1$ und
     $ C_1 &= C_0 C_0 = 1, \
       C_2 &= C_0 C_1 + C_1 C_0 = 2, \
@@ -3646,46 +3649,71 @@
 ]<binaerbaeumeCatalan>
 
 #beweis[
-  Es gilt $T_0 = 1 = C_0$, denn $∅$ ist der einzige Binärbaum ohne Knoten. Wir zeigen unten, dass die Zahlen $T_n$ dieselbe Rekursion erfüllen wie die $C_n$:
-  $ T_(n+1) = sum_(i=0)^n T_i ⋅ T_(n-i) quad "für alle" n ∈ ℕ. $
-  Daraus folgt $T_n = C_n$ mit starker Induktion (@starkeInduktion) über $n$: Gilt $T_i = C_i$ für alle $i ≤ n$ (IV), so folgt
-  $ T_(n+1) = sum_(i=0)^n T_i ⋅ T_(n-i) =^"IV" sum_(i=0)^n C_i ⋅ C_(n-i) = C_(n+1). $
-
-  Zur Rekursion: Sei $n ∈ ℕ$, und sei $𝒯_m$ die Menge der Binärbäume mit $m$ Knoten. Ein Binärbaum mit $n + 1 ≥ 1$ Knoten ist nicht leer, hat also die Form $(L,R)$ mit $knoten(L) + knoten(R) = n$. Wir unterscheiden nach der Knotenzahl $i := knoten(L) ∈ {0,…,n}$ des linken Teilbaums. Der rechte Teilbaum hat dann $n - i$ Knoten. Für festes $i$ sind die Binärbäume mit $n+1$ Knoten und $i$ Knoten im linken Teilbaum also genau die Paare $(L,R) ∈ 𝒯_i × 𝒯_(n-i)$. Davon gibt es nach @zaehlenBisher (1) genau $T_i ⋅ T_(n-i)$. Weil sich die Fälle für verschiedene $i$ nicht überschneiden, liefert @zaehlenBisher (3) die Rekursion.
+  Es gilt $T_0 = C_0 = 1$. Sei nun $n ∈ ℕ$ und $B$ ein Binärbaum mit $n+1$ Knoten. Dann ist $B = (L,R)$ mit $knoten(L) + knoten(R) = n$. Wir können $B$ also in drei Schritten festlegen und zählen, wie viele Möglichkeiten wir haben:
+  + Wir legen die Anzahl $i ∈ {0,…,n}$ der Knoten im linken Teilbaum fest.
+  + Wir wählen einen Binärbaum $L$ mit $knoten(L) = i$. Dafür gibt es $T_i$ Möglichkeiten.
+  + Wir wählen einen Binärbaum $R$ mit $knoten(R) = n-i$. Dafür gibt es $T_(n-i)$ Möglichkeiten.
+  Jede Wahl liefert einen anderen Baum, und jeder Baum mit $n+1$ Knoten entsteht so. Die Schritte 2 und 3 sind unabhängig voneinander, ihre Anzahlen werden multipliziert. Weil diese Anzahlen von $i$ abhängen, summieren wir über die Wahl in Schritt 1 und erhalten
+  $ T_(n+1) = sum_(i=0)^n T_i ⋅ T_(n-i). $
+  Das ist dieselbe Rekursion wie für die Catalanzahlen. Weil auch der Startwert gleich ist, folgt $T_n = C_n$ für alle $n ∈ ℕ$. Formal zeigt man das mit starker Induktion (@starkeInduktion), wir lassen sie hier weg.
 ]
 
 === Dyck-Pfade
-
-#definition[Dyck-Pfad][
-  Für ein Wort $w ∈ {↑,↓}^*$ sei die *Höhe* $h(w)$ die Anzahl der Zeichen $↑$ in $w$ minus die Anzahl der Zeichen $↓$ in $w$. Ein *Dyck-Pfad* (nach Walther von Dyck, Aussprache „Di:k“) ist ein Wort $w ∈ {↑,↓}^*$ mit $h(w) = 0$ und $h(p) ≥ 0$ für jedes Präfix $p$ von $w$. Ein Dyck-Pfad der Länge $2n$ enthält also je $n$ Zeichen $↑$ und $↓$. Für $n ∈ ℕ$ sei $D_n$ die Anzahl der Dyck-Pfade der Länge $2n$.
-]<dyckDef>
-
-#skript[
-  Wir zeichnen $↑$ als Schritt um $(1,1)$ und $↓$ als Schritt um $(1,-1)$. Ein Wort $w$ wird so zu einem Weg, der in $(0,0)$ beginnt. Nach einem Präfix $p$ ist der Weg auf der Höhe $h(p)$. Dyck-Pfade sind genau die Wege, die bei $(2n,0)$ enden und nie unter die $x$-Achse geraten.
+#definition[Gitterpfad][
+  Ein *Gitterpfad* in der Ebene startet bei Position $(0,0)$ und springt in jedem Schritt nach oben rechts oder unten rechts, also um $↑ := (1,1)$ oder um $↓ := (1,-1)$. Wir schreiben ihn als Wort $w ∈ {↑,↓}^*$.
 ]
 
-#abbildung(caption: [Der Dyck-Pfad $↑↑↓↑↑↓↓↓↑↓$ der Länge $10$.])[
-  #dyckbild("↑↑↓↑↑↓↓↓↑↓")
+#definition[Dyck-Pfad][
+    Ein *Dyck-Pfad* #skript[(nach Walther von Dyck, Aussprache „Di:k“)] ist ein Gitterpfad, der nie unter die $x$-Achse fällt und auf der $x$-Achse endet.
+]
+
+#abbildung(caption: [Die Gitterpfade $↑↓↓↓↑↓↑↑↓↓$ und $↑↑↓↑↑↓↓↓↑↓$ der Länge $10$. Der linke Pfad ist kein Dyck-Pfad, der rechte schon.])[
+  #grid(
+    columns: 2,
+    column-gutter: 3em,
+    dyckbild("↑↓↓↓↑↓↑↑↓↓", von: -2, bis: 3),
+    dyckbild("↑↑↓↑↑↓↓↓↑↓", von: -2, bis: 3),
+  )
+]
+
+#beobachtung[
+  Ein Dyck-Pfad hat stets gerade Länge. Ist er nicht leer, so beginnt er mit $↑$ und endet mit $↓$.
+]
+#beweis[
+  Der Pfad wechselt mit jedem Schritt zwischen geraden und ungeraden $y$-Koordinaten und die Start- und Zielposition ist $0$, also muss die Länge gerade sein. Ein Start mit $↓$ oder Ende mit $↑$ würde unter die $x$-Achse führen.
+]
+
+#notation[
+  Für $n ∈ ℕ$ sei $D_n$ die Anzahl der Dyck-Pfade der Länge $2n$.
 ]
 
 #satz[Dyck-Pfade][
   Für alle $n ∈ ℕ$ gilt $D_n = C_n$.
 ]<dyckCatalan>
 
-#beweis[
-  Der einzige Dyck-Pfad der Länge $0$ ist das leere Wort, also gilt $D_0 = 1 = C_0$. Wie im Beweis von @binaerbaeumeCatalan genügt es daher, die Rekursion
-  $ D_(n+1) = sum_(i=0)^n D_i ⋅ D_(n-i) quad "für alle" n ∈ ℕ $
-  zu zeigen. Sei dazu $P$ ein Dyck-Pfad der Länge $2(n+1)$. Das erste Zeichen von $P$ ist $↑$, sonst hätte das Präfix der Länge $1$ negative Höhe. Wir unterscheiden nach der ersten Stelle, an der $P$ wieder die Höhe $0$ erreicht. Sie ist gerade, weil $↑$ und $↓$ dort gleich oft vorkommen. Sei sie $2(i+1)$ mit $i ∈ {0,…,n}$. Dann ist das Zeichen an dieser Stelle ein $↓$, und $P$ hat die Form
-  $ P = ↑ P_1 ↓ P_2 $
-  mit Wörtern $P_1$ der Länge $2i$ und $P_2$ der Länge $2(n-i)$, siehe @dyckZerlegung.
-  - $P_1$ ist ein Dyck-Pfad: Auf dem Stück zwischen den Stellen $1$ und $2i+1$ ist die Höhe von $P$ mindestens $1$, denn $P$ erreicht die Höhe $0$ erst an Stelle $2(i+1)$. Also hat jedes Präfix von $P_1$ eine Höhe von mindestens $1 - 1 = 0$. Außerdem gilt $h(P_1) = 0$. Bildlich ist $P_1$ ein um eins nach oben verschobener Dyck-Pfad.
-  - $P_2$ ist ein Dyck-Pfad, denn er beginnt und endet auf Höhe $0$ und kann wie $P$ nicht unter die Höhe $0$ geraten.
-  Ist umgekehrt $P_1$ ein Dyck-Pfad der Länge $2i$ und $P_2$ einer der Länge $2(n-i)$, so ist $↑ P_1 ↓ P_2$ ein Dyck-Pfad der Länge $2(n+1)$, der die Höhe $0$ zum ersten Mal an Stelle $2(i+1)$ wieder erreicht. Für festes $i$ entsprechen die betrachteten Pfade $P$ also genau den Paaren $(P_1, P_2)$, und davon gibt es $D_i ⋅ D_(n-i)$. Summieren über $i$ liefert die Rekursion.
+#beweisansatz[
+  Nehmen wir an, dass $P$ ein Dyck-Pfad ist, der an einem Zwischenschritt auf die $x$-Achse zurückkehrt. Wenn wir $P$ dort in zwei Teile $P_1$ und $P_2$ schneiden, dann sind beide Teile selbst kürzere Dyck-Pfade. Wir wollen nun über alle möglichen Zwischenstellen summieren und für die Anzahl der Teilpfade auf Rekursion vertrauen.
+
+  Ein Problem ist hierbei, dass ein Dyck-Pfad _mehrfach_ (oder gar nicht) auf die $x$-Achse zurückkehren kann, entsprechend mehrere (oder keine) Zerlegungen hat und nicht genau einmal gezählt werden würde. Ein wichtiges Detail im folgenden Beweis ist daher, dass wir den _letzten_ Stopp auf der $x$-Achse betrachten.
 ]
 
-#abbildung(caption: [Zerlegung des Dyck-Pfads $P = ↑↑↓↑↓↓↑↑↓↓$ als $P = ↑ P_1 ↓ P_2$ mit $P_1 = ↑↓↑↓$ (rot, um eins nach oben verschoben) und $P_2 = ↑↑↓↓$ (blau).])[
-  #dyckbild("↑↑↓↑↓↓↑↑↓↓", farben: ((1, 5, catalanRot), (6, 10, catalanBlau)))
-]<dyckZerlegung>
+#beweis[
+  Sei $n ∈ ℕ$. Wir wollen $D_(n+1)$ bestimmen. Sei dazu $P$ ein Dyck-Pfad der Länge $2(n+1) > 0$. Wir betrachten den vorletzten Zeitpunkt, zu dem $P$ die $x$-Achse berührt. Den gibt es, weil $P$ auf der $x$-Achse startet und endet. Dieser Zeitpunkt ist gerade, hat also die Form $2i$ mit $i ∈ {0,1,…,n}$. Damit hat $P$ folgende Gestalt:
+  #align(center, dyckbild("↑↑↓↓↑↓↑↑↓↑↑↓↓↓",
+    gepunktet: ((0, 6), (7, 13)),
+    farben: ((0, 6, catalanRot), (7, 13, catalanBlau)),
+    verboten: (7, 13),
+    achse: ((0, $0$), (6, $2i$), (14, $2(n+1)$)),
+    s: 0.8,
+    texte: ((2, 3.1, text(catalanRot, $P_1$)), (11, 4.1, text(catalanBlau, $P'_2$))),
+  ))
+  - $P = P_1 P_2$, wobei $P_1$ die Länge $2i$ hat (für $i = 0$ ist $P_1$ leer). Sowohl $P_1$ als auch $P_2$ sind Dyck-Pfade.
+  - $P_1$ kann ein beliebiger Dyck-Pfad der Länge $2i$ sein. Das ergibt $D_i$ Möglichkeiten.
+  - $P_2$ ist nicht beliebig: Nach Wahl von $i$ macht $P_2$ keinen Zwischenstopp auf der $x$-Achse, der grau markierte Bereich im Bild ist also verboten. Das heißt gerade, dass $P_2 = ↑ P'_2 ↓$ gilt, wobei $P'_2$ ein Dyck-Pfad ist. Für $P'_2$ ist jeder Dyck-Pfad der Länge $2(n+1) - 2i - 2 = 2(n-i)$ möglich. Das ergibt $D_(n-i)$ Möglichkeiten.
+  Wir summieren über alle Wahlen von $i$ und multiplizieren jeweils die Anzahlen der Möglichkeiten für $P_1$ und $P'_2$:
+  $ D_(n+1) = sum_(i=0)^n D_i ⋅ D_(n-i). $
+  Das ist dieselbe Rekursion wie für die Catalanzahlen. Weil auch der Startwert $D_0 = 1$ gleich ist (der leere Pfad ist ein Dyck-Pfad), folgt die Behauptung wie im Beweis von @binaerbaeumeCatalan.
+]
 
 === Klammerausdrücke
 
@@ -3695,8 +3723,8 @@
 
 #beweis[
   Nach @dyckCatalan genügt es, $K_n = D_n$ zu zeigen. Sei $X$ die Menge der wohlgeformten Klammerausdrücke der Länge $2n$ und $Y$ die Menge der Dyck-Pfade der Länge $2n$. Wir wenden @bijektiverBeweis an. Die Funktion $f : {(,)}^* → {↑,↓}^*$ ersetze in einem Wort jedes „$($“ durch $↑$ und jedes „$)$“ durch $↓$. Die Funktion $g : {↑,↓}^* → {(,)}^*$ mache das rückgängig. Offensichtlich gilt $g(f(x)) = x$ und $f(g(y)) = y$ für alle Wörter $x$ und $y$. Es bleibt zu prüfen:
-  + *Für $x ∈ X$ gilt $f(x) ∈ Y$.* Nach @klammerBalance enthält $x$ gleich viele öffnende wie schließende Klammern, also gilt $h(f(x)) = 0$. Nach @klammerPraefix enthält kein Präfix von $x$ mehr schließende als öffnende Klammern, also hat jedes Präfix von $f(x)$ eine Höhe von mindestens $0$.
-  + *Für $y ∈ Y$ gilt $g(y) ∈ X$.* Wir verwenden starke Induktion über $n$. Für $n = 0$ ist $y$ das leere Wort und $g(y)$ der leere Ausdruck, der nach Regel 1 aus @klammerDef wohlgeformt ist. Für $n ≥ 1$ zerlegen wir $y = ↑ P_1 ↓ P_2$ wie im Beweis von @dyckCatalan. Dabei sind $P_1$ und $P_2$ Dyck-Pfade, die kürzer als $y$ sind. Nach IV sind $k_1 := g(P_1)$ und $k_2 := g(P_2)$ wohlgeformt. Dann ist $(k_1)$ nach Regel 3 wohlgeformt und $g(y) = (k_1) k_2$ nach Regel 2. #qedhere
+  + *Für $x ∈ X$ gilt $f(x) ∈ Y$.* Nach $k$ Schritten hat $f(x)$ die $y$-Koordinate „Anzahl öffnender minus Anzahl schließender Klammern unter den ersten $k$ Zeichen von $x$“. Nach @klammerBalance enthält $x$ gleich viele öffnende wie schließende Klammern, also endet $f(x)$ auf der $x$-Achse. Nach @klammerPraefix enthält kein Präfix von $x$ mehr schließende als öffnende Klammern, also fällt $f(x)$ nie unter die $x$-Achse.
+  + *Für $y ∈ Y$ gilt $g(y) ∈ X$.* Wir verwenden starke Induktion über $n$. Für $n = 0$ ist $y$ das leere Wort und $g(y)$ der leere Ausdruck, der nach Regel 1 aus @klammerDef wohlgeformt ist. Für $n ≥ 1$ zerlegen wir $y = P_1 ↑ P'_2 ↓$ wie im Beweis von @dyckCatalan. Dabei sind $P_1$ und $P'_2$ Dyck-Pfade, die kürzer als $y$ sind. Nach IV sind $k_1 := g(P_1)$ und $k_2 := g(P'_2)$ wohlgeformt. Dann ist $(k_2)$ nach Regel 3 wohlgeformt und $g(y) = k_1 (k_2)$ nach Regel 2. #qedhere
 ]
 
 #bemerkung[Dyck-Wörter][
@@ -3720,13 +3748,13 @@
 ]<catalanBild>
 
 #uebung[
-  Wir ordnen jedem Binärbaum $T$ rekursiv ein Wort $φ(T) ∈ {(,)}^*$ zu:
+  Wir ordnen jedem Binärbaum $B$ rekursiv ein Wort $φ(B) ∈ {(,)}^*$ zu:
   $ φ(∅) := "leeres Wort" quad "und" quad φ((L,R)) := (φ(L)) φ(R). $
   Bestimmen Sie $φ$ für die Bäume aus @binaerbaumBild. Zeigen Sie, dass $φ$ eine Bijektion zwischen den Binärbäumen mit $n$ Knoten und den wohlgeformten Klammerausdrücken der Länge $2n$ ist.
 ]
 
 #loesung[
-  Für die Bäume aus @binaerbaumBild erhält man der Reihe nach das leere Wort, $()$, $(())$, $()()$ und $(())(())$. Dass $φ(T)$ wohlgeformt ist und die Länge $2 knoten(T)$ hat, zeigt man mit struktureller Induktion. Für die Umkehrabbildung übersetzt man einen Klammerausdruck mit $f$ in einen Dyck-Pfad und zerlegt diesen wie im Beweis von @dyckCatalan als $↑ P_1 ↓ P_2$. Dem Ausdruck $(g(P_1)) g(P_2)$ ordnet man rekursiv den Baum $(L,R)$ mit den Bäumen $L$ und $R$ zu, die $g(P_1)$ und $g(P_2)$ entsprechen.
+  Für die Bäume aus @binaerbaumBild erhält man der Reihe nach das leere Wort, $()$, $(())$, $()()$ und $(())(())$. Dass $φ(B)$ wohlgeformt ist und die Länge $2 knoten(B)$ hat, zeigt man mit struktureller Induktion. Für die Umkehrabbildung übersetzt man einen nichtleeren Klammerausdruck mit $f$ in einen Dyck-Pfad und zerlegt diesen an der ersten Stelle, an der er wieder die $x$-Achse berührt, als $↑ P_1 ↓ P_2$ mit Dyck-Pfaden $P_1$ und $P_2$ (analog zum Beweis von @dyckCatalan). Dem Ausdruck $(g(P_1)) g(P_2)$ ordnet man rekursiv den Baum $(L,R)$ mit den Bäumen $L$ und $R$ zu, die $g(P_1)$ und $g(P_2)$ entsprechen.
 ]
 
 === Eine geschlossene Formel
@@ -3737,12 +3765,12 @@
 ]<catalanFormel>
 
 #beweis[
-  Nach @dyckCatalan genügt es, $D_n$ zu bestimmen. Sei $W$ die Menge der Wörter aus je $n$ Zeichen $↑$ und $↓$. Ein solches Wort ist durch die $n$ Stellen festgelegt, an denen $↑$ steht. Nach @binomZaehlt gilt also $|W| = binom(2n, n)$. Die Dyck-Pfade sind genau die Wörter in $W$, bei denen kein Präfix die Höhe $-1$ hat. Sei $S ⊆ W$ die Menge der übrigen, „schlechten“ Wörter. Dann gilt $D_n = |W| - |S|$.
+  Nach @dyckCatalan genügt es, $D_n$ zu bestimmen. Sei $W$ die Menge der Gitterpfade der Länge $2n$, die auf der $x$-Achse enden, also bei $(2n, 0)$. Das sind genau die Wörter aus je $n$ Zeichen $↑$ und $↓$. Ein solches Wort ist durch die $n$ Stellen festgelegt, an denen $↑$ steht. Nach @binomZaehlt gilt also $|W| = binom(2n, n)$. Die Dyck-Pfade sind genau die Pfade in $W$, die die Gerade $y = -1$ nie berühren. Sei $S ⊆ W$ die Menge der übrigen, „schlechten“ Pfade. Dann gilt $D_n = |W| - |S|$.
 
-  Wir zeigen $|S| = |W'|$, wobei $W'$ die Menge der Wörter aus $n-1$ Zeichen $↑$ und $n+1$ Zeichen $↓$ ist. Dazu verwenden wir @bijektiverBeweis mit der folgenden Vorschrift, die wir sowohl für $f$ als auch für $g$ verwenden: Erreicht ein Wort irgendwo die Höhe $-1$, so sei $j$ die Länge des kürzesten Präfixes mit Höhe $-1$. Wir vertauschen in allen Zeichen nach der Stelle $j$ die Zeichen $↑$ und $↓$. Bildlich spiegeln wir den Weg ab der Stelle $j$ an der Geraden $y = -1$, siehe @spiegelung.
-  + *Für $w ∈ S$ gilt $f(w) ∈ W'$.* Der Teil von $w$ nach der Stelle $j$ führt von Höhe $-1$ zu Höhe $0$, hat also Höhe $1$. Nach dem Vertauschen hat er Höhe $-1$, also endet $f(w)$ auf Höhe $-2$. Ein Wort der Länge $2n$ mit Höhe $-2$ enthält $n-1$ Zeichen $↑$ und $n+1$ Zeichen $↓$.
-  + *Für $w' ∈ W'$ gilt $g(w') ∈ S$.* Das Wort $w'$ beginnt auf Höhe $0$ und endet auf Höhe $-2$. Weil jedes Zeichen die Höhe um genau $1$ ändert, erreicht $w'$ irgendwo die Höhe $-1$. Die Vorschrift ist also anwendbar, und wie eben sieht man, dass $g(w')$ auf Höhe $0$ endet. Weil $g(w')$ an der Stelle $j$ die Höhe $-1$ hat, ist $g(w') ∈ S$.
-  + *Es gilt $g(f(w)) = w$ und $f(g(w')) = w'$.* Das Vertauschen ändert die ersten $j$ Zeichen nicht. Daher ist $j$ auch für das Ergebnis die Länge des kürzesten Präfixes mit Höhe $-1$, und zweimaliges Vertauschen ergibt das ursprüngliche Wort.
+  Wir zeigen $|S| = |W'|$, wobei $W'$ die Menge der Gitterpfade der Länge $2n$ ist, die bei $(2n, -2)$ enden, also aus $n-1$ Zeichen $↑$ und $n+1$ Zeichen $↓$ bestehen. Dazu verwenden wir @bijektiverBeweis mit der folgenden Vorschrift, die wir sowohl für $f$ als auch für $g$ verwenden: Berührt ein Pfad die Gerade $y = -1$, so sei $j$ die $x$-Koordinate der ersten Berührung. Wir vertauschen in allen Zeichen nach der Stelle $j$ die Zeichen $↑$ und $↓$. Bildlich spiegeln wir den Pfad ab der Stelle $j$ an der Geraden $y = -1$, siehe @spiegelung.
+  + *Für $w ∈ S$ gilt $f(w) ∈ W'$.* Der Teil von $w$ nach der Stelle $j$ führt vom Punkt $(j, -1)$ zum Punkt $(2n, 0)$, steigt also insgesamt um $1$. Nach dem Vertauschen fällt er insgesamt um $1$, also endet $f(w)$ bei $(2n, -2)$.
+  + *Für $w' ∈ W'$ gilt $g(w') ∈ S$.* Der Pfad $w'$ beginnt auf der $x$-Achse und endet bei $y = -2$. Weil jeder Schritt die $y$-Koordinate um genau $1$ ändert, berührt $w'$ die Gerade $y = -1$. Die Vorschrift ist also anwendbar, und wie eben sieht man, dass $g(w')$ bei $(2n, 0)$ endet. Weil $g(w')$ die Gerade $y = -1$ an der Stelle $j$ berührt, ist $g(w') ∈ S$.
+  + *Es gilt $g(f(w)) = w$ und $f(g(w')) = w'$.* Das Vertauschen ändert die ersten $j$ Zeichen nicht. Daher ist $j$ auch für das Ergebnis die Stelle der ersten Berührung der Geraden $y = -1$, und zweimaliges Vertauschen ergibt den ursprünglichen Pfad.
   Ein Wort in $W'$ ist durch die $n - 1$ Stellen festgelegt, an denen $↑$ steht, also gilt $|S| = |W'| = binom(2n, n-1)$. Wegen
   $ binom(2n, n-1) = ((2n)!)/((n-1)! ⋅ (n+1)!) = n/(n+1) ⋅ ((2n)!)/(n! ⋅ n!) = n/(n+1) binom(2n, n) $
   folgt
@@ -3750,7 +3778,7 @@
   Für $n = 0$ stimmt die Rechnung ebenfalls, denn dann gilt $binom(0, -1) = 0$. #qedhere
 ]
 
-#abbildung(caption: [Das schlechte Wort $w = ↑↓↓↓↑↑↑↓$ (schwarz) erreicht die Höhe $-1$ zuerst nach $j = 3$ Zeichen. Ab dort gespiegelt ergibt sich $f(w) = ↑↓↓↑↓↓↓↑$ (rot gestrichelt), das auf Höhe $-2$ endet.])[
+#abbildung(caption: [Der schlechte Pfad $w = ↑↓↓↓↑↑↑↓$ (schwarz) berührt die Gerade $y = -1$ zuerst bei $j = 3$. Ab dort gespiegelt ergibt sich $f(w) = ↑↓↓↑↓↓↓↑$ (rot gestrichelt), der bei $(8, -2)$ endet.])[
   #dyckbild("↑↓↓↓↑↑↑↓", gespiegelt: 3, linie: -1)
 ]<spiegelung>
 
