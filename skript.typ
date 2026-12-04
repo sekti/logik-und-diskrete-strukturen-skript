@@ -3571,13 +3571,13 @@
 
 - Def: Ein *Binärbaum* ist rekursiv definiert:
   • ∅ ist ein Binärbaum.
-  • Sind T₁ und T₂ Binärbäume, so ist (T₁,T₂) ein Binärbaum.
-- Illustratation verschiedener Binärbäume. Auch zwei als Graphen Isomorphe Bäume, die als Binärbäume verschieden sind.
+  • Sind L und R Binärbäume, so ist (L,R) ein Binärbaum.
+- Illustration verschiedener Binärbäume. Auch zwei als Graphen isomorphe Bäume, die als Binärbäume verschieden sind, z.B. ((∅,∅),∅) und (∅,(∅,∅)).
 - Bildunterschrift:
-  • ∅ wird dargestellt als ...
-  • (T₁,T₂) wird dargestellt als Kringel mit Linie nach links zu Darstellung von T₁ und Linie nach rechts zu einer Darstellung von T₂.
-- Die Anzahl (innerer) Knoten eines Binärbaums ist rekursive definiert als
-   |T| = cases(0 falls ∅, 1+|T₁|+|T₂| falls (T₁,T₂))
+  • ∅ wird dargestellt als kleines Quadrat (äußerer Knoten). So bleibt der Unterschied zwischen links und rechts sichtbar.
+  • (L,R) wird dargestellt als Kringel (innerer Knoten) mit Linie nach links zu einer Darstellung von L und Linie nach rechts zu einer Darstellung von R.
+- Die Anzahl (innerer) Knoten eines Binärbaums ist rekursiv definiert als
+   knoten(T) = cases(0 falls T = ∅, 1+knoten(L)+knoten(R) falls T = (L,R))
 - Bemerkung: Die rekursive Definition passt zu rekursiven Datentypen in der Programmierung. In der Programmierung sind in den inneren Knoten normalerweise Daten abgespeichert. Leere Binärbäume werden durch Nullzeiger repräsentiert.
 
 - Def: $T_n :=$ Anzahl der Binärbäume mit $n$ Knoten.
@@ -3586,20 +3586,28 @@
 - Übung:
   • Bestimmen Sie $T₀$, $T₁$, $T₂$, $T₃$.
   • Bestimmen Sie $C₀$, $C₁$, $C₂$, $C₃$.
-- Satz (Rekursion): Es gilt $T_n = C_n$.
-  - Zeige: Es gilt $T₀ = C₀$ und es gilt die selbe Rekursion.
-  - Beweis: Fallunterscheidung nach der Größe $i$ des linken Teilbaums.
-- Def: (Dyck-Pfade, Aussprache „Di:k“) Gitterwege in schrägem Gitter von $(0,0)$ nach $(2n,0)$, die oberhalb der nie oberhalb der Diagonale verlaufen.
+- Satz: Es gilt $T_n = C_n$.
+  - Strategie: Es gilt $T₀ = C₀$ und es gilt dieselbe Rekursion.
+  - Rekursionsformel zeigen: Fallunterscheidung nach der Größe $i$ des linken Teilbaums.
+- Def: (Dyck-Pfade, Aussprache „Di:k“) Ein Dyck-Pfad der Länge $2n$ ist eine Folge aus $n$ Schritten ↑ = (1,1) und $n$ Schritten ↓ = (1,-1), deren Teilsummen nie negativ sind. Als Weg von $(0,0)$ nach $(2n,0)$ gezeichnet: Er verläuft nie unterhalb von $y = 0$.
 - Illustration.
-- Satz: Sei $D_n$ die Anzahl der Dyck Pfade. D_n erfüllt genau die selbe Rekursion.
-  - Beweis: Fallunterscheidung nach der ersten Position wo der Dyck Pfad wieder bei $y = 0$ ist.
-  - Illustration.
-- Satz: Bijektion zwischen Dyck Pfaden und wohlgeformten Klammerausdrücken.
-  - die eine Richtung ist, dass Klammerausdruckspräfixe immer mindestens so viele "(" wie ")" haben. Schon gezeigt.
-  - die andere Richtung nutzt die Zerlegung aus dem Beweis vorher und starke Induktion über n.
-- Korollar: Die Anzahl der wohlgeformten Klammerausdrücke folgt auch der selben Rekursion. Man nennt Sie auch *Dyck Worte*.
+- Satz: Sei $D_n$ die Anzahl der Dyck-Pfade. Es gilt $D_n = C_n$.
+  - Strategie: Zeige, dass $D_n$ dieselbe Rekursion erfüllt.
+  - Rekursionsformel zeigen: Fallunterscheidung nach der ersten Position, an der der Dyck-Pfad wieder bei $y = 0$ ist. Das liefert die Zerlegung P = ↑[D₁]↓[D₂] mit Dyck-Pfaden D₁ und D₂. Dabei ist D₁ um eins nach oben verschoben.
+  - Illustration (mit dem verschobenen D₁).
+- Satz: Sei $K_n$ die Anzahl wohlgeformter Klammerausdrücke mit $n$ Klammerpaaren. Dann gilt $K_n = C_n$.
+  - Strategie: Bijektion zwischen Dyck-Pfaden und wohlgeformten Klammerausdrücken zeigen.
+  - Die Funktionen in beide Richtungen drängen sich auf: "(" geht auf ↑ ("oben rechts") und ")" geht auf ↓ ("unten rechts"). Die andere Funktion umgekehrt.
+    - wgf Klammerausdruck wird auf Dyck-Pfad geschickt, denn:
+      - gleich viele öffnende wie schließende gibt Ende bei (2n,0).
+      - in keinem Präfix mehr schließende als öffnende gibt "nie unterhalb von y = 0".
+    - Dyck-Pfad wird auf wgf Klammerausdruck geschickt:
+      - Zerlegung des Dyck-Pfads P aus dem letzten Satz zeigt, dass er die Form hat: P = ↑[D₁]↓[D₂] wobei D₁ und D₂ Dyck-Pfade sind (D₁ um eins nach oben verschoben). Nach starker Induktion entsprechen D₁ und D₂ wgf Klammerausdrücken k₁ und k₂, also entspricht P dem Ausdruck (k₁)k₂, der nach den Regeln 3 und 2 wohlgeformt ist.
+  - Abbildung für n = 3: die 5 Binärbäume, die 5 Klammerausdrücke und die 5 Dyck-Pfade nebeneinander (zugleich Lösung der Übung zu T₃).
+- Bemerkung: Man nennt wgf Klammerausdrücke auch *Dyck-Wörter*.
 - Satz (geschlossene Formel): $C_n = 1/(n+1) binom(2n, n)$.
-  - Beweis mit dem Spiegelungsprinzip
+  - Bijektiver Beweis mit der Spiegelung an y = -1.
+- Abschluss: Damit ist die Frage aus der Kapiteleinleitung beantwortet. Es gibt $1/(n+1) binom(2n, n)$ wohlgeformte Klammerausdrücke der Länge $2n$ und keine ungerader Länge.
 ]
 
 #if zeige(8) [
