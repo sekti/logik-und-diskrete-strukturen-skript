@@ -1587,7 +1587,7 @@
   alle $x ∈ M$ gilt. Dazu zeigen wir für jede Regel einzeln: Erzeugt die Regel
   aus $x₁,…,x_r ∈ M$ das Element $x$, so folgt $A(x)$ aus $A(x₁),…,A(x_r)$.
   Für Regeln ohne Rückgriff ist das der Induktionsanfang.
-]
+]<strukturelleInduktion>
 
 #definition("Wohlgeformte Klammerausdrücke")[
   Die Menge $K$ der *wohlgeformten Klammerausdrücke* ist rekursiv definiert:
@@ -3343,6 +3343,7 @@
   / (c): Wir wollen eine Bijektion zwischen $X$ und $Y$ finden. Wir geben dazu zwei Funktionen $f : U → V$ und $g : V → U$ zwischen Mengen $U ⊇ X$ und $V ⊇ Y$ an und prüfen:
         + für alle $x ∈ X$ gilt $f(x) ∈ Y$ und $g(f(x)) = x$ und
         + für alle $y ∈ Y$ gilt $g(y) ∈ X$ und $f(g(y)) = y$.
+        Dann ist $f|_X : X → Y$ eine Bijektion.
 ]<bijektiverBeweis>
 
 #beweis[
@@ -3437,9 +3438,10 @@
   Man kann das leicht durch Rechnen prüfen, aber wir nutzen die Gelegenheit, um einen bijektiven Beweis zu führen.
   Sei dazu $A := {1,…,n}$. Mit
   $ X := binom(A,k) "und" Y := binom(A,n-k) "folgt" |X| = binom(n,k) "und" |Y| = binom(n,n-k). $
-  Es genügt also, eine Bijektion zwischen $X$ und $Y$ anzugeben. Wir wenden @bijektiverBeweis an. Sowohl als $f$ als auch als $g$ verwenden wir die Komplementbildung bzgl. $A$, also $2^A → 2^A$ mit $x ↦ x^C$. Folgende Dinge sind zu prüfen; es ist offensichtlich, dass sie gelten:
-  $ "für alle" x ∈ X: quad x^C ∈ Y "sowie" (x^C)^C = x, \
-    "für alle" y ∈ Y: quad y^C ∈ X "sowie" (y^C)^C = y. qedhere $
+  Es genügt also, eine Bijektion zwischen $X$ und $Y$ anzugeben. Wir führen einen bijektiven Beweis (@bijektiverBeweis). Sei $f: 2^A → 2^A$ mit $x ↦ x^C$ die Komplementbildung bzgl. $A$ und $g = f$. Folgendes ist zu prüfen:
+  $ "für alle" x ∈ X: &quad x^C ∈ Y "sowie" (x^C)^C = x, \
+    "für alle" y ∈ Y: &quad y^C ∈ X "sowie" (y^C)^C = y. $
+  Die linken Aussagen gelten, weil Komplemente von $k$-elementigen Teilmengen die übrigen $n-k$ Elemente enthalten und umgekehrt. Die rechten Aussagen gelten, weil ein doppeltes Komplement die Ausgangsmenge ergibt. Also folgt, dass $f|_X : X → Y$ eine Bijektion ist.
 ]
 
 #satz[Additionssatz][
@@ -3449,17 +3451,22 @@
 
 #beweis[
   Ein rechnerischer Beweis ist wieder möglich, aber langweilig. Wir verwenden eine kombinatorische Interpretation (KI). Sei dafür $A$ eine Menge mit $n$ Elementen und $a₀ ∈ A$ beliebig.
-  $ &binom(n,k) =^("KI") abs(binom(A,k))#weil[disjunkte Zerlegung]\
-  &= abs({B ∈ binom(A,k) mid(|) a₀ ∈ B}) + abs({B ∈ binom(A,k) mid(|) a₀ ∉ B})\
+  $ &binom(n,k) =^("KI") abs(binom(A,k)) = abs({B mid(|) B ∈ binom(A,k)}) #weil[disjunkte Zerlegung]\
+  &= abs({B mid(|) B ∈ binom(A,k) ∧ a₀ ∈ B}) + abs({B mid(|) B ∈ binom(A,k) ∧ a₀ ∉ B})\
   &= abs({B' ∪ {a₀} mid(|) B' ∈ binom(A ∖ {a₀}, k-1)}) + abs(binom(A ∖ {a₀}, k))#weil[$B' ↦ B' ∪ {a₀}$\ ist injektiv]\
   &= abs(binom(A ∖ {a₀}, k-1)) + abs(binom(A ∖ {a₀}, k)) =^("KI") binom(n-1,k-1) + binom(n-1,k). qedhere
   $
 ]
 
-#bemerkung(slides: 1)[Pascalsches Dreieck][
+#bemerkung(slides: "titel")[Pascalsches Dreieck][
   Das Pascalsche Dreieck ist eine geometrische Anordnung der Binomialkoeffizienten. In Zeile $n$ stehen die Zahlen $binom(n, 0), …, binom(n, n)$ wie folgt.
   #skript[Nach @additionssatz ist jeder Eintrag im Inneren die Summe der beiden schräg darüberstehenden Einträge.]
-  #align(center, grid(
+]
+
+#abbildung(
+  slides: 1,
+  caption: [Pascalsches Dreieck.],
+  align(center, grid(
     columns: (1.2em,) * 13,
     row-gutter: 0.6em,
     align: center,
@@ -3474,7 +3481,7 @@
       }
     }
   ))
-]
+)
 
 === Der Binomialsatz
 
@@ -3504,17 +3511,6 @@
   $ 2^n = 2^(|A|) = |2^A| = abs(union.big_(k = 0)^n binom(A,k)) = sum_(k=0)^n abs(binom(A,k)) = sum_(k=0)^n binom(n,k). qedhere $
 ]
 
-#uebung[
-  Sei $n ≥ 1$. Zeigen Sie $sum_(k=0)^n (-1)^k binom(n, k) = 0$. Was bedeutet das für die Teilmengen einer $n$-elementigen Menge?
-]
-
-/*
-#loesung[
-  Mit $x = -1$ und $y = 1$ liefert @binomialsatz
-  $ sum_(k=0)^n (-1)^k binom(n, k) = (-1 + 1)^n = 0^n = 0, $
-  wobei $n ≥ 1$ benötigt wird. In der Summe werden die Teilmengen gerader Größe positiv und die Teilmengen ungerader Größe negativ gezählt. Es gibt also gleich viele Teilmengen gerader wie ungerader Größe. Mit @binomSumme sind es jeweils $2^(n-1)$.
-]*/
-
 === Stars and Bars
 
 #beispiel[Bonbons verteilen][
@@ -3527,9 +3523,11 @@
 ]<sterneStriche>
 
 #beweis[
-  Sei $W = {❘,⋆}^*$ die Menge der Wörter, die aus Sternen und Strichen bestehen. Wir definieren eine Funktion $f : ℕ^* → W$. Der Funktionswert der Folge $(a₁,…,a_k)$ entsteht, indem wir für jedes $a_i$ entsprechend viele Sterne notieren und zwischen je zwei Folgengliedern einen Strich. Am Beispiel:
+  Sei $W = {❘,⋆}^*$ die Menge der Wörter, die aus Sternen und Strichen bestehen. Wir definieren eine Funktion $f : ℕ^* → W$ mit 
+  $ (a₁,…,a_k) ↦ underbrace(⋆…⋆,a₁)❘ underbrace(⋆…⋆,a₂)❘ … ❘ underbrace(⋆…⋆,a_k). $
+  In Worten: Der Funktionswert der Folge $(a₁,…,a_k)$ entsteht, indem wir für jedes $a_i$ entsprechend viele Sterne notieren und zwischen je zwei Folgengliedern einen Strich. Am Beispiel:
   $ (2, 0, 5, 1, 0) ↦ ⋆ ⋆ ❘ ❘ ⋆ ⋆ ⋆ ⋆ ⋆ ❘ ⋆ ❘. $
-  Wir definieren zudem eine Funktion $g : W → ℕ^*$. Diese nimmt ein Wort $w ∈ W$ her, trennt es anhand der Striche in Teilwörter und zählt die Anzahl der Sterne in jedem Teilwort. Die Anzahlen ergeben die Folge. Am Beispiel:
+  Sei zudem $g : W → ℕ^*$ die Funktion die diese Kodierung rückgängig macht. Sie nimmt ein Wort $w ∈ W$ her, trennt es anhand der Striche in Teilwörter und zählt die Anzahl der Sterne in jedem Teilwort. Die Anzahlen ergeben die Folge. Am Beispiel:
   $ ⋆ ⋆ ❘ ❘ ⋆ ⋆ ⋆ ⋆ ⋆ ❘ ⋆ ❘ ↦ (2, 0, 5, 1, 0). $
   Wir definieren
   $ X &:= {(a₁,…,a_k) ∈ ℕ^k | a₁ + … + a_k = n},\
@@ -3538,32 +3536,6 @@
   - für $x ∈ X$ gilt $f(x) ∈ Y$ und $(g ∘ f)(x) = x$.
   - für $y ∈ Y$ gilt $g(y) ∈ X$ und $(f ∘ g)(y) = y$.
   Somit gilt $|X| = |Y|$ nach @bijektiverBeweis. Die Größe von $Y$ ist $binom(n+k-1,k-1)$, da jedes $w ∈ Y$ ein Wort der Länge $n+k-1$ ist und durch die Menge der Positionen der $k-1$ Striche eindeutig bestimmt ist.
-]
-
-#uebung[
-  Sei $n ∈ ℕ$ eine Anzahl Bonbons und $k ∈ ℕ⁺$ eine Anzahl Kinder mit $n ≥ k$. Bestimmen Sie die Anzahl der Möglichkeiten, die Bonbons zu verteilen, sodass jedes Kind mindestens eines erhält. Geben Sie zudem eine formale Definition der gesuchten Größe an.
-]
-
-#loesung[
-  Wir dürfen uns vorstellen, dass wir jedem Kind bereits das eine Pflichtbonbon ausgehändigt haben. Die Frage ist lediglich, wie viele Möglichkeiten es gibt, die verbleibenden $n-k$ Bonbons auf die Kinder zu verteilen. Nach @sterneStriche ergibt sich $binom(n-k+k-1,k-1) = binom(n-1,k-1)$. Formal gesucht ist die Anzahl der Möglichkeiten eine Zahl $n$ als geordnete Summe von genau $k$ Zahlen aus $ℕ⁺$ darzustellen, also die Kardinalität von:
-   $ {(a_1, …, a_k) ∈ (ℕ ∖ {0})^k | a_1 + … + a_k = n} $
-]
-
-=== Multinomialkoeffizienten
-
-#beispiel(slides: "titel")[MISSISSIPPI][
-  Wie viele Wörter entstehen durch Umordnen der Buchstaben von MISSISSIPPI? Das Wort hat $11$ Buchstaben. Wären sie alle verschieden, ergäbe das $11!$ Anordnungen. Weil die Anordnung gleicher Buchstaben untereinander egal ist, ergibt sich
-  $ (11!)/(1! ⋅ 4! ⋅ 4! ⋅ 2!) = 34.650 $
-]
-
-#skript[
-  Bei solchen Zählproblemen spielen Multinomialkoeffizienten eine Rolle, die wir hier nur definieren wollen.
-]
-
-#notation[Multinomialkoeffizient][
-  Seien $r ∈ ℕ⁺$ und $k_1, …, k_r ∈ ℕ$ mit $k_1 + … + k_r = n$. Der *Multinomialkoeffizient* ist
-  $ binom(n, k_1, …, k_r) := (n!)/(k_1 ! ⋅ … ⋅ k_r !). $
-  Für $r = 2$ gilt $binom(n, k, n-k) = binom(n, k)$.
 ]
 
 == Catalanzahlen und Binärbäume
@@ -3649,22 +3621,22 @@
 ]<binaerbaeumeCatalan>
 
 #beweis[
-  Es gilt $T_0 = C_0 = 1$. Sei nun $n ∈ ℕ$ und $B$ ein Binärbaum mit $n+1$ Knoten. Dann ist $B = (L,R)$ mit $knoten(L) + knoten(R) = n$. Wir können $B$ also in drei Schritten festlegen und zählen, wie viele Möglichkeiten wir haben:
+  Sei $n ∈ ℕ$ beliebig und $B$ ein Binärbaum mit $n+1$ Knoten. Dann ist $B = (L,R)$ mit $knoten(L) + knoten(R) = n$. Wir können $B$ in drei Schritten festlegen und zählen, wie viele Möglichkeiten wir haben:
   + Wir legen die Anzahl $i ∈ {0,…,n}$ der Knoten im linken Teilbaum fest.
   + Wir wählen einen Binärbaum $L$ mit $knoten(L) = i$. Dafür gibt es $T_i$ Möglichkeiten.
   + Wir wählen einen Binärbaum $R$ mit $knoten(R) = n-i$. Dafür gibt es $T_(n-i)$ Möglichkeiten.
   Jede Wahl liefert einen anderen Baum, und jeder Baum mit $n+1$ Knoten entsteht so. Die Schritte 2 und 3 sind unabhängig voneinander, ihre Anzahlen werden multipliziert. Weil diese Anzahlen von $i$ abhängen, summieren wir über die Wahl in Schritt 1 und erhalten
   $ T_(n+1) = sum_(i=0)^n T_i ⋅ T_(n-i). $
-  Das ist dieselbe Rekursion wie für die Catalanzahlen. Weil auch der Startwert gleich ist, folgt $T_n = C_n$ für alle $n ∈ ℕ$. Formal zeigt man das mit starker Induktion (@starkeInduktion), wir lassen sie hier weg.
+  Das ist dieselbe Rekursion wie für die Catalanzahlen. Weil auch der Startwert $T₀ = C₀ = 1$ gleich ist, folgt $T_n = C_n$ für alle $n ∈ ℕ$. Formal zeigt man das mit starker Induktion (@starkeInduktion), wir lassen sie hier weg.
 ]
 
 === Dyck-Pfade
 #definition[Gitterpfad][
-  Ein *Gitterpfad* in der Ebene startet bei Position $(0,0)$ und springt in jedem Schritt nach oben rechts oder unten rechts, also um $↑ := (1,1)$ oder um $↓ := (1,-1)$. Wir schreiben ihn als Wort $w ∈ {↑,↓}^*$.
+  Ein *Gitterpfad* in der Ebene startet bei Position $(0,0)$ und springt in jedem Schritt nach oben rechts oder unten rechts#footnote[Auf die genau Wahl kommt es hier nicht an, solange die Richtungen verschieden sind.], also um $↑ := (1,1)$ oder um $↓ := (1,-1)$. Wir schreiben ihn als Wort $w ∈ {↑,↓}^*$.
 ]
 
 #definition[Dyck-Pfad][
-    Ein *Dyck-Pfad* #skript[(nach Walther von Dyck, Aussprache „Di:k“)] ist ein Gitterpfad, der nie unter die $x$-Achse fällt und auf der $x$-Achse endet.
+    Ein *Dyck-Pfad* oder *Dyck-Wort* #skript[(nach Walther von Dyck, Aussprache „Di:k“)] ist ein Gitterpfad, der nie unter die $x$-Achse fällt und auf der $x$-Achse endet.
 ]
 
 #abbildung(caption: [Die Gitterpfade $↑↓↓↓↑↓↑↑↓↓$ und $↑↑↓↑↑↓↓↓↑↓$ der Länge $10$. Der linke Pfad ist kein Dyck-Pfad, der rechte schon.])[
@@ -3715,23 +3687,42 @@
   Das ist dieselbe Rekursion wie für die Catalanzahlen. Weil auch der Startwert $D_0 = 1$ gleich ist (der leere Pfad ist ein Dyck-Pfad), folgt die Behauptung wie im Beweis von @binaerbaeumeCatalan.
 ]
 
-=== Klammerausdrücke
+=== Ohne Beweis: Klammerausdrücke
+
+#notation[
+  Für $n ∈ ℕ$ sei $K_n$ die Anzahl der wohlgeformten Klammerausdrücke mit $n$ Klammerpaaren, also Länge $2n$.
+]
 
 #satz[Klammerausdrücke][
-  Für $n ∈ ℕ$ sei $K_n$ die Anzahl der wohlgeformten Klammerausdrücke der Länge $2n$, also mit $n$ Klammerpaaren. Dann gilt $K_n = C_n$.
+  Für alle $n ∈ ℕ$ gilt $K_n = C_n$.
 ]<klammerCatalan>
 
+#beweisansatz[
+  Man erhält eine Bijektion zwischen wohlgeformten Klammerausdrücken und Dyck-Pfaden wenn man „$↑$“ mit öffnenden und „$↓$“ mit schließenden Klammern identifiziert.
+]
+/*
 #beweis[
-  Nach @dyckCatalan genügt es, $K_n = D_n$ zu zeigen. Sei $X$ die Menge der wohlgeformten Klammerausdrücke der Länge $2n$ und $Y$ die Menge der Dyck-Pfade der Länge $2n$. Wir wenden @bijektiverBeweis an. Die Funktion $f : {(,)}^* → {↑,↓}^*$ ersetze in einem Wort jedes „$($“ durch $↑$ und jedes „$)$“ durch $↓$. Die Funktion $g : {↑,↓}^* → {(,)}^*$ mache das rückgängig. Offensichtlich gilt $g(f(x)) = x$ und $f(g(y)) = y$ für alle Wörter $x$ und $y$. Es bleibt zu prüfen:
-  + *Für $x ∈ X$ gilt $f(x) ∈ Y$.* Nach $k$ Schritten hat $f(x)$ die $y$-Koordinate „Anzahl öffnender minus Anzahl schließender Klammern unter den ersten $k$ Zeichen von $x$“. Nach @klammerBalance enthält $x$ gleich viele öffnende wie schließende Klammern, also endet $f(x)$ auf der $x$-Achse. Nach @klammerPraefix enthält kein Präfix von $x$ mehr schließende als öffnende Klammern, also fällt $f(x)$ nie unter die $x$-Achse.
-  + *Für $y ∈ Y$ gilt $g(y) ∈ X$.* Wir verwenden starke Induktion über $n$. Für $n = 0$ ist $y$ das leere Wort und $g(y)$ der leere Ausdruck, der nach Regel 1 aus @klammerDef wohlgeformt ist. Für $n ≥ 1$ zerlegen wir $y = P_1 ↑ P'_2 ↓$ wie im Beweis von @dyckCatalan. Dabei sind $P_1$ und $P'_2$ Dyck-Pfade, die kürzer als $y$ sind. Nach IV sind $k_1 := g(P_1)$ und $k_2 := g(P'_2)$ wohlgeformt. Dann ist $(k_2)$ nach Regel 3 wohlgeformt und $g(y) = k_1 (k_2)$ nach Regel 2. #qedhere
+  Mit @dyckCatalan genügt es zu zeigen, dass Klammerausdrücke genau Dyck-Pfaden entsprechen. Um nicht vom Kern des Beweises abzulenken, tun wir so als wäre $↑$ eine öffnende Klammer und $↓$ eine schließenden Klammer. Klammerausdrücke sind dann Wörter in ${↑,↓}^*$, und die rekursive @klammerDef lautet:
+  + Das leere Wort ist wohlgeformt.
+  + Sind $u$ und $v$ wohlgeformt, so auch $u v$.
+  + Ist $u$ wohlgeformt, so auch $"↑"u"↓"$.
+  Wir zeigen: Ein Wort $w ∈ {↑,↓}^*$ ist genau dann Dyck-Pfad, wenn es wohlgeformt ist.
+
+  „$⇐$“: Strukturelle Induktion (@strukturelleInduktion) über den Aufbau von $w$.
+  / IA (Regel 1): Das leere Wort ist ein Dyck-Pfad. ✓
+  / IS (Regel 2): Sei $w = u v$, wobei $u$ und $v$ wohlgeformt sind. Wir dürfen annehmen, dass $u$ und $w$ Dyck-Pfade sind (IV). Als Konkatenation zweier Dyck-Pfade ist $w$ selbst ein Dyck-Pfad.
+  / IS (Regel 3): Sei $w = ↑ u ↓$, wobei $u$ wohlgeformt ist. Wir dürfen annehmen, dass $u$ ein Dyck-Pfad ist (IV). Es ist leicht zu sehen, dass $d ↦ ↑d↓$ jeden Dyck-Pfad auf einen Dyck-Pfad abbildet. Also ist $w$ ein Dyck-Pfad.
+
+  „$⇒$“: Starke Induktion über die Länge $n$ von $w$.
+  / IA: Für $n = 0$ ist $w$ das leere Wort, nach Regel 1 wohlgeformt. ✓
+  / IS: Sei $n ≥ 1$ beliebig, aber fest. Jeder Dyck-Pfad von Länge $m$ mit $m < n$ sei wohlgeformt (IV). Sei $w$ ein Dyck-Pfad der Länge $n$. Wir zerlegen $w = P_1 ↑ P'_2 ↓$ wie im Beweis von @dyckCatalan. $P_1$ und $P'_2$ sind Dyck-Pfade, die kürzer als $w$ sind, nach IV also wohlgeformt. Nach Regel 3 ist $↑ P'_2 ↓$ wohlgeformt und nach Regel 2 dann auch $w = P_1  ↑ P'_2 ↓$. #qedhere
+]*/
+
+#bemerkung[Wie passen Binärbäume dazu?][
+  Man kann auch eine schöne Bijektion zwischen Binärbäumen und Dyck-Pfaden finden. @catalanBild deutet sie an.
 ]
 
-#bemerkung[Dyck-Wörter][
-  Wegen @klammerCatalan nennt man wohlgeformte Klammerausdrücke auch *Dyck-Wörter*.
-]
-
-#abbildung(caption: [Die fünf Binärbäume mit drei Knoten, die fünf wohlgeformten Klammerausdrücke der Länge $6$ und die fünf Dyck-Pfade der Länge $6$. Untereinander stehen jeweils Objekte, die sich entsprechen: Dem Baum $(L,R)$ entspricht der Ausdruck $(k_L) k_R$ und der Pfad $↑ P_L ↓ P_R$.])[
+#abbildung(caption: [Einander entsprechende Binärbäume, Klammerausdrücke und Dyck-Pfade.])[
   #grid(
     columns: 5,
     column-gutter: 1.6em,
@@ -3747,16 +3738,6 @@
   )
 ]<catalanBild>
 
-#uebung[
-  Wir ordnen jedem Binärbaum $B$ rekursiv ein Wort $φ(B) ∈ {(,)}^*$ zu:
-  $ φ(∅) := "leeres Wort" quad "und" quad φ((L,R)) := (φ(L)) φ(R). $
-  Bestimmen Sie $φ$ für die Bäume aus @binaerbaumBild. Zeigen Sie, dass $φ$ eine Bijektion zwischen den Binärbäumen mit $n$ Knoten und den wohlgeformten Klammerausdrücken der Länge $2n$ ist.
-]
-
-#loesung[
-  Für die Bäume aus @binaerbaumBild erhält man der Reihe nach das leere Wort, $()$, $(())$, $()()$ und $(())(())$. Dass $φ(B)$ wohlgeformt ist und die Länge $2 knoten(B)$ hat, zeigt man mit struktureller Induktion. Für die Umkehrabbildung übersetzt man einen nichtleeren Klammerausdruck mit $f$ in einen Dyck-Pfad und zerlegt diesen an der ersten Stelle, an der er wieder die $x$-Achse berührt, als $↑ P_1 ↓ P_2$ mit Dyck-Pfaden $P_1$ und $P_2$ (analog zum Beweis von @dyckCatalan). Dem Ausdruck $(g(P_1)) g(P_2)$ ordnet man rekursiv den Baum $(L,R)$ mit den Bäumen $L$ und $R$ zu, die $g(P_1)$ und $g(P_2)$ entsprechen.
-]
-
 === Eine geschlossene Formel
 
 #satz[Geschlossene Formel][
@@ -3765,33 +3746,33 @@
 ]<catalanFormel>
 
 #beweis[
-  Nach @dyckCatalan genügt es, $D_n$ zu bestimmen. Sei $W$ die Menge der Gitterpfade der Länge $2n$, die auf der $x$-Achse enden, also bei $(2n, 0)$. Das sind genau die Wörter aus je $n$ Zeichen $↑$ und $↓$. Ein solches Wort ist durch die $n$ Stellen festgelegt, an denen $↑$ steht. Nach @binomZaehlt gilt also $|W| = binom(2n, n)$. Die Dyck-Pfade sind genau die Pfade in $W$, die die Gerade $y = -1$ nie berühren. Sei $S ⊆ W$ die Menge der übrigen, „schlechten“ Pfade. Dann gilt $D_n = |W| - |S|$.
+  Wir zählen gewisse Gitterpfade.
+  $ G &:= {↑,↓}^(2n), \
+    G^- &:= {P ∈ G mid(|) P "fällt irgendwann unter die" x"-Achse"}, \
+    G_k &:= {P ∈ G mid(|) P "endet bei" (2n, k)} quad "für" k ∈ ℤ, \
+    G_k^- &:= G_k ∩ G^-  quad "für" k ∈ ℤ. $
 
-  Wir zeigen $|S| = |W'|$, wobei $W'$ die Menge der Gitterpfade der Länge $2n$ ist, die bei $(2n, -2)$ enden, also aus $n-1$ Zeichen $↑$ und $n+1$ Zeichen $↓$ bestehen. Dazu verwenden wir @bijektiverBeweis mit der folgenden Vorschrift, die wir sowohl für $f$ als auch für $g$ verwenden: Berührt ein Pfad die Gerade $y = -1$, so sei $j$ die $x$-Koordinate der ersten Berührung. Wir vertauschen in allen Zeichen nach der Stelle $j$ die Zeichen $↑$ und $↓$. Bildlich spiegeln wir den Pfad ab der Stelle $j$ an der Geraden $y = -1$, siehe @spiegelung.
-  + *Für $w ∈ S$ gilt $f(w) ∈ W'$.* Der Teil von $w$ nach der Stelle $j$ führt vom Punkt $(j, -1)$ zum Punkt $(2n, 0)$, steigt also insgesamt um $1$. Nach dem Vertauschen fällt er insgesamt um $1$, also endet $f(w)$ bei $(2n, -2)$.
-  + *Für $w' ∈ W'$ gilt $g(w') ∈ S$.* Der Pfad $w'$ beginnt auf der $x$-Achse und endet bei $y = -2$. Weil jeder Schritt die $y$-Koordinate um genau $1$ ändert, berührt $w'$ die Gerade $y = -1$. Die Vorschrift ist also anwendbar, und wie eben sieht man, dass $g(w')$ bei $(2n, 0)$ endet. Weil $g(w')$ die Gerade $y = -1$ an der Stelle $j$ berührt, ist $g(w') ∈ S$.
-  + *Es gilt $g(f(w)) = w$ und $f(g(w')) = w'$.* Das Vertauschen ändert die ersten $j$ Zeichen nicht. Daher ist $j$ auch für das Ergebnis die Stelle der ersten Berührung der Geraden $y = -1$, und zweimaliges Vertauschen ergibt den ursprünglichen Pfad.
-  Ein Wort in $W'$ ist durch die $n - 1$ Stellen festgelegt, an denen $↑$ steht, also gilt $|S| = |W'| = binom(2n, n-1)$. Wegen
-  $ binom(2n, n-1) = ((2n)!)/((n-1)! ⋅ (n+1)!) = n/(n+1) ⋅ ((2n)!)/(n! ⋅ n!) = n/(n+1) binom(2n, n) $
-  folgt
-  $ D_n = binom(2n, n) - n/(n+1) binom(2n, n) = 1/(n+1) binom(2n, n). $
-  Für $n = 0$ stimmt die Rechnung ebenfalls, denn dann gilt $binom(0, -1) = 0$. #qedhere
+  Wir definieren nun eine Funktion $f : G^- → G^-$. Für $P ∈ G^-$ sei $j$ die erste Stelle, an der $P$ unter die $x$-Achse fällt, also die Gerade $y = -1$ erreicht. Sei $f(P)$ der Pfad, der aus $P$ entsteht, wenn man nach der Stelle $j$ die Zeichen $↑$ und $↓$ vertauscht. Bildlich spiegeln wir $P$ ab der Stelle $j$ an der Geraden $y = -1$.
+  $ #dyckbild("↑↓↓↓↑↑↑↓↑↓", gespiegelt: 3, linie: -1) $
+  Die ersten $j$ Zeichen bleiben dabei unverändert. Also fällt auch $f(P)$ an der Stelle $j$ zum ersten Mal unter die $x$-Achse. Insbesondere gilt $f(P) ∈ G^-$ und $f ∘ f = id_(G^-)$.
+
+  Man sieht nun leicht:
+  - Für $P ∈ G_0^-$ gilt $f(P) ∈ G_(-2)^-$ und $f(f(P)) = P$.
+  - Für $P ∈ G_(-2)^-$ gilt $f(P) ∈ G_0^-$ und $f(f(P)) = P$.
+  Mit @bijektiverBeweis (für $f$ und $g := f$) folgt $|G_0^-| = |G_(-2)^-|$.
+
+  Wir brauchen noch eine Hilfsrechnung. Die Umformungen gelten nur für $n > 0$, das Ergebnis gilt auch für $n = 0$.
+  $ binom(2n, n-1) = ((2n)!)/((n-1)! ⋅ (n+1)!) = n/(n+1) ⋅ ((2n)!)/(n! ⋅ n!) = n/(n+1) binom(2n, n), $
+  Zusammen erhalten wir
+  $ C_n = D_n &= |G_0| - |G_0^-| #weil[bijektiver Beweis] \
+    &= |G_0| - |G_(-2)^-| #weil[$P ∈ G_(-2)$ fällt zwangsläufig unter $x$-Achse] \
+    &= |G_0| - |G_(-2)| #weil[$P$ hat Endhöhe $k$ g.d.w. $P$ enthält $n+k/2$ mal „$↑$“] \
+    &= binom(2n, n) - binom(2n, n-1) #weil[Hilfsrechnung] \
+    &= binom(2n, n) - n/(n+1) binom(2n, n) = 1/(n+1) binom(2n, n). qedhere $
 ]
-
-#abbildung(caption: [Der schlechte Pfad $w = ↑↓↓↓↑↑↑↓$ (schwarz) berührt die Gerade $y = -1$ zuerst bei $j = 3$. Ab dort gespiegelt ergibt sich $f(w) = ↑↓↓↑↓↓↓↑$ (rot gestrichelt), der bei $(8, -2)$ endet.])[
-  #dyckbild("↑↓↓↓↑↑↑↓", gespiegelt: 3, linie: -1)
-]<spiegelung>
 
 #korollar[
   Für jedes $n ∈ ℕ$ gibt es genau $1/(n+1) binom(2n, n)$ wohlgeformte Klammerausdrücke der Länge $2n$. Wohlgeformte Klammerausdrücke ungerader Länge gibt es nicht.
-]
-
-#beweis[
-  Der erste Teil folgt aus @klammerCatalan und @catalanFormel, der zweite aus @klammerBalance.
-]
-
-#skript[
-  Damit ist die Frage aus der Einleitung beantwortet. Die ersten Catalanzahlen sind $1, 1, 2, 5, 14, 42, 132, 429$.
 ]
 
 #stichpunktgrenze
