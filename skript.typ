@@ -3872,6 +3872,25 @@ Dann gilt n^(c₁) ≺ c₂^n.
   $ 2^n binom(n,2) = 2^n Θ(n²) = 2^(n+o(n)) $
   Die Bedeutung der rechten Gleichung ist dann: Egal welches Element man für $Θ(n²)$ eingesetzt hat, es gibt ein Element das man für $o(n)$ einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass diese Gleichungen eine Richtung haben, vertauscht man links und rechts wird die Aussage falsch.
 
+== Einige konkrete Abschätzungen
+
+Satz[Harmonische Reihe]
+  $sum_(i = 1)^n 1/i = ln(n) $
+-Beweisansatz:
+  $sum_(i = 1)^n 1/i ≍ integral_1^n 1/x dx$
+  (mit kleiner Skizze)
+Satz[Umgang mit der Fakultätsfunktion]
+  • $(n/2)^(n/2) ≤ n! ≤ n^n$
+  • $n! ≍ sqrt(n) (n/e)^n$
+Beweis:
+  Nur erster Teil, zweiter ist Mitteilung.
+Satz[Binomialkoeffizienten]
+  • Ist $k ∈ ℕ$ eine Konstante dann gilt $binom(n,k) ≍ n^k$
+  • $binom(2n,n) ≍ 2^(2n)/sqrt(n)$
+Beweis:
+  - Nachrechnen, letzteres mit Stirling von eben.
+
+
 = Asymptotisches Wachstum
 
 - Motivation für die Informatik
