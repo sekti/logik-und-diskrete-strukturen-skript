@@ -3633,7 +3633,7 @@
 
 === Dyck-Pfade
 #definition[Gitterpfad][
-  Ein *Gitterpfad* in der Ebene startet bei Position $(0,0)$ und springt in jedem Schritt nach oben rechts oder unten rechts#footnote[Auf die genau Wahl kommt es hier nicht an, solange die Richtungen verschieden sind.], also um $↑ := (1,1)$ oder um $↓ := (1,-1)$. Wir schreiben ihn als Wort $w ∈ {↑,↓}^*$.
+  Ein *Gitterpfad* in der Ebene startet bei Position $(0,0)$ und springt in jedem Schritt nach oben rechts oder unten rechts#footnote[Auf die genaue Wahl kommt es hier nicht an, solange die Richtungen verschieden sind.], also um $↑ := (1,1)$ oder um $↓ := (1,-1)$. Wir schreiben ihn als Wort $w ∈ {↑,↓}^*$.
 ]
 
 #definition[Dyck-Pfad][
@@ -3653,7 +3653,7 @@
   Ein Dyck-Pfad hat stets gerade Länge. Ist er nicht leer, so beginnt er mit $↑$ und endet mit $↓$.
 ]
 #beweis[
-  Der Pfad wechselt mit jedem Schritt zwischen geraden und ungeraden $y$-Koordinaten und die Start- und Zielposition ist $0$, also muss die Länge gerade sein. Ein Start mit $↓$ oder Ende mit $↑$ würde unter die $x$-Achse führen.
+  Der Pfad wechselt mit jedem Schritt zwischen geraden und ungeraden $y$-Koordinaten und die Start- und Zielhöhe ist $0$, also muss die Länge gerade sein. Ein Start mit $↓$ oder Ende mit $↑$ würde unter die $x$-Achse führen.
 ]
 
 #notation[
@@ -3672,7 +3672,7 @@
 
 #beweis[
   Sei $n ∈ ℕ$. Wir wollen $D_(n+1)$ bestimmen. Sei dazu $P$ ein Dyck-Pfad der Länge $2(n+1) > 0$.
-  Wir trennen $P$ auf in $P = P_1 P_2$ und zwar an der _vorletzten_ Stelle an der $P$ die $x$-Achse berührt. Diese Stelle gibt es, weil $P$ auf der $x$-Achse startet und endet und wir für $P_1$ den leeren Pfad erlauben. Die Stelle muss gerade sein.
+  Wir zerlegen $P = P_1 P_2$, und zwar an der _vorletzten_ Stelle, an der $P$ die $x$-Achse berührt. Diese Stelle gibt es, weil $P$ auf der $x$-Achse startet und endet (liegt sie bei $0$ so ist $P_1$ leer). Die Stelle muss gerade sein, wir nennen Sie $2i$.
   #align(center, dyckbild("↑↑↓↓↑↓↑↑↓↑↑↓↓↓",
     gepunktet: ((0, 6), (7, 13)),
     farben: ((0, 6, catalanRot), (7, 13, catalanBlau)),
@@ -3681,8 +3681,8 @@
     s: 0.8,
     texte: ((2, 3.1, text(catalanRot, $P_1$)), (11, 4.1, text(catalanBlau, $P'_2$))),
   ))
-  Wir legen $P$ fest indem wir nacheinander wählen:
-  - Die Stelle $2i$ der vorletzten Berührung der $x$-Achse. In Frage kommt $i ∈ {0,2,…,2n}$.
+  Wir legen $P$ fest, indem wir nacheinander wählen:
+  - Die Trennstelle gegeben durch $i ∈ {0,1,…,n}$.
   - $P_1$. In Frage kommt jeder Dyck-Pfad der Länge $2i$. Das ergibt $D_i$ Möglichkeiten.
   - $P_2$. Nach Wahl von $i$ macht $P_2$ keinen Zwischenstopp auf der $x$-Achse, der grau markierte Bereich im Bild ist also verboten. Das heißt, dass $P_2 = ↑P'_2↓$ gilt, wobei $P'_2$ ein Dyck-Pfad ist. Für $P'_2$ ist jeder Dyck-Pfad der Länge $2(n+1) - 2i - 2 = 2(n-i)$ möglich. Das ergibt $D_(n-i)$ Möglichkeiten.
   Wir summieren über alle Wahlen von $i$ und multiplizieren jeweils die Anzahlen der Möglichkeiten für $P_1$ und $P'_2$:
@@ -3701,11 +3701,11 @@
 ]<klammerCatalan>
 
 #beweisansatz[
-  Man erhält eine Bijektion zwischen wohlgeformten Klammerausdrücken und Dyck-Pfaden wenn man „$↑$“ mit öffnenden und „$↓$“ mit schließenden Klammern identifiziert.
+  Man erhält eine Bijektion zwischen wohlgeformten Klammerausdrücken und Dyck-Pfaden, wenn man „$↑$“ mit öffnenden und „$↓$“ mit schließenden Klammern identifiziert.
 ]
 /*
 #beweis[
-  Mit @dyckCatalan genügt es zu zeigen, dass Klammerausdrücke genau Dyck-Pfaden entsprechen. Um nicht vom Kern des Beweises abzulenken, tun wir so als wäre $↑$ eine öffnende Klammer und $↓$ eine schließenden Klammer. Klammerausdrücke sind dann Wörter in ${↑,↓}^*$, und die rekursive @klammerDef lautet:
+  Mit @dyckCatalan genügt es zu zeigen, dass Klammerausdrücke genau Dyck-Pfaden entsprechen. Um nicht vom Kern des Beweises abzulenken, tun wir so, als wäre $↑$ eine öffnende Klammer und $↓$ eine schließende Klammer. Klammerausdrücke sind dann Wörter in ${↑,↓}^*$, und die rekursive @klammerDef lautet:
   + Das leere Wort ist wohlgeformt.
   + Sind $u$ und $v$ wohlgeformt, so auch $u v$.
   + Ist $u$ wohlgeformt, so auch $"↑"u"↓"$.
@@ -3713,7 +3713,7 @@
 
   „$⇐$“: Strukturelle Induktion (@strukturelleInduktion) über den Aufbau von $w$.
   / IA (Regel 1): Das leere Wort ist ein Dyck-Pfad. ✓
-  / IS (Regel 2): Sei $w = u v$, wobei $u$ und $v$ wohlgeformt sind. Wir dürfen annehmen, dass $u$ und $w$ Dyck-Pfade sind (IV). Als Konkatenation zweier Dyck-Pfade ist $w$ selbst ein Dyck-Pfad.
+  / IS (Regel 2): Sei $w = u v$, wobei $u$ und $v$ wohlgeformt sind. Wir dürfen annehmen, dass $u$ und $v$ Dyck-Pfade sind (IV). Als Konkatenation zweier Dyck-Pfade ist $w$ selbst ein Dyck-Pfad.
   / IS (Regel 3): Sei $w = ↑ u ↓$, wobei $u$ wohlgeformt ist. Wir dürfen annehmen, dass $u$ ein Dyck-Pfad ist (IV). Es ist leicht zu sehen, dass $d ↦ ↑d↓$ jeden Dyck-Pfad auf einen Dyck-Pfad abbildet. Also ist $w$ ein Dyck-Pfad.
 
   „$⇒$“: Starke Induktion über die Länge $n$ von $w$.
@@ -3765,10 +3765,10 @@
   Mit @bijektiverBeweis (für $f$ und $g := f$) folgt $|G_0^-| = |G_(-2)^-|$.
 
   Wir brauchen noch eine Hilfsrechnung. Die Umformungen gelten nur für $n > 0$, das Ergebnis gilt auch für $n = 0$.
-  $ binom(2n, n-1) = ((2n)!)/((n-1)! ⋅ (n+1)!) = n/(n+1) ⋅ ((2n)!)/(n! ⋅ n!) = n/(n+1) binom(2n, n), $
-  Zusammen erhalten wir
+  $ binom(2n, n-1) = ((2n)!)/((n-1)! ⋅ (n+1)!) = n/(n+1) ⋅ ((2n)!)/(n! ⋅ n!) = n/(n+1) binom(2n, n). $
+  Zusammen erhalten wir, unter Verwendung, dass Dyck-Pfade Gitterpfade sind, die bei $0$ endet und nie unter die $x$-Achse fallen:
   $ C_n = D_n &= |G_0| - |G_0^-| #weil[bijektiver Beweis] \
-    &= |G_0| - |G_(-2)^-| #weil[$P ∈ G_(-2)$ fällt zwangsläufig unter $x$-Achse] \
+    &= |G_0| - |G_(-2)^-| #weil[$P ∈ G_(-2)$ fällt zwangsläufig unter die $x$-Achse] \
     &= |G_0| - |G_(-2)| #weil[$P$ hat Endhöhe $k$ g.d.w. $P$ enthält $n+k/2$ mal „$↑$“] \
     &= binom(2n, n) - binom(2n, n-1) #weil[Hilfsrechnung] \
     &= binom(2n, n) - n/(n+1) binom(2n, n) = 1/(n+1) binom(2n, n). qedhere $
