@@ -3784,28 +3784,28 @@
 
 = O-Notation
 
+#skript[
+  Wir arbeiten auf eine wichtigen Schreibweise für ungefähre Größenangaben hin – die O-Notation. Der Dozent hat sich zu einem ungewöhnlichen Anlauf hinreißen lassen: Die Schreibweisen $≺,≼,≍,≽,≻$ mit denen wir starten sind _nicht_ gängig, aber hoffentlich intuitiver als $o,𝒪,Θ,Ω,ω$.
+]
 - Bemerkung (Motivation): In der Informatik wollen wir oft schätzen, wie teuer (gemessen in Schritten, Energie, Zeit oder Speicherplatz) ein gegebenes Verfahren ist. Diese Kosten hängen normalerweise (mindestens) von einem Parameter $n$ ab (oft ist das die Eingabegröße). Gegeben ist also eine Funktion $f: ℕ → ℝ$. Eine präzise Angabe von $f$ ist oft nicht möglich, weil $f$ von vielen Details abhängt, die wir nicht alle zugleich im Blick behalten können (etwa Implementierungsdetails, Hardware, Temperatur der CPU). Wir wollen dennoch ungefähre Angaben machen wie
-$ f ∈ Θ(n²) "(gesprochen: „f ist in Theta von n²“)" $
+$ f ≍ n² " bzw. " f ∈ Θ(n²) "(gesprochen: „f ist Theta von n²“)" $
 und meinen damit, dass das Wachstumsverhalten von $f$ langfristig dem der Funktion $n ↦ n²$ entspricht. In Wirklichkeit könnte dann womöglich $f(n) = 21n² - 7 sqrt(n) + 2500$ gelten. Im Folgenden präzisieren wir, was mit der Notation gemeint ist.
 - Notation: Im Folgenden schreiben wir häufig einen Term wie $n²$ und meinen damit eine Funktion mit der Funktionsvorschrift $n ↦ n²$ (oder umgekehrt).
 - Definition (schließlich): Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage. Wir sagen, $A$ gilt *schließlich*, falls gilt
 $ ∃n₀ ∈ ℕ: ∀n ∈ ℕ: n ≥ n₀ → A(n). $
 Verkürzt schreibt man auch:
 $ ∃n₀ ∈ ℕ: ∀n ≥ n₀: A(n). $
-- Definition: Wir definieren die Menge der Funktionen von $ℕ$ nach $ℝ$, die schließlich einen nicht-negativen Wert annehmen als
-$ ℱ &= { f ∈ ℕ → ℝ | f "ist schließlich nicht-negativ"}\ 
-    &= { f ∈ ℕ → ℝ | ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≥ 0 }.
-$
-Fußnote: Für unsere Zwecke darf $ℱ$ auch Funktionen enthalten, die erst ab einem gewissen Mindestwert definiert sind, zum Beispiel ist n²/(n-5) in Ordnung, trotz Definitionslücke bei n = 5.
-- Beispiel: $n²-100n = n⋅(n-100)$ ist schließlich nicht-negativ (ab $n₀ = 100$).
+- Definition: Sei
+$ ℱ &= { f : D → ℝ | D ⊆ ℕ ∧ f "ist schließlich definiert und nicht-negativ"} $
+- Beispiel: Jedes $f : ℕ → ℝ_{≥0}$ ist in $ℱ$. Erlaubt ist aber auch eine Funktion wie $g : n ↦ n²/(n-3)$ zu, denn ab $n = 4$ ist sie definiert und liefert positive Werte.
 - Definition: Seien $f,g ∈ ℱ$. Wir schreiben
   $g ≽ f defiff f ≼ g defiff ∃c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c⋅g(n) $
   In Worten: Es gibt ein $c$, sodass $f$ schließlich unter $c⋅g$ fällt.
   $g ≻ f defiff f ≺ g defiff ∀c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c⋅g(n) $
   In Worten: Für jedes $c$ fällt $f$ schließlich unter $c⋅g$.
   $ f ≍ g defiff f ≼ g ∧ f ≽ g. $
-- Beobachtung: Gilt $f(n) ≤ g(n)$ für alle $n ∈ ℕ$, dann folgt $f ≼ g$.
-- Beispiel: $99n ≍ n ≺ n²$.
+- Beobachtung: Gilt schließlich $f(n) ≤ g(n)$, dann folgt $f ≼ g$.
+- Beispiel: $99n ≍ n ≺ n²$ aber nicht $n ≺ 99n$.
   - Definitionen nachrechnen.
 - Satz: $≼$ ist eine Quasiordnung und $≍$ ist eine Äquivalenzrelation.
   - Reflexivität und Transitivität sehr kurz begründen, dann Satz verwenden.
@@ -3813,9 +3813,11 @@ Fußnote: Für unsere Zwecke darf $ℱ$ auch Funktionen enthalten, die erst ab e
   $f ≼ g ≺ h ⇒ f ≺ h$
   $f ≺ g ≼ h ⇒ f ≺ h$
 - Ohne Beweis.
-- Satz (Dinge die nicht gelten):
+- Satz[Fallstricke]
   - ≼ ist nicht total
-  - Es ist möglich, dass $f ≼ g$ gilt, aber weder $f ≺ g$ noch $f ≍ g$ gilt.
+      Es gibt f,g sodass weder f ≼ g noch f ≽ g gilt. 
+  - ≺ ist nicht der strikte Anteil von ≼
+      Es gibt f,g, sodass $f ≼ g$ gilt, aber weder $f ≺ g$ noch $f ≍ g$ gilt.
 - Beweis:
   f₁ = n falls n gerade, sonst 0
   f₂ = n falls n ungerade, sonst 0
@@ -3827,10 +3829,13 @@ Dann gilt n^(c₁) ≺ c₂^n.
   - Vergleiche n^(100) und (1.01)^n.
   - Beobachte: (1.01)^n wächst auch über jede Grenze. Langfristig bewirkt Verdoppeln von n, dass die linke Zahl um den Faktor 2^(100) wächst. Dadurch bekommt sie etwa 30 zusätzliche Stellen.
   Die rechte Zahl wird quadriert, es verdoppelt sich also die Anzahl der Stellen. Langfristig gewinnt wiederholtes „× 2“ gegen wiederholtes „+30“.
-- Beweis: Direkt nachrechnen.
-- Rechenregeln
+- Beweis: Mit Binomialsatz nachrechnen.
+- Rechenregeln: für f,g,h ∈ ℱ
   • f = g + h und g ≼ h ⇒ f ≍ h
-  • f ≍ f' ⇒ h/f ≍ h/f' und hf ≍ hf' und h+f ≍ h+f'.
+  • Produktregel: f ≼ f' und g ≼ g' ⇒ fg ≼ f'g'.
+    Ebenso mit ≍ statt ≼, sowie f ≺ f' und g ≼ g' ⇒ fg ≺ f'g'.
+    (Beweis: c := c₁c₂ und n₀ := max(n₁, n₂).)
+  • f ≍ f' ⇒ h/f ≍ h/f' (falls f, f' schließlich positiv) und h+f ≍ h+f'.
   • Für beliebiges c > 0 gilt cf ≍ f
   • Für beliebiges c ∈ ℝ gilt
    f ≻ 1 ⇒ f ≍ f + c
@@ -3838,31 +3843,43 @@ Dann gilt n^(c₁) ≺ c₂^n.
   f : n ↦ (n⁵+7n²-1000)/(3n²-n)
   g : n ↦ n(n³+2n+1)-n⁴
 - Lösung: ...
-- Einige Regeln zum Merken:
+- Einige Regeln zum Merken (nur vereinzelt nachrechnen):
+  • Wo Konstanten egal sind:
+  $ c f ≍ f$
+  $ log_(c₁)(n) ≍ log(c₂n) ≍ log(n)$
+  $(c₁n)^c₂ ≍ n^(c₂)$
+    → nachrechnen
+  • Polynome: Nur der höchste Term zählt. Für $d ∈ ℕ$ und $a_0,…,a_d ∈ ℝ$ mit $a_d > 0$ gilt
+  $a_d n^d + a_(d-1) n^(d-1) + … + a_1 n + a_0 ≍ n^d$
+    → folgt aus den Rechenregeln
+  • Wo Konstanten wichtig sind:
+  Für $0 < c₁ < c₂$ gilt:
+  $n^(c₁) ≺ n^(c₂)$
+  $(log n)^(c₁) ≺ (log n)^(c₂)$
+  $c₁^n ≺ c₂^n$
   • Exp ist stärker als Poly ist stärker als Log ist stärker als log log ist stärker als 1.
   Für beliebige Konstante c₁,c₂,c₃,c₄ > 0 gilt
   (1+c₄)ⁿ ≻ n^(c₃) ≻ log^(c₂) n ≻ log^(c₁)(log(n)) ≻ 1
   • Für die Kehrwerte gilt das umgekehrte:
   [...]
-  • Wo Konstanten egal sind:
-  $ log_(c₁)(n) ≍ log(c₂n) ≍ log(n)$
-  $(c₁n)^c₂ ≍ n^(c₂)$
-  • Wo Konstanten wichtig sind:
-  Für $0 < c₁ < c₂$ gilt:
-  $n^(c₁) ≺ n^(c₂)$
-  $log^(c₁) n ≺ log^(c₂) n$
-  $c₁^n ≺ c₂^n$
   • Vorsicht beim Ersetzen innerhalb von Differenzen und Exponenten. Es gilt zwar $n ≍ 2n$ aber:
   $n^n ≺ (2n)^n "und" n = (2n)-n ≻ n-n = 0$
 - Übung: Wie verhalten sich folgende Funktionen zueinander:
   sqrt(n)log n bzw. n/(log n)
 - Lösung: Durch Kette zeigen, dass hier ≺ gilt.
-- Notation (Die richtigen Schreibweisen / O-Notation): Anstatt mit Relationen zu arbeiten definiert man Mengen von Funktionen.
-  O(f) := { g ∈ ℱ | g ≼ f }
-  Ω := …
-  Θ := …
-  o := …
-  ω := …
+- Notation (Die richtigen Schreibweisen / O-Notation): Anstatt mit Relationen zu arbeiten, definiert man Mengen von Funktionen. Für $g ∈ ℱ$ sei jeweils $X(g) := {f ∈ ℱ mid(|) "Bedingung an" f}$:
+  #table(
+    columns: (auto, auto, 1fr, auto, auto),
+    inset: (x: 3pt, y: 5pt),
+    align: center + horizon,
+    table.header([$X(g)$], [Bedingung an $f$], [gesprochen], [Analogie], [hinreichend]),
+    $O(g)$, $f ≼ g$, [„O von g“], $≤$, $L < ∞$,
+    $Ω(g)$, $f ≽ g$, [„Omega von g“], $≥$, $L > 0$,
+    $Θ(g)$, $f ≍ g$, [„Theta von g“], $=$, $0 < L < ∞$,
+    $o(g)$, $f ≺ g$, [„klein o von g“], $<$, $L = 0$,
+    $ω(g)$, $f ≻ g$, [„klein omega von g“], $>$, $L = ∞$,
+  )
+  Die letzte Spalte (Grenzwertkriterium) nur als Mitteilung: Dort ist $L := lim_(n → ∞) f(n)/g(n)$, vorausgesetzt dieser Grenzwert existiert und $g$ ist schließlich positiv. Die Umkehrung gilt nicht, der Grenzwert muss nicht existieren (vgl. $f₁$ von oben).
   Man schreibt also zum Beispiel 3n²-5n ∈ Θ(n²).
 - Bemerkung(slides: "titel")[Verbotene Schreibweisen]
   Lesen auf eigene Gefahr und vor der Prüfung wieder vergessen.
