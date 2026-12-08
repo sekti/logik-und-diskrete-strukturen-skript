@@ -3784,23 +3784,23 @@
 
 = O-Notation
 
-- Bemerkung (Motivation): In der Informatik wollen wir oft schätzen wie teuer (gemessen in Schritten, Energie, Zeit oder Speicherplatz) ein gegebenes Verfahren ist. Diese Kosten hängen normalerweise (mindestens) von einem Parameter $n$ ab (oft ist das die Eingabegröße). Gegeben ist eine also eine Funktion $f: ℕ → ℝ$. Eine präzise Angabe von $f$ ist oft nicht möglich, weil $f$ von vielen Details abhängt, die wir nicht alle zugleich im Blick behalten können (etwa Implementierungsdetails, Hardware, Temparatur der CPU). Wir wollen dennoch ungefähre Angaben machen wie
-$ f ∈ Θ(n²) "(gesprochen: „n ist Theta von n²“)" $
+- Bemerkung (Motivation): In der Informatik wollen wir oft schätzen, wie teuer (gemessen in Schritten, Energie, Zeit oder Speicherplatz) ein gegebenes Verfahren ist. Diese Kosten hängen normalerweise (mindestens) von einem Parameter $n$ ab (oft ist das die Eingabegröße). Gegeben ist also eine Funktion $f: ℕ → ℝ$. Eine präzise Angabe von $f$ ist oft nicht möglich, weil $f$ von vielen Details abhängt, die wir nicht alle zugleich im Blick behalten können (etwa Implementierungsdetails, Hardware, Temperatur der CPU). Wir wollen dennoch ungefähre Angaben machen wie
+$ f ∈ Θ(n²) "(gesprochen: „f ist in Theta von n²“)" $
 und meinen damit, dass das Wachstumsverhalten von $f$ langfristig dem der Funktion $n ↦ n²$ entspricht. In Wirklichkeit könnte dann womöglich $f(n) = 21n² - 7 sqrt(n) + 2500$ gelten. Im Folgenden präzisieren wir, was mit der Notation gemeint ist.
-- Notation: Im Folgenden Schreiben wir häufig einen Term wie $n²$ und meinen damit eine Funktion mit der Funktionsvorschrift $n ↦ n²$ (oder umgekehrt).
-- Definition (schließlich): Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage. Wir sagen $A$ gilt *schließlich* falls gilt
+- Notation: Im Folgenden schreiben wir häufig einen Term wie $n²$ und meinen damit eine Funktion mit der Funktionsvorschrift $n ↦ n²$ (oder umgekehrt).
+- Definition (schließlich): Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage. Wir sagen, $A$ gilt *schließlich*, falls gilt
 $ ∃n₀ ∈ ℕ: ∀n ∈ ℕ: n ≥ n₀ → A(n). $
-Verkürzer schreibt man auch:
+Verkürzt schreibt man auch:
 $ ∃n₀ ∈ ℕ: ∀n ≥ n₀: A(n). $
-- Definition: Wir definieren die Menge der Funktionen von $ℕ$ nach $ℝ$ die schließlich einen nicht-negativen Wert annehmen als
+- Definition: Wir definieren die Menge der Funktionen von $ℕ$ nach $ℝ$, die schließlich einen nicht-negativen Wert annehmen als
 $ ℱ &= { f ∈ ℕ → ℝ | f "ist schließlich nicht-negativ"}\ 
     &= { f ∈ ℕ → ℝ | ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≥ 0 }.
 $
-Fußnote: Für unsere Zwecke darf $ℱ$ auch Funktionen enthalten die erst ab einem gewissen Mindestwert definiert sind, zum Beispiel ist n²/(n-5) in Ordnung, trotz Definitionslücke bei n = 5.
+Fußnote: Für unsere Zwecke darf $ℱ$ auch Funktionen enthalten, die erst ab einem gewissen Mindestwert definiert sind, zum Beispiel ist n²/(n-5) in Ordnung, trotz Definitionslücke bei n = 5.
 - Beispiel: $n²-100n = n⋅(n-100)$ ist schließlich nicht-negativ (ab $n₀ = 100$).
 - Definition: Seien $f,g ∈ ℱ$. Wir schreiben
   $g ≽ f defiff f ≼ g defiff ∃c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c⋅g(n) $
-  In Worten: Es gibt ein $c$ sodass $f$ schließlich unter $c⋅g$ fällt.
+  In Worten: Es gibt ein $c$, sodass $f$ schließlich unter $c⋅g$ fällt.
   $g ≻ f defiff f ≺ g defiff ∀c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c⋅g(n) $
   In Worten: Für jedes $c$ fällt $f$ schließlich unter $c⋅g$.
   $ f ≍ g defiff f ≼ g ∧ f ≽ g. $
@@ -3815,17 +3815,17 @@ Fußnote: Für unsere Zwecke darf $ℱ$ auch Funktionen enthalten die erst ab ei
 - Ohne Beweis.
 - Satz (Dinge die nicht gelten):
   - ≼ ist nicht total
-  - Es ist möglich dass $f ≼ g$ gilt, aber weder $f ≺ g$ noch $f ≍ g$ gilt.
+  - Es ist möglich, dass $f ≼ g$ gilt, aber weder $f ≺ g$ noch $f ≍ g$ gilt.
 - Beweis:
   f₁ = n falls n gerade, sonst 0
   f₂ = n falls n ungerade, sonst 0
   f₁ und f₂ sind unvergleichbar
-  für g(n) = n gilt  f ≼ g aber weder f ≺ g noch f ≍ g.
+  für g(n) = n gilt f₁ ≼ g, aber weder f₁ ≺ g noch f₁ ≍ g.
 - Satz (Exponentielle Funktion schlägt Polynom): Seien c₁ > 0 und c₂ > 1 beliebige Konstanten.
 Dann gilt n^(c₁) ≺ c₂^n.
 - Beweisidee:
   - Vergleiche n^(100) und (1.01)^n.
-  - Beobachte: 1.01 wächst auch über jede Grenze. Langfristig bewirkt verdoppeln von n dass die Linke Zahl um den Faktor 2^(100) wachst. Dadurch bekommt sie etwa 30 zusätzliche Stellen.
+  - Beobachte: (1.01)^n wächst auch über jede Grenze. Langfristig bewirkt Verdoppeln von n, dass die linke Zahl um den Faktor 2^(100) wächst. Dadurch bekommt sie etwa 30 zusätzliche Stellen.
   Die rechte Zahl wird quadriert, es verdoppelt sich also die Anzahl der Stellen. Langfristig gewinnt wiederholtes „× 2“ gegen wiederholtes „+30“.
 - Beweis: Direkt nachrechnen.
 - Rechenregeln
@@ -3857,27 +3857,27 @@ Dann gilt n^(c₁) ≺ c₂^n.
 - Übung: Wie verhalten sich folgende Funktionen zueinander:
   sqrt(n)log n bzw. n/(log n)
 - Lösung: Durch Kette zeigen, dass hier ≺ gilt.
-- Notation (Die richtigen Schreibweisen / O-Notation): Anstatt mit Relationen zu arbeiten definiert man Menge von Funktionen.
+- Notation (Die richtigen Schreibweisen / O-Notation): Anstatt mit Relationen zu arbeiten definiert man Mengen von Funktionen.
   O(f) := { g ∈ ℱ | g ≼ f }
   Ω := …
   Θ := …
   o := …
   ω := …
   Man schreibt also zum Beispiel 3n²-5n ∈ Θ(n²).
-- Bemerkung(slides: "titel")[Verbotene Schreibeweisen]
+- Bemerkung(slides: "titel")[Verbotene Schreibweisen]
   Lesen auf eigene Gefahr und vor der Prüfung wieder vergessen.
   Man schreibt manchmal Gleichungen wie
   $ binom(n,2) = n²/2 - O(n) $
   Hier steht $O(n)$ stellvertretend für eines seiner Elemente. Noch wilder sind schrittweise Abschätzungen wie:
   $ 2^n binom(n,2) = 2^n Θ(n²) = 2^(n+o(n)) $
-  Die Bedeutung der rechten Gleichung ist dann: Egal welches Element man für $Θ(n²)$ eingesetzt hat, es gibt ein Element das man für $o(n)$ einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass diese Gleichungen eine Richtung haben, vertauscht man links und rechts wird die Aussage falsch.
+  Die Bedeutung der rechten Gleichung ist dann: Egal welches Element man für $Θ(n²)$ eingesetzt hat, es gibt ein Element, das man für $o(n)$ einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass diese Gleichungen eine Richtung haben, vertauscht man links und rechts wird die Aussage falsch.
 
 == Einige konkrete Abschätzungen
 
 Satz[Harmonische Reihe]
-  $sum_(i = 1)^n 1/i = ln(n) $
+  $sum_(i = 1)^n 1/i ≍ ln(n) $
 -Beweisansatz:
-  $sum_(i = 1)^n 1/i ≍ integral_1^n 1/x dx$
+  $sum_(i = 1)^n 1/i ≍ integral_1^n 1/x dif x$
   (mit kleiner Skizze)
 Satz[Umgang mit der Fakultätsfunktion]
   • $(n/2)^(n/2) ≤ n! ≤ n^n$
@@ -3885,7 +3885,7 @@ Satz[Umgang mit der Fakultätsfunktion]
 Beweis:
   Nur erster Teil, zweiter ist Mitteilung.
 Satz[Binomialkoeffizienten]
-  • Ist $k ∈ ℕ$ eine Konstante dann gilt $binom(n,k) ≍ n^k$
+  • Ist $k ∈ ℕ$ eine Konstante, dann gilt $binom(n,k) ≍ n^k$
   • $binom(2n,n) ≍ 2^(2n)/sqrt(n)$
 Beweis:
   - Nachrechnen, letzteres mit Stirling von eben.
