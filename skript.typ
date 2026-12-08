@@ -3785,168 +3785,290 @@
 = O-Notation
 
 #skript[
-  Wir arbeiten auf eine wichtigen Schreibweise für ungefähre Größenangaben hin – die O-Notation. Der Dozent hat sich zu einem ungewöhnlichen Anlauf hinreißen lassen: Die Schreibweisen $≺,≼,≍,≽,≻$ mit denen wir starten sind _nicht_ gängig, aber hoffentlich intuitiver als $o,𝒪,Θ,Ω,ω$.
+  Wir arbeiten auf eine wichtige Schreibweise für ungefähre Größenangaben hin: die O-Notation. Der Dozent hat sich zu einem ungewöhnlichen Anlauf hinreißen lassen: Die Schreibweisen $≺, ≼, ≍, ≽, ≻$, mit denen wir starten, sind _nicht_ gängig, aber hoffentlich intuitiver als $o, O, Θ, Ω, ω$.
 ]
-- Bemerkung (Motivation): In der Informatik wollen wir oft schätzen, wie teuer (gemessen in Schritten, Energie, Zeit oder Speicherplatz) ein gegebenes Verfahren ist. Diese Kosten hängen normalerweise (mindestens) von einem Parameter $n$ ab (oft ist das die Eingabegröße). Gegeben ist also eine Funktion $f: ℕ → ℝ$. Eine präzise Angabe von $f$ ist oft nicht möglich, weil $f$ von vielen Details abhängt, die wir nicht alle zugleich im Blick behalten können (etwa Implementierungsdetails, Hardware, Temperatur der CPU). Wir wollen dennoch ungefähre Angaben machen wie
-$ f ≍ n² " bzw. " f ∈ Θ(n²) "(gesprochen: „f ist Theta von n²“)" $
-und meinen damit, dass das Wachstumsverhalten von $f$ langfristig dem der Funktion $n ↦ n²$ entspricht. In Wirklichkeit könnte dann womöglich $f(n) = 21n² - 7 sqrt(n) + 2500$ gelten. Im Folgenden präzisieren wir, was mit der Notation gemeint ist.
-- Notation: Im Folgenden schreiben wir häufig einen Term wie $n²$ und meinen damit eine Funktion mit der Funktionsvorschrift $n ↦ n²$ (oder umgekehrt).
-- Definition (schließlich): Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage. Wir sagen, $A$ gilt *schließlich*, falls gilt
-$ ∃n₀ ∈ ℕ: ∀n ∈ ℕ: n ≥ n₀ → A(n). $
-Verkürzt schreibt man auch:
-$ ∃n₀ ∈ ℕ: ∀n ≥ n₀: A(n). $
-- Definition: Sei
-$ ℱ &= { f : D → ℝ | D ⊆ ℕ ∧ f "ist schließlich definiert und nicht-negativ"} $
-- Beispiel: Jedes $f : ℕ → ℝ_{≥0}$ ist in $ℱ$. Erlaubt ist aber auch eine Funktion wie $g : n ↦ n²/(n-3)$ zu, denn ab $n = 4$ ist sie definiert und liefert positive Werte.
-- Definition: Seien $f,g ∈ ℱ$. Wir schreiben
-  $g ≽ f defiff f ≼ g defiff ∃c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c⋅g(n) $
-  In Worten: Es gibt ein $c$, sodass $f$ schließlich unter $c⋅g$ fällt.
-  $g ≻ f defiff f ≺ g defiff ∀c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c⋅g(n) $
-  In Worten: Für jedes $c$ fällt $f$ schließlich unter $c⋅g$.
-  $ f ≍ g defiff f ≼ g ∧ f ≽ g. $
-- Beobachtung: Gilt schließlich $f(n) ≤ g(n)$, dann folgt $f ≼ g$.
-- Beispiel: $99n ≍ n ≺ n²$ aber nicht $n ≺ 99n$.
-  - Definitionen nachrechnen.
-- Satz: $≼$ ist eine Quasiordnung und $≍$ ist eine Äquivalenzrelation.
-  - Reflexivität und Transitivität sehr kurz begründen, dann Satz verwenden.
-- Satz: Gemischte Transitivität:
-  $f ≼ g ≺ h ⇒ f ≺ h$
-  $f ≺ g ≼ h ⇒ f ≺ h$
-- Ohne Beweis.
-- Satz[Fallstricke]
-  - ≼ ist nicht total
-      Es gibt f,g sodass weder f ≼ g noch f ≽ g gilt. 
-  - ≺ ist nicht der strikte Anteil von ≼
-      Es gibt f,g, sodass $f ≼ g$ gilt, aber weder $f ≺ g$ noch $f ≍ g$ gilt.
-- Beweis:
-  f₁ = n falls n gerade, sonst 0
-  f₂ = n falls n ungerade, sonst 0
-  f₁ und f₂ sind unvergleichbar
-  für g(n) = n gilt f₁ ≼ g, aber weder f₁ ≺ g noch f₁ ≍ g.
-- Satz (Exponentielle Funktion schlägt Polynom): Seien c₁ > 0 und c₂ > 1 beliebige Konstanten.
-Dann gilt n^(c₁) ≺ c₂^n.
-- Beweisidee:
-  - Vergleiche n^(100) und (1.01)^n.
-  - Beobachte: (1.01)^n wächst auch über jede Grenze. Langfristig bewirkt Verdoppeln von n, dass die linke Zahl um den Faktor 2^(100) wächst. Dadurch bekommt sie etwa 30 zusätzliche Stellen.
-  Die rechte Zahl wird quadriert, es verdoppelt sich also die Anzahl der Stellen. Langfristig gewinnt wiederholtes „× 2“ gegen wiederholtes „+30“.
-- Beweis: Mit Binomialsatz nachrechnen.
-- Rechenregeln: für f,g,h ∈ ℱ
-  • f = g + h und g ≼ h ⇒ f ≍ h
-  • Produktregel: f ≼ f' und g ≼ g' ⇒ fg ≼ f'g'.
-    Ebenso mit ≍ statt ≼, sowie f ≺ f' und g ≼ g' ⇒ fg ≺ f'g'.
-    (Beweis: c := c₁c₂ und n₀ := max(n₁, n₂).)
-  • f ≍ f' ⇒ h/f ≍ h/f' (falls f, f' schließlich positiv) und h+f ≍ h+f'.
-  • Für beliebiges c > 0 gilt cf ≍ f
-  • Für beliebiges c ∈ ℝ gilt
-   f ≻ 1 ⇒ f ≍ f + c
-- Übung: Wie verhalten sich die Funktionen
-  f : n ↦ (n⁵+7n²-1000)/(3n²-n)
-  g : n ↦ n(n³+2n+1)-n⁴
-- Lösung: ...
-- Einige Regeln zum Merken (nur vereinzelt nachrechnen):
-  • Wo Konstanten egal sind:
-  $ c f ≍ f$
-  $ log_(c₁)(n) ≍ log(c₂n) ≍ log(n)$
-  $(c₁n)^c₂ ≍ n^(c₂)$
-    → nachrechnen
-  • Polynome: Nur der höchste Term zählt. Für $d ∈ ℕ$ und $a_0,…,a_d ∈ ℝ$ mit $a_d > 0$ gilt
-  $a_d n^d + a_(d-1) n^(d-1) + … + a_1 n + a_0 ≍ n^d$
-    → folgt aus den Rechenregeln
-  • Wo Konstanten wichtig sind:
-  Für $0 < c₁ < c₂$ gilt:
-  $n^(c₁) ≺ n^(c₂)$
-  $(log n)^(c₁) ≺ (log n)^(c₂)$
-  $c₁^n ≺ c₂^n$
-  • Exp ist stärker als Poly ist stärker als Log ist stärker als log log ist stärker als 1.
-  Für beliebige Konstante c₁,c₂,c₃,c₄ > 0 gilt
-  (1+c₄)ⁿ ≻ n^(c₃) ≻ log^(c₂) n ≻ log^(c₁)(log(n)) ≻ 1
-  • Für die Kehrwerte gilt das umgekehrte:
-  [...]
-  • Vorsicht beim Ersetzen innerhalb von Differenzen und Exponenten. Es gilt zwar $n ≍ 2n$ aber:
-  $n^n ≺ (2n)^n "und" n = (2n)-n ≻ n-n = 0$
-- Übung: Wie verhalten sich folgende Funktionen zueinander:
-  sqrt(n)log n bzw. n/(log n)
-- Lösung: Durch Kette zeigen, dass hier ≺ gilt.
-- Notation (Die richtigen Schreibweisen / O-Notation): Anstatt mit Relationen zu arbeiten, definiert man Mengen von Funktionen. Für $g ∈ ℱ$ sei jeweils $X(g) := {f ∈ ℱ mid(|) "Bedingung an" f}$:
-  #table(
-    columns: (auto, auto, 1fr, auto, auto),
-    inset: (x: 3pt, y: 5pt),
+
+== Asymptotischer Vergleich
+
+#bemerkung[Motivation][
+  In der Informatik wollen wir oft abschätzen, wie teuer ein Verfahren ist, gemessen etwa in Rechenschritten, Zeit, Energie oder Speicherplatz. Diese Kosten hängen meist von einem Parameter $n$ ab, oft von der Größe der Eingabe. Gegeben ist also eine Funktion $f : ℕ → ℝ$. Eine präzise Angabe von $f$ ist oft nicht möglich, weil $f$ von vielen Details abhängt, die man nicht alle zugleich im Blick behalten kann (etwa Implementierungsdetails, Hardware, Temperatur der CPU). Wir wollen dennoch ungefähre Angaben machen wie
+  $ f ≍ n² quad "bzw." quad f ∈ Θ(n²) quad "(gesprochen: „f ist in Theta von n²“)" $
+  und meinen damit, dass $f$ langfristig so schnell wächst wie die Funktion $n ↦ n²$. Tatsächlich könnte dann etwa $f(n) = 21n² - 7 sqrt(n) + 2500$ gelten: Konstante Faktoren wie $21$ und langsamer wachsende Terme wie $-7 sqrt(n) + 2500$ sollen keine Rolle spielen. Im Folgenden präzisieren wir, was mit der Notation gemeint ist.
+]
+
+#notation[Terme als Funktionen][
+  Wir schreiben häufig einen Term wie $n²$ und meinen damit die Funktion $n ↦ n²$. Ebenso steht $1$ für die konstante Funktion $n ↦ 1$ und $log n$ für die Funktion $n ↦ log n$. Dabei ist $log$ der Logarithmus zur Basis $2$ und $ln$ der zur Basis $e$.
+]
+
+#definition[Schließlich][
+  Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage. Wir sagen, $A(n)$ gilt *schließlich*, falls gilt
+  $ ∃n₀ ∈ ℕ: ∀n ∈ ℕ: n ≥ n₀ → A(n). $
+  Verkürzt schreibt man dafür auch $∃n₀ ∈ ℕ: ∀n ≥ n₀: A(n)$.
+]<schliesslich>
+
+#beispiel[
+  Die Aussage $n² ≥ 100n$ gilt schließlich (mit $n₀ = 100$). Die Aussage „$n$ ist gerade“ gilt nicht schließlich.
+]
+
+#definition[Die Menge $ℱ$][
+  Sei $ℱ$ die Menge aller Funktionen $f : D → ℝ$ mit $D ⊆ ℕ$, die schließlich definiert und nichtnegativ sind, für die also gilt:
+  $ ∃n₀ ∈ ℕ: ∀n ≥ n₀: n ∈ D ∧ f(n) ≥ 0. $
+]<mengeF>
+
+#beispiel[
+  Jede Funktion $f : ℕ → ℝ_(≥0)$ liegt in $ℱ$. Auch $n ↦ n^2/(n-3)$ liegt in $ℱ$: Sie ist an der Stelle $3$ nicht definiert, ab $n = 4$ aber definiert und positiv. Ebenso liegen $n² - 100n$ (nichtnegativ ab $n = 100$) und $log n$ (definiert ab $n = 1$) in $ℱ$.
+]
+
+#konvention[
+  Kommt in einer Aussage der Form $∃n₀ ∈ ℕ: ∀n ≥ n₀: …$ ein Funktionswert $f(n)$ mit $f ∈ ℱ$ vor, so wählen wir $n₀$ stillschweigend so groß, dass $f$ ab $n₀$ definiert und nichtnegativ ist.
+]
+
+#definition[Asymptotischer Vergleich][
+  Seien $f, g ∈ ℱ$. Wir definieren
+  $ f ≼ g & defiff ∃c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c ⋅ g(n), \
+    f ≺ g & defiff ∀c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c ⋅ g(n), \
+    f ≍ g & defiff f ≼ g ∧ g ≼ f. $
+  In Worten: $f ≼ g$ heißt, dass $f$ für _ein_ $c > 0$ schließlich unter $c ⋅ g$ liegt. $f ≺ g$ heißt, dass das für _jedes_ $c > 0$ gilt. Wir lesen $f ≼ g$ als „$f$ wächst höchstens so schnell wie $g$“, $f ≺ g$ als „$f$ wächst langsamer als $g$“ und $f ≍ g$ als „$f$ und $g$ wachsen gleich schnell“. Außerdem sei $g ≽ f defiff f ≼ g$ und $g ≻ f defiff f ≺ g$.
+]<asymptVergleich>
+
+#beobachtung[
+  Seien $f, g ∈ ℱ$.
+  + Gilt schließlich $f(n) ≤ g(n)$, so folgt $f ≼ g$.
+  + Aus $f ≺ g$ folgt $f ≼ g$.
+]<vergleichEinfach>
+
+#beweis[
+  Für 1 wählen wir $c = 1$ in der Definition von $f ≼ g$. Für 2 wenden wir die Definition von $f ≺ g$ mit $c = 1$ an.
+]
+
+#beispiel[
+  Es gilt $99n ≍ n ≺ n²$, aber nicht $n ≺ 99n$.
+]
+
+#beweis[
+  - $99n ≼ n$: Mit $c = 99$ gilt $99n ≤ c ⋅ n$ für alle $n ∈ ℕ$.
+  - $n ≼ 99n$: Es gilt $n ≤ 99n$ für alle $n ∈ ℕ$.
+  - $n ≺ n²$: Sei $c > 0$ beliebig und $n₀ ∈ ℕ$ mit $n₀ ≥ 1/c$. Für $n ≥ n₀$ gilt dann $n = n ⋅ 1 ≤ n ⋅ c n = c ⋅ n²$.
+  - $n ⊀ 99n$: Für $c = 1/100$ und jedes $n ≥ 1$ gilt $n > 99/100 ⋅ n = c ⋅ 99n$. #qedhere
+]
+
+#satz[
+  Die Relation $≼$ ist eine Quasiordnung auf $ℱ$, und $≍$ ist eine Äquivalenzrelation auf $ℱ$.
+]<vergleichQuasi>
+
+#beweis[
+  / Reflexivität: Für $f ∈ ℱ$ gilt $f ≼ f$ nach @vergleichEinfach.
+  / Transitivität: Seien $f ≼ g$ und $g ≼ h$. Dann gibt es $c₁, c₂ > 0$ und $n₁, n₂ ∈ ℕ$ mit $f(n) ≤ c₁ ⋅ g(n)$ für alle $n ≥ n₁$ und $g(n) ≤ c₂ ⋅ h(n)$ für alle $n ≥ n₂$. Für alle $n ≥ max(n₁, n₂)$ folgt $f(n) ≤ c₁ c₂ ⋅ h(n)$, also $f ≼ h$.
+  Wegen $"≍" = "≼" ∩ "≼"^(-1)$ ist $≍$ nach @uebQuasiAequivalenz eine Äquivalenzrelation.
+]
+
+#satz[Gemischte Transitivität][
+  Seien $f, g, h ∈ ℱ$. Aus $f ≼ g$ und $g ≺ h$ folgt $f ≺ h$. Ebenso folgt aus $f ≺ g$ und $g ≼ h$, dass $f ≺ h$.
+]<gemischteTransitivitaet>
+
+#skript[
+  Der Beweis geht ähnlich wie der Beweis der Transitivität eben. Wir lassen ihn weg.
+]
+
+#skript[
+  Die Relationen $≼$ und $≺$ verhalten sich in vieler Hinsicht wie $≤$ und $<$ auf $ℝ$. Es gibt aber wichtige Unterschiede.
+]
+
+#satz[Fallstricke][
+  + $≼$ ist nicht total: Es gibt $f, g ∈ ℱ$, für die weder $f ≼ g$ noch $g ≼ f$ gilt.
+  + $≺$ ist nicht der strikte Anteil von $≼$: Es gibt $f, g ∈ ℱ$ mit $f ≼ g$ und $g ⋠ f$, für die trotzdem nicht $f ≺ g$ gilt.
+]<fallstricke>
+
+#beweis[
+  Wir betrachten die Funktionen $f₁, f₂, g ∈ ℱ$ mit
+  $ f₁(n) := cases(n & "falls" n "gerade", 0 & "sonst",) quad f₂(n) := cases(0 & "falls" n "gerade", n & "sonst",) quad g(n) := n. $
+  + Es gilt $f₁ ⋠ f₂$: Für jedes $c > 0$ und jedes $n₀ ∈ ℕ$ gibt es eine gerade Zahl $n ≥ max(n₀, 1)$, und für diese gilt $f₁(n) = n > 0 = c ⋅ f₂(n)$. Genauso gilt $f₂ ⋠ f₁$.
+  + Es gilt $f₁ ≼ g$, weil $f₁(n) ≤ g(n)$ für alle $n ∈ ℕ$. Mit demselben Argument wie eben (jetzt mit ungeraden $n$) gilt $g ⋠ f₁$. Aber es gilt nicht $f₁ ≺ g$: Für $c = 1/2$ und jede gerade Zahl $n ≥ 1$ ist $f₁(n) = n > c ⋅ g(n)$. #qedhere
+]
+
+#satz[Exponentialfunktionen schlagen Polynome][
+  Für alle Konstanten $c₁ > 0$ und $c₂ > 1$ gilt $n^(c₁) ≺ c₂^n$.
+]<expPoly>
+
+#beweisansatz[
+  Vergleiche $n^100$ und $1.01^n$. Für kleine $n$ ist $n^100$ viel größer. Verdoppelt man aber $n$, so wächst $n^100$ um den Faktor $2^100 ≈ 10^30$, die Zahl bekommt also etwa $30$ zusätzliche Dezimalstellen. Die Zahl $1.01^n$ wird dagegen quadriert, die Anzahl ihrer Stellen verdoppelt sich also. Weil $1.01^n$ über jede Grenze wächst, hat sie irgendwann deutlich mehr als $30$ Stellen. Langfristig gewinnt dann wiederholtes „$× 2$“ gegen wiederholtes „$+ 30$“.
+]
+
+#beweis[
+  Sei $x := c₂ - 1 > 0$ und $k ∈ ℕ$ mit $k ≥ c₁ + 1$. Für $n ≥ 2k$ ist jeder der $k$ Faktoren $n, n-1, …, n-k+1$ mindestens $n - k ≥ n/2$. Weil außerdem alle Summanden im Binomialsatz (@binomialsatz) nichtnegativ sind, folgt
+  $ c₂^n = (1 + x)^n &= sum_(j=0)^n binom(n, j) x^j ≥ binom(n, k) x^k \
+    &= (n(n-1) ⋯ (n-k+1))/(k!) x^k ≥ ((n/2)^k)/(k!) x^k = d ⋅ n^k $
+  mit der Konstanten $d := x^k/(2^k ⋅ k!) > 0$. Wegen $c₁ - k ≤ -1$ gilt für $n ≥ 2k$ also
+  $ n^(c₁) = n^(c₁ - k) ⋅ n^k ≤ 1/n ⋅ (c₂^n)/d. $
+  Sei nun $c > 0$ beliebig. Für $n ≥ n₀ := max(2k, ⌈1/(c d)⌉)$ gilt $1/(n d) ≤ c$ und damit $n^(c₁) ≤ c ⋅ c₂^n$.
+]
+
+== Rechenregeln
+
+#skript[
+  Mit den folgenden Regeln muss man die Definitionen nur noch selten direkt nachrechnen.
+]
+
+#satz[Rechenregeln][
+  Seien $f, f', g, g', h ∈ ℱ$ und $c > 0$ eine Konstante.
+  + _Summen:_ Aus $g ≼ h$ folgt $g + h ≍ h$. Aus $f ≼ f'$ folgt $h + f ≼ h + f'$.
+  + _Produkte:_ Aus $f ≼ f'$ und $g ≼ g'$ folgt $f g ≼ f' g'$. Aus $f ≺ f'$ und $g ≼ g'$ folgt $f g ≺ f' g'$.
+  + _Kehrwerte:_ Sind $f$ und $g$ schließlich positiv, so folgt aus $f ≼ g$, dass $1/g ≼ 1/f$, und aus $f ≺ g$, dass $1/g ≺ 1/f$.
+  + _Konstante Faktoren:_ Es gilt $c f ≍ f$.
+  + _Konstante Summanden:_ Ist $f ≻ 1$, so gilt $f + d ≍ f$ für jede Konstante $d ∈ ℝ$.
+  Wendet man die Regeln in beide Richtungen an, so gelten sie auch mit $≍$ statt $≼$. Zum Beispiel folgt aus $f ≍ f'$ mit den Regeln 2 und 3, dass $h/f ≍ h/f'$, falls $f$ und $f'$ schließlich positiv sind.
+]<rechenregeln>
+
+#beweis[
+  Wir zeigen die Regeln 1, 2 und 5. Die Regeln 3 und 4 rechnet man ähnlich nach.
+  + Weil $g$ schließlich nichtnegativ ist, gilt schließlich $h(n) ≤ g(n) + h(n)$, also $h ≼ g + h$ nach @vergleichEinfach. Umgekehrt gibt es $c' > 0$ mit $g(n) ≤ c' h(n)$ für alle $n ≥ n₀$. Für diese $n$ gilt $g(n) + h(n) ≤ (c' + 1) h(n)$, also $g + h ≼ h$.
+    Gilt $f(n) ≤ c' f'(n)$ für alle $n ≥ n₀$, so gilt dort auch $h(n) + f(n) ≤ max(1, c') ⋅ (h(n) + f'(n))$.
+  + Gilt $f(n) ≤ c₁ f'(n)$ für alle $n ≥ n₁$ und $g(n) ≤ c₂ g'(n)$ für alle $n ≥ n₂$, so gilt $f(n) g(n) ≤ c₁ c₂ ⋅ f'(n) g'(n)$ für alle $n ≥ max(n₁, n₂)$, denn alle Werte sind nichtnegativ. Ist sogar $f ≺ f'$ und ist $c > 0$ beliebig vorgegeben, so wählen wir $n₁$ passend zu $c₁ := c/c₂$ und erhalten $f(n) g(n) ≤ c ⋅ f'(n) g'(n)$.
+  5. Ist $d ≥ 0$, so gilt $d ≼ 1 ≺ f$, also $d ≼ f$ nach @gemischteTransitivitaet und @vergleichEinfach. Mit Regel 1 folgt $f + d ≍ f$. Ist $d < 0$, so wenden wir $1 ≺ f$ mit der Konstanten $1/(2|d|)$ an: Schließlich gilt $1 ≤ f(n)/(2|d|)$, also $|d| ≤ f(n)/2$ und damit
+    $ f(n)/2 ≤ f(n) + d ≤ f(n). $
+    Insbesondere liegt $f + d$ in $ℱ$. Nach @vergleichEinfach und Regel 4 gilt $f + d ≼ f$ und $f ≼ 2(f + d) ≍ f + d$. #qedhere
+]
+
+#satz[Merkregeln][
+  Seien $c₁, c₂, c₃, c₄ > 0$ Konstanten.
+  + _Wo Konstanten egal sind:_ Für $b > 1$ gilt
+    $ log_b n ≍ log(c₁ n) ≍ log n quad "und" quad (c₁ n)^(c₂) ≍ n^(c₂). $
+  + _Polynome:_ Nur der höchste Term zählt. Für $d ∈ ℕ$ und $a₀, …, a_d ∈ ℝ$ mit $a_d > 0$ gilt
+    $ a_d n^d + a_(d-1) n^(d-1) + … + a_1 n + a_0 ≍ n^d. $
+  + _Wo Konstanten wichtig sind:_ Für $c₁ < c₂$ gilt
+    $ n^(c₁) ≺ n^(c₂), quad (log n)^(c₁) ≺ (log n)^(c₂), quad c₁^n ≺ c₂^n. $
+  + _Exponentiell vor polynomiell vor logarithmisch vor doppelt logarithmisch vor konstant:_
+    $ 1 ≺ (log log n)^(c₁) ≺ (log n)^(c₂) ≺ n^(c₃) ≺ (1 + c₄)^n. $
+  + _Kehrwerte:_ Mit @rechenregeln folgt aus 4
+    $ (1 + c₄)^(-n) ≺ n^(-c₃) ≺ (log n)^(-c₂) ≺ (log log n)^(-c₁) ≺ 1. $
+]<merkregeln>
+
+#beweis[
+  Wir rechnen nur einige Teile nach.
+  + Es gilt $log_b n = 1/(log b) ⋅ log n$, nach @rechenregeln (konstante Faktoren) also $log_b n ≍ log n$. Ebenso ist $(c₁ n)^(c₂) = c₁^(c₂) ⋅ n^(c₂) ≍ n^(c₂)$. Weiter ist $log(c₁ n) = log n + log c₁$. Wegen $log n ≻ 1$ (siehe 4) folgt mit @rechenregeln (konstante Summanden) $log(c₁ n) ≍ log n$.
+  + Sei $p(n)$ das Polynom und $A := |a₀| + … + |a_(d-1)|$. Für $n ≥ 1$ gilt $|a_(d-1) n^(d-1) + … + a₀| ≤ A n^(d-1)$. Für $n ≥ 2A/a_d$ gilt außerdem $A n^(d-1) ≤ a_d/2 ⋅ n^d$. Für $n ≥ max(1, 2A/a_d)$ gilt also
+    $ a_d/2 ⋅ n^d ≤ p(n) ≤ (3 a_d)/2 ⋅ n^d. $
+    Mit @vergleichEinfach und @rechenregeln folgt $p ≍ n^d$.
+  + Sei $c > 0$. Es gilt $n^(c₁) = n^(c₁ - c₂) ⋅ n^(c₂) ≤ c ⋅ n^(c₂)$, sobald $n^(c₂ - c₁) ≥ 1/c$ ist, also für alle $n ≥ (1/c)^(1/(c₂ - c₁))$. Für die zweite Aussage ersetzt man $n$ durch $log n$. Für die dritte sei $q := c₂/c₁ > 1$. Wegen $1 ≼ n ≺ q^n$ (@expPoly) gilt $1 ≺ q^n$, schließlich also $1 ≤ c ⋅ q^n$ und damit $c₁^n ≤ c ⋅ c₂^n$.
+  + Die letzte Beziehung ist @expPoly. Die Aussagen über Logarithmen beweisen wir nicht.
+  + Das folgt aus 4 mit der Regel für Kehrwerte. #qedhere
+]
+
+#bemerkung[Vorsicht beim Ersetzen][
+  Die Rechenregeln erlauben es, in Summen, Produkten und Quotienten einen Term durch einen $≍$-äquivalenten zu ersetzen. In Differenzen und Exponenten geht das schief. Es gilt zwar $n ≍ 2n$, aber
+  $ n^n ≺ (2n)^n quad "und" quad n = 2n - n ≻ n - n = 0. $
+]
+
+#uebung[
+  Wie verhalten sich die folgenden Funktionen zueinander?
+  $ f : n ↦ (n⁵ + 7n² - 1000)/(3n² - n) quad "und" quad g : n ↦ n(n³ + 2n + 1) - n⁴. $
+]
+
+#loesung[
+  Nach @merkregeln (Polynome) gilt $n⁵ + 7n² - 1000 ≍ n⁵$ und $3n² - n ≍ n²$. Mit den Regeln für Kehrwerte und Produkte aus @rechenregeln folgt $f ≍ n^5/n^2 = n³$. Außerdem ist $g(n) = 2n² + n$, also $g ≍ n²$. Wegen $n² ≺ n³$ (@merkregeln) folgt mit @gemischteTransitivitaet aus $g ≍ n² ≺ n³ ≍ f$, dass $g ≺ f$.
+]
+
+#uebung[
+  Wie verhalten sich die Funktionen $sqrt(n) log n$ und $n/(log n)$ zueinander?
+]
+
+#loesung[
+  Nach @merkregeln (Teil 4 mit $c₂ = 2$ und $c₃ = 1/2$) gilt $(log n)² ≺ sqrt(n)$. Wir multiplizieren beide Seiten mit $sqrt(n)/(log n)$. Nach der Produktregel aus @rechenregeln (mit $g = g' = sqrt(n)/(log n)$) folgt
+  $ sqrt(n) log n = (log n)² ⋅ sqrt(n)/(log n) ≺ sqrt(n) ⋅ sqrt(n)/(log n) = n/(log n). $
+]
+
+== Die O-Notation
+
+#notation[O-Notation][
+  In der Praxis arbeitet man nicht mit den Relationen $≼, ≺, ≍, ≽, ≻$, sondern mit Mengen von Funktionen. Für $g ∈ ℱ$ sei jeweils $X(g) := {f ∈ ℱ mid(|) "Bedingung an" f}$:
+  #align(center, table(
+    columns: 5,
+    inset: (x: 4pt, y: 5pt),
     align: center + horizon,
+    stroke: none,
     table.header([$X(g)$], [Bedingung an $f$], [gesprochen], [Analogie], [hinreichend]),
+    table.hline(stroke: 0.5pt),
     $O(g)$, $f ≼ g$, [„O von g“], $≤$, $L < ∞$,
     $Ω(g)$, $f ≽ g$, [„Omega von g“], $≥$, $L > 0$,
     $Θ(g)$, $f ≍ g$, [„Theta von g“], $=$, $0 < L < ∞$,
     $o(g)$, $f ≺ g$, [„klein o von g“], $<$, $L = 0$,
     $ω(g)$, $f ≻ g$, [„klein omega von g“], $>$, $L = ∞$,
-  )
-  Die letzte Spalte (Grenzwertkriterium) nur als Mitteilung: Dort ist $L := lim_(n → ∞) f(n)/g(n)$, vorausgesetzt dieser Grenzwert existiert und $g$ ist schließlich positiv. Die Umkehrung gilt nicht, der Grenzwert muss nicht existieren (vgl. $f₁$ von oben).
-  Man schreibt also zum Beispiel 3n²-5n ∈ Θ(n²).
-- Bemerkung(slides: "titel")[Verbotene Schreibweisen]
-  Lesen auf eigene Gefahr und vor der Prüfung wieder vergessen.
-  Man schreibt manchmal Gleichungen wie
-  $ binom(n,2) = n²/2 - O(n) $
-  Hier steht $O(n)$ stellvertretend für eines seiner Elemente. Noch wilder sind schrittweise Abschätzungen wie:
-  $ 2^n binom(n,2) = 2^n Θ(n²) = 2^(n+o(n)) $
-  Die Bedeutung der rechten Gleichung ist dann: Egal welches Element man für $Θ(n²)$ eingesetzt hat, es gibt ein Element, das man für $o(n)$ einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass diese Gleichungen eine Richtung haben, vertauscht man links und rechts wird die Aussage falsch.
+  ))
+  Man schreibt also zum Beispiel $3n² - 5n ∈ Θ(n²)$ statt $3n² - 5n ≍ n²$.
+]<oNotation>
+
+#bemerkung[Grenzwertkriterium][
+  Die letzte Spalte teilen wir ohne Beweis mit. Dort ist $L := lim_(n → ∞) f(n)/g(n)$, und vorausgesetzt ist, dass $g$ schließlich positiv ist und der Grenzwert $L ∈ ℝ ∪ {∞}$ existiert. Die Umkehrung gilt nicht, denn der Grenzwert muss nicht existieren: Für $f₁$ und $g$ aus dem Beweis von @fallstricke gilt $f₁ ∈ O(g)$, aber $(f_1(n))/(g(n))$ springt zwischen $0$ und $1$ hin und her.
+]
+
+#bemerkung(slides: "titel")[Verbotene Schreibweisen][
+  Lesen auf eigene Gefahr und vor der Prüfung wieder vergessen. Man schreibt manchmal Gleichungen wie
+  $ binom(n, 2) = n^2/2 - O(n). $
+  Hier steht $O(n)$ stellvertretend für eines seiner Elemente. Noch wilder sind schrittweise Abschätzungen wie
+  $ 2^n binom(n, 2) = 2^n Θ(n²) = 2^(n + o(n)). $
+  Die rechte Gleichung bedeutet: Egal, welches Element man für $Θ(n²)$ eingesetzt hat, es gibt ein Element, das man für $o(n)$ einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass diese Gleichungen eine Richtung haben: Vertauscht man linke und rechte Seite, so wird die Aussage falsch.
+]
 
 == Einige konkrete Abschätzungen
 
-Satz[Harmonische Reihe]
-  $sum_(i = 1)^n 1/i ≍ ln(n) $
--Beweisansatz:
-  $sum_(i = 1)^n 1/i ≍ integral_1^n 1/x dif x$
-  (mit kleiner Skizze)
-Satz[Umgang mit der Fakultätsfunktion]
-  • $(n/2)^(n/2) ≤ n! ≤ n^n$
-  • $n! ≍ sqrt(n) (n/e)^n$
-Beweis:
-  Nur erster Teil, zweiter ist Mitteilung.
-Satz[Binomialkoeffizienten]
-  • Ist $k ∈ ℕ$ eine Konstante, dann gilt $binom(n,k) ≍ n^k$
-  • $binom(2n,n) ≍ 2^(2n)/sqrt(n)$
-Beweis:
-  - Nachrechnen, letzteres mit Stirling von eben.
+#satz[Harmonische Reihe][
+  Für $n ≥ 1$ sei $H_n := sum_(i=1)^n 1/i$ die $n$-te *harmonische Zahl*. Dann gilt
+  $ ln n ≤ H_n ≤ ln n + 1 quad "für alle" n ≥ 1 quad "und daher" quad H_n ≍ log n. $
+]<harmonisch>
 
+#beweis[
+  Für $i ≥ 2$ und $x ∈ [i-1, i]$ gilt $1/i ≤ 1/x ≤ 1/(i-1)$. Integrieren über das Intervall $[i-1, i]$ der Länge $1$ liefert
+  $ 1/i ≤ integral_(i-1)^i 1/x dif x ≤ 1/(i-1), $
+  siehe @harmonischBild. Summieren über $i = 2, …, n$ ergibt
+  $ H_n - 1 ≤ integral_1^n 1/x dif x = ln n ≤ H_(n-1) ≤ H_n. $
+  Das zeigt die Ungleichungen. Aus $ln n ≤ H_n$ folgt $ln n ≼ H_n$. Aus $H_n ≤ ln n + 1 ≍ ln n$ folgt $H_n ≼ ln n$, dabei verwenden wir @rechenregeln (konstante Summanden) und $ln n ≻ 1$. Schließlich gilt $ln n ≍ log n$ nach @merkregeln.
+]
 
-= Asymptotisches Wachstum
+#abbildung(caption: [Die Fläche unter $1/x$ zwischen $i-1$ und $i$ ist mindestens so groß wie die des roten Rechtecks der Höhe $1/i$ und höchstens so groß wie die des blauen Rechtecks der Höhe $1/(i-1)$.])[
+  #cetz.canvas(length: 1em, {
+    import cetz.draw: *
+    let sx = 1.8
+    let sy = 5
+    for i in range(2, 7) {
+      rect((sx * (i - 1), 0), (sx * i, sy / (i - 1)), fill: catalanBlau.transparentize(88%),
+        stroke: (paint: catalanBlau, thickness: 0.6pt))
+      rect((sx * (i - 1), 0), (sx * i, sy / i), fill: catalanRot.transparentize(70%),
+        stroke: (paint: catalanRot, thickness: 0.6pt))
+    }
+    line(..range(0, 101).map(k => { let x = 0.85 + 5.4 * k / 100; (sx * x, sy / x) }), stroke: 1.2pt)
+    line((sx * 0.6, 0), (sx * 6.6, 0), mark: (end: ">"), stroke: 0.6pt)
+    line((sx * 0.6, 0), (sx * 0.6, sy * 1.25), mark: (end: ">"), stroke: 0.6pt)
+    for i in range(1, 7) { content((sx * i, -0.3), anchor: "north", $#i$) }
+    line((sx * 0.6 - 0.15, sy), (sx * 0.6 + 0.15, sy), stroke: 0.6pt)
+    content((sx * 0.6 - 0.3, sy), anchor: "east", $1$)
+    content((sx * 2.9, sy * 0.42), anchor: "south-west", $1/x$)
+  })
+]<harmonischBild>
 
-- Motivation für die Informatik
-  - Geogebra und rauszoomen
-  - Idee: „konstanten egal“ und „kleine Eingaben egal“
-  - Welche Kompromisse bedeutet das
+#satz[Abschätzungen der Fakultät][
+  Für alle $n ≥ 1$ gilt
+  + $(n/2)^(n/2) ≤ n! ≤ n^n$,
+  + $sqrt(2π n) (n/e)^n ≤ n! ≤ e sqrt(n) (n/e)^n$ (*Stirlingformel*).
+  Insbesondere gilt $n! ≍ sqrt(n) (n/e)^n$.
+]<fakultaet>
 
-== O-Notation
+#beweis[
+  Wir zeigen nur 1, die Stirlingformel teilen wir ohne Beweis mit. Jeder der $n$ Faktoren in $n! = 1 ⋅ 2 ⋯ n$ ist höchstens $n$, also gilt $n! ≤ n^n$. Für die untere Schranke sei $n ≥ 2$ (für $n = 1$ prüft man sie direkt). Wir lassen alle Faktoren $i < n/2$ weg, sie sind mindestens $1$. Es bleiben die Faktoren $i$ mit $n/2 ≤ i ≤ n$. Davon gibt es mindestens $n/2$ Stück, und jeder ist mindestens $n/2 ≥ 1$. Also gilt $n! ≥ (n/2)^(n/2)$.
+]
 
-- Terme werden als Funktionen interpretiert (mit Variable n).
+#satz[Wachstum von Binomialkoeffizienten][
+  + Für jede Konstante $k ∈ ℕ$ gilt $binom(n, k) ≍ n^k$.
+  + Für alle $n ≥ 1$ gilt
+    $ (2 sqrt(π))/e^2 ⋅ 4^n/sqrt(n) ≤ binom(2n, n) ≤ (e sqrt(2))/(2π) ⋅ 4^n/sqrt(n), quad "insbesondere" quad binom(2n, n) ≍ 4^n/sqrt(n). $
+]<binomWachstum>
 
-=== O-Notation intuitiv
-
-- Was denken Informatiker, wenn sie O-Notation lesen?
-
-=== O-Notation als Äquivalenzrelation
-
-- Θ ist Äquivalenzrelation auf Funktionen
-
-=== O-Notation als Ordnungsrelation
-
-- Def: O-Notation (seltener: Landau-Notation / Bachmann-Landau Notation)
-- Bemerkung: keine totale Ordnung
-- Notation: n³ statt (n ↦ n³)
-- viele Beispiele
-- Rechenregeln: f + g = O(max(f,g))
-- Bemerkung: Verwendung in der Praxis
-
-== Einige konkrete Wachstumsabschätzungen
-
-- [siehe Manfred:20]
-- Gaussformel per Induktion oder Bild
-- geometrische Reihe
-- harmonische Reihe: $H_n ∈ Θ(log n)$
-  - Beweis elementar durch Gruppieren der Summanden in Blöcke zwischen zwei Zweierpotenzen.
-- Fakultät: $(n/2)^(n/2) ≤ n! ≤ n^n$, also $log(n!) ∈ Θ(n log n)$
-  - Bemerkung: Stirling-Formel ohne Beweis.
-  - Bemerkung: $log(n!) ∈ Θ(n log n)$ ist die Schranke, die man beim Sortieren wiedersieht.
-- Übung: mittlerer Binomialkoeffizient, $2^n/n ≤ binom(n, floor(n/2)) ≤ 2^n$
+#beweis[
+  + Für $n ≥ k$ gilt $binom(n, k) = (n(n-1) ⋯ (n-k+1))/(k!)$. Ausmultipliziert ist das ein Polynom in $n$ vom Grad $k$ mit höchstem Koeffizienten $1/k! > 0$. Nach @merkregeln (Polynome) folgt $binom(n, k) ≍ n^k$.
+  + Es gilt $binom(2n, n) = ((2n)!)/(n!)^2$. Wir schätzen Zähler und Nenner mit der Stirlingformel aus @fakultaet ab, für den Zähler an der Stelle $2n$:
+    $ binom(2n, n) &≤ (e sqrt(2n) (2n/e)^(2n))/((sqrt(2π n) (n/e)^n)^2) = (e sqrt(2n) ⋅ 4^n)/(2π n) = (e sqrt(2))/(2π) ⋅ 4^n/sqrt(n), \
+      binom(2n, n) &≥ (sqrt(4π n) (2n/e)^(2n))/((e sqrt(n) (n/e)^n)^2) = (2 sqrt(π n) ⋅ 4^n)/(e^2 n) = (2 sqrt(π))/e^2 ⋅ 4^n/sqrt(n). $
+    Mit @vergleichEinfach und @rechenregeln (konstante Faktoren) folgt $binom(2n, n) ≍ 4^n/sqrt(n)$. #qedhere
+]
 ]
 
 #if zeige(9) [
