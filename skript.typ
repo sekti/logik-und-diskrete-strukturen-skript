@@ -3588,32 +3588,33 @@
   $ knoten(B) := cases(0 & "falls" B = ∅, 1 + knoten(L) + knoten(R) & "falls" B = (L,R).) $
 ]
 
+#notation[
+  Für $n ∈ ℕ$ sei $T_n$ die Anzahl der Binärbäume $B$ mit $knoten(B) = n$.
+]
+
+#uebung[
+  Bestimmen Sie $T_0$, $T_1$, $T_2$ und $T_3$, indem Sie alle Binärbäume mit höchstens drei Knoten angeben.
+]
+#loesung[
+    #let mb(t) = box(baseline: 45%, binbaumbild(t, sx: 0.45, sy: 0.75))
+    $ T_0 &= abs({thin #mb(none) thin }) = 1, \
+      T_1 &= abs({thin #mb((none, none)) thin }) = 1, \
+      T_2 &= abs({thin #mb(((none, none), none)) thin, quad #mb((none, (none, none))) thin }) = 2, \
+      T_3 &= abs({thin #mb((none, (none, (none, none)))) thin, quad #mb((none, ((none, none), none))) thin, quad #mb(((none, none), (none, none))) thin, quad #mb(((none, (none, none)), none)) thin, quad #mb((((none, none), none), none)) thin }) = 5. $
+]
 
 #definition[Catalanzahlen][
   Die *Catalanzahlen* $C_0, C_1, C_2, …$ sind rekursiv definiert durch $C_0 := 1$ und
   $ C_(n+1) := sum_(i=0)^n C_i ⋅ C_(n-i) quad "für alle" n ∈ ℕ. $
 ]<catalanDef>
 
-#notation[
-  Für $n ∈ ℕ$ sei $T_n$ die Anzahl der Binärbäume $B$ mit $knoten(B) = n$.
-]
-
-#uebung[
-  + Bestimmen Sie $T_0$, $T_1$, $T_2$ und $T_3$, indem Sie alle Binärbäume mit höchstens drei Knoten angeben.
-  + Bestimmen Sie $C_0$, $C_1$, $C_2$ und $C_3$.
-]
-
-#loesung[
-  + Wir zeichnen jeweils alle Binärbäume mit der gegebenen Knotenzahl:
-    #let mb(t) = box(baseline: 45%, binbaumbild(t, sx: 0.45, sy: 0.75))
-    $ T_0 &= abs({thin #mb(none) thin }) = 1, \
-      T_1 &= abs({thin #mb((none, none)) thin }) = 1, \
-      T_2 &= abs({thin #mb(((none, none), none)) thin, quad #mb((none, (none, none))) thin }) = 2, \
-      T_3 &= abs({thin #mb((none, (none, (none, none)))) thin, quad #mb((none, ((none, none), none))) thin, quad #mb(((none, none), (none, none))) thin, quad #mb(((none, (none, none)), none)) thin, quad #mb((((none, none), none), none)) thin }) = 5. $
-  + Es gilt $C_0 = 1$ und
+#beispiel[
+  Es gilt:
     $ C_1 &= C_0 C_0 = 1, \
       C_2 &= C_0 C_1 + C_1 C_0 = 2, \
-      C_3 &= C_0 C_2 + C_1 C_1 + C_2 C_0 = 2 + 1 + 2 = 5. $
+      C_3 &= C_0 C_2 + C_1 C_1 + C_2 C_0 = 2 + 1 + 2 = 5,\
+      C_4 &= C_0 C_3 + C_1 C_2 + C_2 C_1 + C_3 C_0 = 5 + 2 + 2 + 5 = 14. $
+
 ]
 
 #satz[Binärbäume][
@@ -3666,11 +3667,12 @@
 #beweisansatz[
   Nehmen wir an, dass $P$ ein Dyck-Pfad ist, der an einem Zwischenschritt auf die $x$-Achse zurückkehrt. Wenn wir $P$ dort in zwei Teile $P_1$ und $P_2$ schneiden, dann sind beide Teile selbst kürzere Dyck-Pfade. Wir wollen nun über alle möglichen Zwischenstellen summieren und für die Anzahl der Teilpfade auf Rekursion vertrauen.
 
-  Ein Problem ist hierbei, dass ein Dyck-Pfad _mehrfach_ (oder gar nicht) auf die $x$-Achse zurückkehren kann, entsprechend mehrere (oder keine) Zerlegungen hat und nicht genau einmal gezählt werden würde. Ein wichtiges Detail im folgenden Beweis ist daher, dass wir den _letzten_ Stopp auf der $x$-Achse betrachten.
+  Ein Problem ist hierbei, dass ein Dyck-Pfad _mehrfach_ (oder gar nicht) auf die $x$-Achse zurückkehren kann, entsprechend mehrere (oder keine) Zerlegungen hat und nicht genau einmal gezählt werden würde. Ein wichtiges Detail im folgenden Beweis ist daher, dass wir den _letzten_ Zwischenstopp auf der $x$-Achse betrachten.
 ]
 
 #beweis[
-  Sei $n ∈ ℕ$. Wir wollen $D_(n+1)$ bestimmen. Sei dazu $P$ ein Dyck-Pfad der Länge $2(n+1) > 0$. Wir betrachten den vorletzten Zeitpunkt, zu dem $P$ die $x$-Achse berührt. Den gibt es, weil $P$ auf der $x$-Achse startet und endet. Dieser Zeitpunkt ist gerade, hat also die Form $2i$ mit $i ∈ {0,1,…,n}$. Damit hat $P$ folgende Gestalt:
+  Sei $n ∈ ℕ$. Wir wollen $D_(n+1)$ bestimmen. Sei dazu $P$ ein Dyck-Pfad der Länge $2(n+1) > 0$.
+  Wir trennen $P$ auf in $P = P_1 P_2$ und zwar an der _vorletzten_ Stelle an der $P$ die $x$-Achse berührt. Diese Stelle gibt es, weil $P$ auf der $x$-Achse startet und endet und wir für $P_1$ den leeren Pfad erlauben. Die Stelle muss gerade sein.
   #align(center, dyckbild("↑↑↓↓↑↓↑↑↓↑↑↓↓↓",
     gepunktet: ((0, 6), (7, 13)),
     farben: ((0, 6, catalanRot), (7, 13, catalanBlau)),
@@ -3679,9 +3681,10 @@
     s: 0.8,
     texte: ((2, 3.1, text(catalanRot, $P_1$)), (11, 4.1, text(catalanBlau, $P'_2$))),
   ))
-  - $P = P_1 P_2$, wobei $P_1$ die Länge $2i$ hat (für $i = 0$ ist $P_1$ leer). Sowohl $P_1$ als auch $P_2$ sind Dyck-Pfade.
-  - $P_1$ kann ein beliebiger Dyck-Pfad der Länge $2i$ sein. Das ergibt $D_i$ Möglichkeiten.
-  - $P_2$ ist nicht beliebig: Nach Wahl von $i$ macht $P_2$ keinen Zwischenstopp auf der $x$-Achse, der grau markierte Bereich im Bild ist also verboten. Das heißt gerade, dass $P_2 = ↑ P'_2 ↓$ gilt, wobei $P'_2$ ein Dyck-Pfad ist. Für $P'_2$ ist jeder Dyck-Pfad der Länge $2(n+1) - 2i - 2 = 2(n-i)$ möglich. Das ergibt $D_(n-i)$ Möglichkeiten.
+  Wir legen $P$ fest indem wir nacheinander wählen:
+  - Die Stelle $2i$ der vorletzten Berührung der $x$-Achse. In Frage kommt $i ∈ {0,2,…,2n}$.
+  - $P_1$. In Frage kommt jeder Dyck-Pfad der Länge $2i$. Das ergibt $D_i$ Möglichkeiten.
+  - $P_2$. Nach Wahl von $i$ macht $P_2$ keinen Zwischenstopp auf der $x$-Achse, der grau markierte Bereich im Bild ist also verboten. Das heißt, dass $P_2 = ↑P'_2↓$ gilt, wobei $P'_2$ ein Dyck-Pfad ist. Für $P'_2$ ist jeder Dyck-Pfad der Länge $2(n+1) - 2i - 2 = 2(n-i)$ möglich. Das ergibt $D_(n-i)$ Möglichkeiten.
   Wir summieren über alle Wahlen von $i$ und multiplizieren jeweils die Anzahlen der Möglichkeiten für $P_1$ und $P'_2$:
   $ D_(n+1) = sum_(i=0)^n D_i ⋅ D_(n-i). $
   Das ist dieselbe Rekursion wie für die Catalanzahlen. Weil auch der Startwert $D_0 = 1$ gleich ist (der leere Pfad ist ein Dyck-Pfad), folgt die Behauptung wie im Beweis von @binaerbaeumeCatalan.
@@ -3769,10 +3772,6 @@
     &= |G_0| - |G_(-2)| #weil[$P$ hat Endhöhe $k$ g.d.w. $P$ enthält $n+k/2$ mal „$↑$“] \
     &= binom(2n, n) - binom(2n, n-1) #weil[Hilfsrechnung] \
     &= binom(2n, n) - n/(n+1) binom(2n, n) = 1/(n+1) binom(2n, n). qedhere $
-]
-
-#korollar[
-  Für jedes $n ∈ ℕ$ gibt es genau $1/(n+1) binom(2n, n)$ wohlgeformte Klammerausdrücke der Länge $2n$. Wohlgeformte Klammerausdrücke ungerader Länge gibt es nicht.
 ]
 
 #stichpunktgrenze
