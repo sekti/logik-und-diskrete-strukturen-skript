@@ -3425,8 +3425,6 @@
   mögliche Tipps.
 ]
 
-#stand[nach Mittwoch 25.11.2026]
-
 === Rechenregeln
 
 #satz[Symmetrie][
@@ -3690,7 +3688,9 @@
   Das ist dieselbe Rekursion wie für die Catalanzahlen. Weil auch der Startwert $D_0 = 1$ gleich ist (der leere Pfad ist ein Dyck-Pfad), folgt die Behauptung wie im Beweis von @binaerbaeumeCatalan.
 ]
 
-=== Ohne Beweis: Klammerausdrücke
+#stand[nach Mittwoch 9.12.2026]
+
+=== Klammerausdrücke (im WS26/27 nicht behandelt)
 
 #notation[
   Für $n ∈ ℕ$ sei $K_n$ die Anzahl der wohlgeformten Klammerausdrücke mit $n$ Klammerpaaren, also Länge $2n$.
@@ -3741,7 +3741,7 @@
   )
 ]<catalanBild>
 
-=== Eine geschlossene Formel
+=== Eine geschlossene Formel (im WS26/27 nicht behandelt)
 
 #satz[Geschlossene Formel][
   Für alle $n ∈ ℕ$ gilt
@@ -3784,7 +3784,7 @@
 = O-Notation
 
 #skript[
-  Wir arbeiten auf eine wichtige Schreibweise für ungefähre Größenangaben hin: die O-Notation. Die Hilfsschreibweisen $≺, ≼, ≍, ≽, ≻$, mit denen wir aus didaktischen Gründen starten sind nicht gängig.
+  Wir arbeiten auf eine wichtige Schreibweise für ungefähre Größenangaben hin: die O-Notation. Die Hilfsschreibweisen $≺, ≼, ≍, ≽, ≻$, mit denen wir aus didaktischen Gründen starten sind _nicht_ gängig.
 ]
 
 == Asymptotischer Vergleich
@@ -3799,7 +3799,7 @@
   In diesem Abschnitt schreiben wir häufig einen Term wie $n²$ und meinen damit die Funktion $n ↦ n²$ (mit unausgesprochenem Definitionsbereich $ℕ$ und Wertebereich $ℝ$).
 ]
 
-#notation[Eingeschränkte Zahlbereiche][
+#notation(kurz: [$ℝ⁺$,$ℝ_(≥0)$,$ℕ_(≥n₀)$])[Eingeschränkte Zahlbereiche][
   Seien $ℝ⁺$ die positiven reellen Zahlen und $ℝ_(≥0)$ die nichtnegativen reellen Zahlen. Für $n₀ ∈ ℕ$ sei $ℕ_(≥ n₀) := {n₀,n₀+1,…}$ die Menge der natürlichen Zahlen ab $n₀$.
 ]
 
@@ -3813,8 +3813,7 @@
 ]
 
 #definition[Die Menge $ℱ$][
-  Sei $ℱ$ die Menge aller Funktionen $f : D → ℝ$ mit $D ⊆ ℕ$, die schließlich definiert und nichtnegativ sind, für die also gilt:
-  $ ∃n₀ ∈ ℕ: ∀n ∈ ℕ_(≥n₀): n ∈ D ∧ f(n) ≥ 0. $
+  $ ℱ := {f : D → ℝ | "schließlich gilt" n ∈ D ∧ f(n) ≥ 0}. $
 ]<mengeF>
 
 #beispiel[
@@ -3823,10 +3822,8 @@
 
 #definition[Asymptotischer Vergleich][
   Seien $f, g ∈ ℱ$.
-  $ f ≼ g & defiff ∃c ∈ ℝ⁺: ∃n₀ ∈ ℕ: ∀n ∈ ℕ_(≥n₀): f(n) ≤ c ⋅ g(n), \
-  &#[d.h. _es gibt ein_ $c > 0$ sodass $f$ schließlich höchstens $c⋅g$ ist]\
-    f ≺ g & defiff ∀c ∈ ℝ⁺: ∃n₀ ∈ ℕ: ∀n ∈ ℕ_(≥n₀): f(n) < c ⋅ g(n), \
-  &#[d.h. für jedes $c > 0$ ist $f$ schließlich kleiner als $c⋅g$]\
+  $ f ≼ g & defiff ∃c ∈ ℝ⁺: "schließlich gilt" f(n) ≤ c ⋅ g(n), \
+    f ≺ g & defiff ∀c ∈ ℝ⁺: "schließlich gilt" f(n) < c ⋅ g(n), \
     f ≍ g & defiff f ≼ g ∧ g ≼ f. $
   Außerdem sei $g ≽ f defiff f ≼ g$ und $g ≻ f defiff f ≺ g$.
 ]<asymptVergleich>
