@@ -4,7 +4,7 @@
 // Nur ein Kapitel setzen, z.B. 5 (im Editor deutlich schneller); none = alles.
 // Lange Kapitel sind in Teile gespalten: 5.2 setzt nur Teil 2 von Kapitel 5.
 // Auf der Kommandozeile hat „--input kapitel=5“ (oder 5.2) bzw. „--input kapitel=alle“ Vorrang.
-#let nurKapitel = if "kapitel" in sys.inputs { if sys.inputs.kapitel == "alle" { none } else { sys.inputs.kapitel } } else { 7 }
+#let nurKapitel = if "kapitel" in sys.inputs { if sys.inputs.kapitel == "alle" { none } else { sys.inputs.kapitel } } else { 8 }
 
 // imports
   #import "@preview/ctheorems:2.0.0": *
@@ -3784,50 +3784,51 @@
 = O-Notation
 
 #skript[
-  Wir arbeiten auf eine wichtige Schreibweise für ungefähre Größenangaben hin: die O-Notation. Der Dozent hat sich zu einem ungewöhnlichen Anlauf hinreißen lassen: Die Schreibweisen $≺, ≼, ≍, ≽, ≻$, mit denen wir starten, sind _nicht_ gängig, aber hoffentlich intuitiver als $o, O, Θ, Ω, ω$.
+  Wir arbeiten auf eine wichtige Schreibweise für ungefähre Größenangaben hin: die O-Notation. Die Hilfsschreibweisen $≺, ≼, ≍, ≽, ≻$, mit denen wir aus didaktischen Gründen starten sind nicht gängig.
 ]
 
 == Asymptotischer Vergleich
 
-#bemerkung[Motivation][
-  In der Informatik wollen wir oft abschätzen, wie teuer ein Verfahren ist, gemessen etwa in Rechenschritten, Zeit, Energie oder Speicherplatz. Diese Kosten hängen meist von einem Parameter $n$ ab, oft von der Größe der Eingabe. Gegeben ist also eine Funktion $f : ℕ → ℝ$. Eine präzise Angabe von $f$ ist oft nicht möglich, weil $f$ von vielen Details abhängt, die man nicht alle zugleich im Blick behalten kann (etwa Implementierungsdetails, Hardware, Temperatur der CPU). Wir wollen dennoch ungefähre Angaben machen wie
-  $ f ≍ n² quad "bzw." quad f ∈ Θ(n²) quad "(gesprochen: „f ist in Theta von n²“)" $
-  und meinen damit, dass $f$ langfristig so schnell wächst wie die Funktion $n ↦ n²$. Tatsächlich könnte dann etwa $f(n) = 21n² - 7 sqrt(n) + 2500$ gelten: Konstante Faktoren wie $21$ und langsamer wachsende Terme wie $-7 sqrt(n) + 2500$ sollen keine Rolle spielen. Im Folgenden präzisieren wir, was mit der Notation gemeint ist.
+#bemerkung[Grundidee][
+  Viele Größen hängen von einem Parameter $n$ ab, sind also eine Funktion $f : ℕ → ℝ$. Die genaue Funktion ist oft unbekannt oder unübersichtlich. Zum Beispiel könnte gelten $f(n) = 21n² - 7 sqrt(n) + 2500$. Am wichtigsten für das langfristige Wachstumsverhalten von $f$ ist der quadratische Anteil. Konstante Faktoren wie $21$ und langsamer wachsende Terme wie $-7 sqrt(n) + 2500$ wollen wir ausblenden. Wir schreiben dann
+  $ f ≍ n² quad "bzw." quad f ∈ Θ(n²) quad #[(gesprochen: „$f$ ist in Theta von $n²$“)] $
+  Im Folgenden präzisieren wir, was mit der Notation gemeint ist.
 ]
 
 #notation[Terme als Funktionen][
-  Wir schreiben häufig einen Term wie $n²$ und meinen damit die Funktion $n ↦ n²$. Ebenso steht $1$ für die konstante Funktion $n ↦ 1$ und $log n$ für die Funktion $n ↦ log n$. Dabei ist $log$ der Logarithmus zur Basis $2$ und $ln$ der zur Basis $e$.
+  In diesem Abschnitt schreiben wir häufig einen Term wie $n²$ und meinen damit die Funktion $n ↦ n²$ (mit unausgesprochenem Definitionsbereich $ℕ$ und Wertebereich $ℝ$).
+]
+
+#notation[Eingeschränkte Zahlbereiche][
+  Seien $ℝ⁺$ die positiven reellen Zahlen und $ℝ_(≥0)$ die nichtnegativen reellen Zahlen. Für $n₀ ∈ ℕ$ sei $ℕ_(≥ n₀) := {n₀,n₀+1,…}$ die Menge der natürlichen Zahlen ab $n₀$.
 ]
 
 #definition[Schließlich][
   Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage. Wir sagen, $A(n)$ gilt *schließlich*, falls gilt
-  $ ∃n₀ ∈ ℕ: ∀n ∈ ℕ: n ≥ n₀ → A(n). $
-  Verkürzt schreibt man dafür auch $∃n₀ ∈ ℕ: ∀n ≥ n₀: A(n)$.
+  $ ∃n₀ ∈ ℕ: ∀n ∈ ℕ_(≥n₀): A(n). $
 ]<schliesslich>
 
 #beispiel[
-  Die Aussage $n² ≥ 100n$ gilt schließlich (mit $n₀ = 100$). Die Aussage „$n$ ist gerade“ gilt nicht schließlich.
+  Die Aussage $n² ≥ 100n$ gilt schließlich (ab $n₀ = 100$). Die Aussage „$n$ ist gerade“ gilt nicht schließlich.
 ]
 
 #definition[Die Menge $ℱ$][
   Sei $ℱ$ die Menge aller Funktionen $f : D → ℝ$ mit $D ⊆ ℕ$, die schließlich definiert und nichtnegativ sind, für die also gilt:
-  $ ∃n₀ ∈ ℕ: ∀n ≥ n₀: n ∈ D ∧ f(n) ≥ 0. $
+  $ ∃n₀ ∈ ℕ: ∀n ∈ ℕ_(≥n₀): n ∈ D ∧ f(n) ≥ 0. $
 ]<mengeF>
 
 #beispiel[
-  Jede Funktion $f : ℕ → ℝ_(≥0)$ liegt in $ℱ$. Auch $n ↦ n^2/(n-3)$ liegt in $ℱ$: Sie ist an der Stelle $3$ nicht definiert, ab $n = 4$ aber definiert und positiv. Ebenso liegen $n² - 100n$ (nichtnegativ ab $n = 100$) und $log n$ (definiert ab $n = 1$) in $ℱ$.
-]
-
-#konvention[
-  Kommt in einer Aussage der Form $∃n₀ ∈ ℕ: ∀n ≥ n₀: …$ ein Funktionswert $f(n)$ mit $f ∈ ℱ$ vor, so wählen wir $n₀$ stillschweigend so groß, dass $f$ ab $n₀$ definiert und nichtnegativ ist.
+  Jede Funktion $f : ℕ → ℝ_(≥0)$ liegt in $ℱ$. Auch $n ↦ n^2/(n-3)$ liegt in $ℱ$: Sie ist an der Stelle $3$ nicht definiert, ab $n = 4$ aber definiert und positiv.
 ]
 
 #definition[Asymptotischer Vergleich][
-  Seien $f, g ∈ ℱ$. Wir definieren
-  $ f ≼ g & defiff ∃c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c ⋅ g(n), \
-    f ≺ g & defiff ∀c > 0: ∃n₀ ∈ ℕ: ∀n ≥ n₀: f(n) ≤ c ⋅ g(n), \
+  Seien $f, g ∈ ℱ$.
+  $ f ≼ g & defiff ∃c ∈ ℝ⁺: ∃n₀ ∈ ℕ: ∀n ∈ ℕ_(≥n₀): f(n) ≤ c ⋅ g(n), \
+  &#[d.h. _es gibt ein_ $c > 0$ sodass $f$ schließlich höchstens $c⋅g$ ist]\
+    f ≺ g & defiff ∀c ∈ ℝ⁺: ∃n₀ ∈ ℕ: ∀n ∈ ℕ_(≥n₀): f(n) < c ⋅ g(n), \
+  &#[d.h. für jedes $c > 0$ ist $f$ schließlich kleiner als $c⋅g$]\
     f ≍ g & defiff f ≼ g ∧ g ≼ f. $
-  In Worten: $f ≼ g$ heißt, dass $f$ für _ein_ $c > 0$ schließlich unter $c ⋅ g$ liegt. $f ≺ g$ heißt, dass das für _jedes_ $c > 0$ gilt. Wir lesen $f ≼ g$ als „$f$ wächst höchstens so schnell wie $g$“, $f ≺ g$ als „$f$ wächst langsamer als $g$“ und $f ≍ g$ als „$f$ und $g$ wachsen gleich schnell“. Außerdem sei $g ≽ f defiff f ≼ g$ und $g ≻ f defiff f ≺ g$.
+  Außerdem sei $g ≽ f defiff f ≼ g$ und $g ≻ f defiff f ≺ g$.
 ]<asymptVergleich>
 
 #beobachtung[
@@ -3837,7 +3838,7 @@
 ]<vergleichEinfach>
 
 #beweis[
-  Für 1 wählen wir $c = 1$ in der Definition von $f ≼ g$. Für 2 wenden wir die Definition von $f ≺ g$ mit $c = 1$ an.
+  Für 1 wählen wir $c = 1$ in der Definition von $f ≼ g$. Für 2 nutzen wir, dass aus einer $∀$-Aussage die zugehörige $∃$-Aussagen folgt (bei nichtleerer Grundmenge).
 ]
 
 #beispiel[
@@ -3847,7 +3848,7 @@
 #beweis[
   - $99n ≼ n$: Mit $c = 99$ gilt $99n ≤ c ⋅ n$ für alle $n ∈ ℕ$.
   - $n ≼ 99n$: Es gilt $n ≤ 99n$ für alle $n ∈ ℕ$.
-  - $n ≺ n²$: Sei $c > 0$ beliebig und $n₀ ∈ ℕ$ mit $n₀ ≥ 1/c$. Für $n ≥ n₀$ gilt dann $n = n ⋅ 1 ≤ n ⋅ c n = c ⋅ n²$.
+  - $n ≺ n²$: Sei $c > 0$ beliebig. Zu zeigen ist, dass schließlich $n < c⋅n²$ gilt. Weil $c < 1$ möglich ist, ist das nicht selbstverständlich. Für ein beliebiges $n₀ > 1/c$ und $n ≥ n₀$ gilt aber $n < n ⋅ c n₀ ≤ c n²$. Wichtig ist hier: $n₀$ darf (und muss) von $c$ abhängen.
   - $n ⊀ 99n$: Für $c = 1/100$ und jedes $n ≥ 1$ gilt $n > 99/100 ⋅ n = c ⋅ 99n$. #qedhere
 ]
 
@@ -3857,7 +3858,12 @@
 
 #beweis[
   / Reflexivität: Für $f ∈ ℱ$ gilt $f ≼ f$ nach @vergleichEinfach.
-  / Transitivität: Seien $f ≼ g$ und $g ≼ h$. Dann gibt es $c₁, c₂ > 0$ und $n₁, n₂ ∈ ℕ$ mit $f(n) ≤ c₁ ⋅ g(n)$ für alle $n ≥ n₁$ und $g(n) ≤ c₂ ⋅ h(n)$ für alle $n ≥ n₂$. Für alle $n ≥ max(n₁, n₂)$ folgt $f(n) ≤ c₁ c₂ ⋅ h(n)$, also $f ≼ h$.
+  / Transitivität: Seien $f ≼ g$ und $g ≼ h$. Das heißt
+      $ ∃c₁ ∈ ℝ⁺: ∃n₁ ∈ ℕ: ∀n ∈ ℕ_(≥n₁): f(n) ≤ c ⋅ g(n) $
+      $ ∃c₂ ∈ ℝ⁺: ∃n₂ ∈ ℕ: ∀n ∈ ℕ_(≥n₂): g(n) ≤ c ⋅ h(n) $
+      Seien $c₁,c₂,n₁,n₂$ solche Zahlen. Wir definieren $c := c₁⋅c₂$ und $n₀ := max(n₁, n₂)$. Für jedes $n ≥ n₀$ folgt dann
+      $ f(n) ≤ c₁⋅g(n) ≤ c₁⋅c₂⋅h(n) = c⋅h(n). $
+      Damit gilt $f ≼ h$.
   Wegen $"≍" = "≼" ∩ "≼"^(-1)$ ist $≍$ nach @uebQuasiAequivalenz eine Äquivalenzrelation.
 ]
 
@@ -3867,22 +3873,6 @@
 
 #skript[
   Der Beweis geht ähnlich wie der Beweis der Transitivität eben. Wir lassen ihn weg.
-]
-
-#skript[
-  Die Relationen $≼$ und $≺$ verhalten sich in vieler Hinsicht wie $≤$ und $<$ auf $ℝ$. Es gibt aber wichtige Unterschiede.
-]
-
-#satz[Fallstricke][
-  + $≼$ ist nicht total: Es gibt $f, g ∈ ℱ$, für die weder $f ≼ g$ noch $g ≼ f$ gilt.
-  + $≺$ ist nicht der strikte Anteil von $≼$: Es gibt $f, g ∈ ℱ$ mit $f ≼ g$ und $g ⋠ f$, für die trotzdem nicht $f ≺ g$ gilt.
-]<fallstricke>
-
-#beweis[
-  Wir betrachten die Funktionen $f₁, f₂, g ∈ ℱ$ mit
-  $ f₁(n) := cases(n & "falls" n "gerade", 0 & "sonst",) quad f₂(n) := cases(0 & "falls" n "gerade", n & "sonst",) quad g(n) := n. $
-  + Es gilt $f₁ ⋠ f₂$: Für jedes $c > 0$ und jedes $n₀ ∈ ℕ$ gibt es eine gerade Zahl $n ≥ max(n₀, 1)$, und für diese gilt $f₁(n) = n > 0 = c ⋅ f₂(n)$. Genauso gilt $f₂ ⋠ f₁$.
-  + Es gilt $f₁ ≼ g$, weil $f₁(n) ≤ g(n)$ für alle $n ∈ ℕ$. Mit demselben Argument wie eben (jetzt mit ungeraden $n$) gilt $g ⋠ f₁$. Aber es gilt nicht $f₁ ≺ g$: Für $c = 1/2$ und jede gerade Zahl $n ≥ 1$ ist $f₁(n) = n > c ⋅ g(n)$. #qedhere
 ]
 
 #satz[Exponentialfunktionen schlagen Polynome][
@@ -3899,7 +3889,7 @@
     &= (n(n-1) ⋯ (n-k+1))/(k!) x^k ≥ ((n/2)^k)/(k!) x^k = d ⋅ n^k $
   mit der Konstanten $d := x^k/(2^k ⋅ k!) > 0$. Wegen $c₁ - k ≤ -1$ gilt für $n ≥ 2k$ also
   $ n^(c₁) = n^(c₁ - k) ⋅ n^k ≤ 1/n ⋅ (c₂^n)/d. $
-  Sei nun $c > 0$ beliebig. Für $n ≥ n₀ := max(2k, ⌈1/(c d)⌉)$ gilt $1/(n d) ≤ c$ und damit $n^(c₁) ≤ c ⋅ c₂^n$.
+  Sei nun $c > 0$ beliebig. Für $n ≥ n₀ := max(2k, ⌊1/(c d)⌋ + 1)$ gilt $1/(n d) < c$ und damit $n^(c₁) < c ⋅ c₂^n$.
 ]
 
 == Rechenregeln
@@ -3911,7 +3901,7 @@
 #satz[Rechenregeln][
   Seien $f, f', g, g', h ∈ ℱ$ und $c > 0$ eine Konstante.
   + _Summen:_ Aus $g ≼ h$ folgt $g + h ≍ h$. Aus $f ≼ f'$ folgt $h + f ≼ h + f'$.
-  + _Produkte:_ Aus $f ≼ f'$ und $g ≼ g'$ folgt $f g ≼ f' g'$. Aus $f ≺ f'$ und $g ≼ g'$ folgt $f g ≺ f' g'$.
+  + _Produkte:_ Aus $f ≼ f'$ und $g ≼ g'$ folgt $f g ≼ f' g'$. Ist $g'$ schließlich positiv, so folgt aus $f ≺ f'$ und $g ≼ g'$, dass $f g ≺ f' g'$.
   + _Kehrwerte:_ Sind $f$ und $g$ schließlich positiv, so folgt aus $f ≼ g$, dass $1/g ≼ 1/f$, und aus $f ≺ g$, dass $1/g ≺ 1/f$.
   + _Konstante Faktoren:_ Es gilt $c f ≍ f$.
   + _Konstante Summanden:_ Ist $f ≻ 1$, so gilt $f + d ≍ f$ für jede Konstante $d ∈ ℝ$.
@@ -3922,7 +3912,7 @@
   Wir zeigen die Regeln 1, 2 und 5. Die Regeln 3 und 4 rechnet man ähnlich nach.
   + Weil $g$ schließlich nichtnegativ ist, gilt schließlich $h(n) ≤ g(n) + h(n)$, also $h ≼ g + h$ nach @vergleichEinfach. Umgekehrt gibt es $c' > 0$ mit $g(n) ≤ c' h(n)$ für alle $n ≥ n₀$. Für diese $n$ gilt $g(n) + h(n) ≤ (c' + 1) h(n)$, also $g + h ≼ h$.
     Gilt $f(n) ≤ c' f'(n)$ für alle $n ≥ n₀$, so gilt dort auch $h(n) + f(n) ≤ max(1, c') ⋅ (h(n) + f'(n))$.
-  + Gilt $f(n) ≤ c₁ f'(n)$ für alle $n ≥ n₁$ und $g(n) ≤ c₂ g'(n)$ für alle $n ≥ n₂$, so gilt $f(n) g(n) ≤ c₁ c₂ ⋅ f'(n) g'(n)$ für alle $n ≥ max(n₁, n₂)$, denn alle Werte sind nichtnegativ. Ist sogar $f ≺ f'$ und ist $c > 0$ beliebig vorgegeben, so wählen wir $n₁$ passend zu $c₁ := c/c₂$ und erhalten $f(n) g(n) ≤ c ⋅ f'(n) g'(n)$.
+  + Gilt $f(n) ≤ c₁ f'(n)$ für alle $n ≥ n₁$ und $g(n) ≤ c₂ g'(n)$ für alle $n ≥ n₂$, so gilt $f(n) g(n) ≤ c₁ c₂ ⋅ f'(n) g'(n)$ für alle $n ≥ max(n₁, n₂)$, denn alle Werte sind nichtnegativ. Ist sogar $f ≺ f'$ und ist $c > 0$ beliebig vorgegeben, so wählen wir $n₁$ passend zu $c₁ := c/c₂$, also mit $f(n) < c₁ f'(n)$ für $n ≥ n₁$. Ist zusätzlich $g'(n) > 0$, so folgt $f(n) g(n) ≤ f(n) ⋅ c₂ g'(n) < c₁ f'(n) ⋅ c₂ g'(n) = c ⋅ f'(n) g'(n)$.
   5. Ist $d ≥ 0$, so gilt $d ≼ 1 ≺ f$, also $d ≼ f$ nach @gemischteTransitivitaet und @vergleichEinfach. Mit Regel 1 folgt $f + d ≍ f$. Ist $d < 0$, so wenden wir $1 ≺ f$ mit der Konstanten $1/(2|d|)$ an: Schließlich gilt $1 ≤ f(n)/(2|d|)$, also $|d| ≤ f(n)/2$ und damit
     $ f(n)/2 ≤ f(n) + d ≤ f(n). $
     Insbesondere liegt $f + d$ in $ℱ$. Nach @vergleichEinfach und Regel 4 gilt $f + d ≼ f$ und $f ≼ 2(f + d) ≍ f + d$. #qedhere
@@ -3948,7 +3938,7 @@
   + Sei $p(n)$ das Polynom und $A := |a₀| + … + |a_(d-1)|$. Für $n ≥ 1$ gilt $|a_(d-1) n^(d-1) + … + a₀| ≤ A n^(d-1)$. Für $n ≥ 2A/a_d$ gilt außerdem $A n^(d-1) ≤ a_d/2 ⋅ n^d$. Für $n ≥ max(1, 2A/a_d)$ gilt also
     $ a_d/2 ⋅ n^d ≤ p(n) ≤ (3 a_d)/2 ⋅ n^d. $
     Mit @vergleichEinfach und @rechenregeln folgt $p ≍ n^d$.
-  + Sei $c > 0$. Es gilt $n^(c₁) = n^(c₁ - c₂) ⋅ n^(c₂) ≤ c ⋅ n^(c₂)$, sobald $n^(c₂ - c₁) ≥ 1/c$ ist, also für alle $n ≥ (1/c)^(1/(c₂ - c₁))$. Für die zweite Aussage ersetzt man $n$ durch $log n$. Für die dritte sei $q := c₂/c₁ > 1$. Wegen $1 ≼ n ≺ q^n$ (@expPoly) gilt $1 ≺ q^n$, schließlich also $1 ≤ c ⋅ q^n$ und damit $c₁^n ≤ c ⋅ c₂^n$.
+  + Sei $c > 0$. Es gilt $n^(c₁) = n^(c₁ - c₂) ⋅ n^(c₂) < c ⋅ n^(c₂)$, sobald $n^(c₂ - c₁) > 1/c$ ist, also für alle $n > (1/c)^(1/(c₂ - c₁))$. Für die zweite Aussage ersetzt man $n$ durch $log n$. Für die dritte sei $q := c₂/c₁ > 1$. Wegen $1 ≼ n ≺ q^n$ (@expPoly) gilt $1 ≺ q^n$, schließlich also $1 < c ⋅ q^n$ und damit $c₁^n < c ⋅ c₂^n$.
   + Die letzte Beziehung ist @expPoly. Die Aussagen über Logarithmen beweisen wir nicht.
   + Das folgt aus 4 mit der Regel für Kehrwerte. #qedhere
 ]
@@ -3972,8 +3962,23 @@
 ]
 
 #loesung[
-  Nach @merkregeln (Teil 4 mit $c₂ = 2$ und $c₃ = 1/2$) gilt $(log n)² ≺ sqrt(n)$. Wir multiplizieren beide Seiten mit $sqrt(n)/(log n)$. Nach der Produktregel aus @rechenregeln (mit $g = g' = sqrt(n)/(log n)$) folgt
+  Nach @merkregeln (Teil 4 mit $c₂ = 2$ und $c₃ = 1/2$) gilt $(log n)² ≺ sqrt(n)$. Wir multiplizieren beide Seiten mit $sqrt(n)/(log n)$. Nach der Produktregel aus @rechenregeln (mit $g = g' = sqrt(n)/(log n)$, schließlich positiv) folgt
   $ sqrt(n) log n = (log n)² ⋅ sqrt(n)/(log n) ≺ sqrt(n) ⋅ sqrt(n)/(log n) = n/(log n). $
+]
+
+#skript[
+  Die Relationen $≼$ und $≺$ verhalten sich in vieler Hinsicht wie $≤$ und $<$ auf $ℝ$. Es gibt aber wichtige Unterschiede.
+]
+
+#satz[Fallstricke][
+  Es gibt $f,g,h ∈ ℱ$ sodass
+  + weder $f ≼ g$ noch $g ≼ f$ gilt (d.h. $≼$ ist nicht  total).
+  + $f ≼ h$ und $h ⋠ f$ gelten, aber $f ≺ g$ gilt nicht.
+]<fallstricke>
+
+#beweis[
+  Folgende Funktionen sind Beispiele für beides:
+  $ f(n) := cases(n & "falls" n "gerade", 0 & "sonst",) quad g(n) := cases(0 & "falls" n "gerade", n & "sonst",) quad h(n) := n. $
 ]
 
 == Die O-Notation
