@@ -3736,8 +3736,8 @@
     binbaumbild(((none, none), (none, none))),
     binbaumbild(((none, (none, none)), none)),
     binbaumbild((((none, none), none), none)),
-    $()()()$, $()(())$, $(())()$, $(()())$, $((()))$,
-    dyckbild("()()()"), dyckbild("()(())"), dyckbild("(())()"), dyckbild("(()())"), dyckbild("((()))"),
+    $((()))$, $(()())$, $()(())$, $(())()$, $()()()$,
+    dyckbild("((()))"), dyckbild("(()())"), dyckbild("()(())"), dyckbild("(())()"), dyckbild("()()()"),
   )
 ]<catalanBild>
 
