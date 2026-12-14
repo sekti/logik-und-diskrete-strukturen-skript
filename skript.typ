@@ -3853,8 +3853,7 @@
   $ f ≼ g & defiff ∃c ∈ ℝ⁺: "schließlich gilt" f(n) ≤ c ⋅ g(n), \
     f ≺ g & defiff ∀c ∈ ℝ⁺: "schließlich gilt" f(n) < c ⋅ g(n), \
     f ≍ g & defiff f ≼ g ∧ g ≼ f. $
-  Außerdem sei $g ≽ f defiff f ≼ g$ und $g ≻ f defiff f ≺ g$. Als Sprechweisen verwenden wir
-  Todo: gute Sprechweise finden, hier als Tabelle.
+  Außerdem sei $g ≽ f defiff f ≼ g$ und $g ≻ f defiff f ≺ g$. Als Sprechweisen verwenden wir:
   #table(columns: 2,
     [_schreibe_], [_sprich_],
     table.hline(),
@@ -3864,8 +3863,6 @@
     [$f ≽ g$], [#[$f$ wächst (schließlich$#[]^*$) mindestens so stark wie $g$]],
     [$f ≻ g$], [#[$f$ wächst (schließlich) stärker als $g$]],
   )
-  $
-  $
   $#[]^*$ und bis auf konstante Faktoren
 ]<asymptVergleich>
 
@@ -3929,6 +3926,7 @@
 #notation(kurz: $log n = log_2(n), log² a^b + b = (log(a^b))² + b$)[Logarithmen][
   Logarithmen schreibt man oft ohne Klammern. Lässt man die Basis weg, so ist sie implizit $2$. Summation bindet schwächer als log und das wiederum schwächer als Multiplikation und Exponentiation. Ein Exponent am Logarithmus bezieht sich auf das Ergebnis. Zum Beispiel gilt:
   $ log n = log_2(n) quad "und" quad log² a^b + b = (log(a^b))² + b. $
+  Ein Produkt, in dem ein Logarithmus vorne steht, braucht daher Klammern: $(log n) ⋅ m$ ist etwas anderes als $log n ⋅ m = log(n m)$. Steht der Logarithmus hinten, wie in $n log n$, sind keine Klammern nötig.
 ]<logKonvention>
 
 #satz[Wachstumshierarchie][
@@ -4036,18 +4034,18 @@
 
 #satz[Vergleich durch Division][
   #merkregel[statt $f$ mit $g$ zu vergleichen kann man auch $f/g$ mit $1$ vergleichen]
-  Seien $f, g ∈ ℱ$ und $R ∈ {≺, ≼, ≍, ≽, ≻}$. Dann gilt
+  Seien $f, g ∈ ℱ$, wobei $g$ schließlich positiv ist, und sei $R ∈ {≺, ≼, ≍, ≽, ≻}$. Dann gilt
   $ f class("relation", R) g ⇔ (frac(f,g, style: "horizontal")) class("relation", R) 1. $
 ]<division>
 
-#satz[
-  Seien $f,g ∈ ℱ$. Sei $L ∈ ℝ ∪ {∞}$ der Grenzwert von $lim_(n→∞) f(n)/g(n) ∈ ℝ ∪ {∞}$, falls dieser existiert.
+#satz[Grenzwertkriterium][
+  Seien $f, g ∈ ℱ$, wobei $g$ schließlich positiv ist. Existiert der Grenzwert $L := lim_(n→∞) f(n)/g(n) ∈ ℝ ∪ {∞}$, so gilt
   $
     & L = 0 & ⇔ f ≺ g \
     & L ∈ ℝ⁺ & ⇒ f ≍ g \
-    & L = ∞ & ⇔ f ≻ g. \
+    & L = ∞ & ⇔ f ≻ g.
   $
-]
+]<grenzwertkriterium>
 
 #uebung[
   Vergleichen Sie durch Division:
@@ -4097,11 +4095,11 @@
 
 #definition[$O$-Notation][ Für $g ∈ ℱ$ definieren wir
   $
-    o(g) &:= { f ∈ ℱ | f ≺ g }\
-    O(g) &:= { f ∈ ℱ | f ≼ g }\
-    Θ(g) &:= { f ∈ ℱ | f ≍ g }\
-    Ω(g) &:= { f ∈ ℱ | f ≽ g }\
-    ω(g) &:= { f ∈ ℱ | f ≻ g }.\
+    o(g) &:= { f ∈ ℱ mid(|) f ≺ g },\
+    O(g) &:= { f ∈ ℱ mid(|) f ≼ g },\
+    Θ(g) &:= { f ∈ ℱ mid(|) f ≍ g },\
+    Ω(g) &:= { f ∈ ℱ mid(|) f ≽ g },\
+    ω(g) &:= { f ∈ ℱ mid(|) f ≻ g }.
   $
 ]
 #bemerkung(slides: 1)[Übersetzungstabelle][
