@@ -157,6 +157,7 @@
 // Benannte Umgebungen
 #let theorem = makeEnv("Theorem", colour: satzFarbe)
 #let satz = makeEnv("Satz", colour: satzFarbe)
+#let satzOhneFarbe = makeEnv("Satz")
 #let lemma = makeEnv("Lemma", colour: satzFarbe)
 #let definition = makeEnv("Definition", slidesStandard: 1)
 #let beispiel = makeEnv("Beispiel", slidesStandard: 0)
@@ -3805,14 +3806,25 @@
   Im Folgenden präzisieren wir, was mit der Notation gemeint ist.
 ]
 
+#abbildung(slides: 1, caption: [Schreibweisen, die wir in diesem Abschnitt sehen werden. Gängig sind nur die beiden $O$-Notationen.])[
+  #table(
+    columns: 5,
+    align: (left, center,center,center,left),
+    [],[intuitiv],[nützlich],[sauber],[siehe],
+    [$≺,≼,≍,≽,≺$],[✓],[(✓)],[✓],[@asymptVergleich],
+    [O-Notation (Lehre)],[✗],[(✓)],[✓],[@def-o-notation],
+    [O-Notation (Praxis)],[✗],[✓],[(✓)],[@böse-O-Notation],
+  )
+]
+
 == Vergleich „schließlich“ und „bis auf Konstanten“
 <alternative-O-notation>
 
-#notation(kurz: [Mit „$n²$“ meinen wir oft $n ↦ n²$])[Terme als Funktionen][
+#notation(kurz: [Mit „$n²$“ meinen wir oft $n ↦ n².$])[Terme als Funktionen][
   In diesem Abschnitt schreiben wir häufig einen Term wie $n²$ und meinen damit die Funktion $n ↦ n²$ (mit unausgesprochenem Definitionsbereich $ℕ$ und Wertebereich $ℝ$). Umgekehrt schreiben wir manchmal ein Funktionssymbol $f$ und meinen den Term $f(n)$.
 ]
 
-#notation(kurz: [$ℝ⁺$,$ℝ_(≥0)$,$ℕ_(≥n₀)$])[Eingeschränkte Zahlbereiche][
+#notation(kurz: [$ℝ⁺$,$ℝ_(≥0)$])[Eingeschränkte Zahlbereiche][
   Seien $ℝ⁺$ die positiven reellen Zahlen und $ℝ_(≥0)$ die nichtnegativen reellen Zahlen.
 ]
 
@@ -3837,23 +3849,24 @@
   + Die Aussage gilt ab $n₀ = 100$, also gilt sie schließlich.
   + Die Aussage gilt für alle $n$, also gilt sie schließlich (ab $n₀ = 0$).
   + Für jedes $n₀$ gibt es eine größere ungerade Zahl, also gilt „$n$ ist gerade“ nicht schließlich.
-  + Die Aussage gilt ab $n₀ = k+1$, also gilt sie schließlich.
+  + Die Aussage gilt ab $n₀ = k+1$, also gilt sie schließlich. Wichtig ist hier die Reihenfolge der Quantisierung: Für jedes $k$ gilt schließlich $n > k$. Aber es ist nicht der Fall, dass schließlich „$∀k ∈ ℕ: n > k$“ gilt.
 ]
 
 #definition[Die Menge $ℱ$][
-  $ ℱ := {f : D → ℝ | "schließlich gilt" n ∈ D ∧ f(n) ≥ 0}. $
+  $ ℱ := {f : D → ℝ | D ⊆ ℕ "und schließlich gilt" n ∈ D ∧ f(n) ≥ 0}. $
 ]<mengeF>
 
 #beispiel[
   Jede Funktion $f : ℕ → ℝ_(≥0)$ liegt in $ℱ$. Auch $n ↦ n^2/(n-3)$ liegt in $ℱ$: Zwar ist sie bei $n = 3$ nicht definiert, aber ab $n₀ = 4$ ist sie definiert und positiv.
 ]
 
-#definition[Asymptotischer Vergleich][
+#definition[Relative Stärke von Funktionen][
   Seien $f, g ∈ ℱ$.
   $ f ≼ g & defiff ∃c ∈ ℝ⁺: "schließlich gilt" f(n) ≤ c ⋅ g(n), \
     f ≺ g & defiff ∀c ∈ ℝ⁺: "schließlich gilt" f(n) < c ⋅ g(n), \
     f ≍ g & defiff f ≼ g ∧ g ≼ f. $
-  Außerdem sei $g ≽ f defiff f ≼ g$ und $g ≻ f defiff f ≺ g$. Als Sprechweisen verwenden wir:
+  Außerdem sei $g ≽ f defiff f ≼ g$ und $g ≻ f defiff f ≺ g$.\
+  #skript[Als Sprechweisen verwenden wir:
   #table(columns: 2,
     [_schreibe_], [_sprich_],
     table.hline(),
@@ -3863,7 +3876,7 @@
     [$f ≽ g$], [#[$f$ wächst (schließlich$#[]^*$) mindestens so stark wie $g$]],
     [$f ≻ g$], [#[$f$ wächst (schließlich) stärker als $g$]],
   )
-  $#[]^*$ und bis auf konstante Faktoren
+  $#[]^*$ und bis auf konstante Faktoren]
 ]<asymptVergleich>
 
 
@@ -3877,16 +3890,19 @@
   Für 1 wählen wir $c = 1$ in der Definition von $f ≼ g$. Für 2 nutzen wir: Aus einer $∀$-Aussage folgt die zugehörige $∃$-Aussage (bei nichtleerer Grundmenge) und aus $<$ folgt $≤$.
 ]
 
-#beispiel[
-  Es gilt $99n ≍ n ≺ n²$, aber _nicht_ $n ≺ 99n$.
+#uebung[
+  Zeigen Sie:
+  + Es gilt $n ≍ 99n$.
+  + Es gilt $n ≺ n²$.
+  + Es gilt _nicht_ $n ≺ 99n$.
 ]
 
-#beweis[
-  - Für $99n ≍ n$ sind beide Richtungen zu zeigen:
-    - $99n ≼ n$: Mit $c = 99$ gilt $99n ≤ c ⋅ n$ sogar für alle $n ∈ ℕ$.
+#loesung[
+  - Für $n ≍ 99n$ sind beide Richtungen zu zeigen:
     - $n ≼ 99n$: Folgt schon mit @vergleichEinfach.
+    - $99n ≼ n$: Mit $c = 99$ gilt $99n ≤ c ⋅ n$ sogar für alle $n ∈ ℕ$.
   - $n ≺ n²$: Sei $c > 0$ beliebig. Zu zeigen ist, dass schließlich $n < c⋅n²$ gilt. Weil $c < 1$ möglich ist, ist das nicht selbstverständlich. Aber ab $n₀ := ⌈1/c⌉+1$ gilt $n > 1/c$ und damit gilt schließlich $n < n ⋅ c n = c n²$. Wichtig ist hier: $n₀$ darf (und muss) von $c$ abhängen.
-  - $n ⊀ 99n$: Wir prüfen, dass $c = 1/100$ ein Gegenbeispiel für die Allaussage ist. Für jedes $n ≥ 1$ gilt nämlich $n > 99/100 ⋅ n = c ⋅ 99n$, also gilt $n < c⋅99n$ nicht schließlich. #qedhere
+  - $n ⊀ 99n$: Wir prüfen, dass $c = 1/100$ ein Gegenbeispiel für die Allaussage ist. Für jedes $n ≥ 1$ gilt nämlich $n > 99/100 ⋅ n = c ⋅ 99n$, also gilt $n < c⋅99n$ nicht schließlich.
 ]
 
 #satz[
@@ -3920,33 +3936,37 @@
 == Die wichtigsten Abschätzungsregeln
 
 #skript[
-  Mit den folgenden Regeln muss man die Definitionen nur noch selten direkt nachrechnen. Wir beweisen nur einzelne Regeln exemplarisch. Wichtiger ist, die Regeln anwenden zu können.
+  Mit den folgenden Regeln muss man die Definitionen nur noch selten direkt nachrechnen.
 ]
 
-#notation(kurz: $log n = log_2(n), log² a^b + b = (log(a^b))² + b$)[Logarithmen][
+#notation(kurz: $ log n = log_2(n), quad log^3 n^b + c = (log(n^b))^3 + c $)[Logarithmen][
   Logarithmen schreibt man oft ohne Klammern. Lässt man die Basis weg, so ist sie implizit $2$. Summation bindet schwächer als log und das wiederum schwächer als Multiplikation und Exponentiation. Ein Exponent am Logarithmus bezieht sich auf das Ergebnis. Zum Beispiel gilt:
-  $ log n = log_2(n) quad "und" quad log² a^b + b = (log(a^b))² + b. $
+  $ log n = log_2(n) quad "und" quad log^3 n^b + c = (log(n^b))^3 + c. $
   Ein Produkt, in dem ein Logarithmus vorne steht, braucht daher Klammern: $(log n) ⋅ m$ ist etwas anderes als $log n ⋅ m = log(n m)$. Steht der Logarithmus hinten, wie in $n log n$, sind keine Klammern nötig.
 ]<logKonvention>
 
-#satz[Wachstumshierarchie][
+#satzOhneFarbe[Wachstumshierarchie][
   Für $c₁, c₂, c₃, c₄ ∈ ℝ⁺$ gilt
     $ 1 ≺ log^(c₄) log n ≺ log^(c₃) n ≺ n^(c₂) ≺ 2^(c₁ n). $
   #merkregel[*exp schlägt poly schlägt log schlägt log log*]
 ]<hierarchie>
 
 #begründung[
-  Ein Gefühl dafür bekommt man, wenn man untersucht, was geschieht, wenn man das Argument der entsprechenden Funktionen verdoppelt.
+  Wir liefern eine Intuition für die Teilaussage:
+  $ log n ≺ n^(10) ≺ 2^(n) $
+  Wir untersuchen, was mit den Funktionswerten geschieht, wenn wir die Argumente verdoppeln.
   #table(
     columns: 4,
     align: center,
-    [$f(n)$],[$2^(c₁n)$],[$n^(c₂)$],[$log n$],
-    [$f(2n)$],[$f(n)²$],[$f(n)⋅2^(c₂)$],[$f(n)+1$],
+    [$f(n)$],[$log n$],[$n^(10)$],[$2^(n)$],
+    table.hline(),
+    [$f(2n)$],[$f(n)+1$],[$f(n)⋅2^(10)$],[$f(n)²$],
   )
-  Wiederholtes Quadrieren ist am stärksten. Intuition: Mit jedem Schritt verdoppelt sich die Anzahl der _Stellen_ der Zahl. Schwächer ist wiederholtes Multiplizieren mit einer Zahl $2^(c₂) > 1$. Intuition: Mit jedem Schritt erhöht sich die Anzahl der Stellen um eine Konstante. Am schwächsten ist wiederholtes Addieren von $1$. Ein formales Argument ist recht technisch, wir lassen es weg.
+  Der alte Funktionswert wird also um 1 erhöht, mit $2^10 ≈ 1000$ multipliziert oder quadriert. Wir fragen uns, welcher Effekt langfristig stärker ist.
+  Wiederholtes Quadrieren ist am stärksten: Mit jedem Schritt verdoppelt sich die Anzahl der _Stellen_ der Zahl in etwa. Wiederholtes Multiplizieren ist schwächer: Mit jedem Schritt erhöht sich die Anzahl der Stellen um eine Konstante, hier um $+3$. Am schwächsten ist wiederholtes Addieren von $1$.
 ]
 
-#satz[
+#satzOhneFarbe[
   Sei $f ∈ ℱ$ mit $f ≻ 1$ und seien $a,b ∈ ℝ$ mit $a < b$. Dann gilt $ f(n)^a ≺ f(n)^b. $
   #merkregel[*die höhere Potenz schlägt die niedrigere*]
 ]<potenzregel>
@@ -3959,26 +3979,27 @@
 
 #uebung[
   Begründen Sie mit den Merkregeln:
+  + $n² ≺ n⁵$
   + $2^(5 log n) ≺ n^6$
   + $(log n)^2 ≺ n$
   + $n^100 ≺ "1,01"^n$
-  + $n² ≺ n⁵$
   + $sqrt(n) ≺ n²$
   + $1/(n²) ≺ 1/n$
   + $2^n ≺ 3^n$
 ]
 
 #loesung[
-  + Es gilt $2^(5 log n) = (2^(log n))⁵ = n⁵ ≺ n⁶$ nach @potenzregel mit $f(n) = n$. Dabei gilt $n ≻ 1$ nach @hierarchie.
-  + $log² n ≺ n$ ist ein Spezialfall von @hierarchie.
-  + Es gilt $"1,01"^n = 2^(n log "1,01")$ mit $log "1,01" > 0$, also $n^100 ≺ "1,01"^n$ nach @hierarchie.
   + $n² ≺ n⁵$ nach @potenzregel mit $f(n) = n$.
-  + $sqrt(n) = n^(1/2) ≺ n²$ nach @potenzregel mit $f(n) = n$.
-  + $1/(n²) = n^(-2) ≺ n^(-1) = 1/n$ nach @potenzregel mit $f(n) = n$. Die Exponenten dürfen negativ sein.
-  + Für $f(n) := 2^n$ gilt $f ≻ 1$ (@hierarchie) und $3^n = 2^(n log 3) = f(n)^(log 3)$. Wegen $1 < log 3$ folgt $2^n = f(n)^1 ≺ f(n)^(log 3) = 3^n$ nach @potenzregel.
+  + Es gilt $2^(5 log n) = (2^(log n))⁵ = n⁵ ≺ n⁶$.
+  + $log² n ≺ n$ nach @hierarchie.
+  + Es gilt $"1,01"^n = 2^(n log "1,01")$ mit $log "1,01" > 0$, also $n^100 ≺ "1,01"^n$ nach @hierarchie.
+  + $sqrt(n) = n^(1/2) ≺ n²$ nach @potenzregel.
+  + $1/(n²) = n^(-2) ≺ n^(-1) = 1/n$ nach @potenzregel. Die Exponenten dürfen negativ sein.
+  + Weil $log_2 3 ≈ 1.58 > 1$ ist folgt mit @potenzregel:
+    $ 2^n = (2^n)^1 ≺ (2^n)^(log 3) = 2^(n log 3) = 3^n. $
 ]
 
-#satz[Vereinfachungsregeln][
+#satzOhneFarbe[Vereinfachungsregeln][
   Seien $f, f', g, g' ∈ ℱ$ und $c ∈ ℝ⁺$.
   #merkregel[*konstante Faktoren kann man weglassen*]
   Formal: Es gilt $c f ≍ f$.
@@ -4012,33 +4033,25 @@
 #loesung[
   + $17n² ≍ n²$ (konstante Faktoren).
   + $3n⁵ + n⁴ + 15n² - n ≍ n⁵$: Die Terme $n⁴$, $15n²$ und $n$ sind $≺ 3n⁵$ (@hierarchie). Nach den Regeln für Summen und Differenzen bleibt nur $3n⁵ ≍ n⁵$ übrig.
-  + Erst ausmultiplizieren: $n(n³ + 2n + 1) - n⁴ = 2n² + n ≍ n²$. Den größten Term vorher zu bestimmen geht schief, denn $n(n³ + 2n + 1) ≍ n⁴$. Die Differenzenregel verlangt aber, dass der abgezogene Term _echt_ schwächer wächst.
-  + $binom(n, 3) = (n(n-1)(n-2))/6 ≍ n ⋅ n ⋅ n = n³$, denn $n - 1 ≍ n$ und $n - 2 ≍ n$ (Differenzen), und die Faktoren eines Produkts darf man einzeln vereinfachen.
+  + $2n(n³ + 2n + 1) - 2n⁴ = 4n² + 2n ≍ 4n² ≍ n²$. Hier muss man zunächst exakt rechnen um die $n⁴$-Terme loszuwerden. Die Differenzregel kann das nicht leisten, weil die Konstanten hierbei eine Rolle spielen.
+  + $binom(n, 3) = (n(n-1)(n-2))/6 ≍ n ⋅ n ⋅ n = n³$ durch weglassen von $1/6$ und getrennte Vereinfachung der Faktoren $n - 1 ≍ n$ und $n - 2 ≍ n$.
   + $binom(n, 3)^10 ≍ (n³)^10 = n^30$, denn die zehnte Potenz ist ein Produkt aus zehn Faktoren, die man einzeln durch $n³$ ersetzen darf.
   + Es gilt $log_3^2 4n⁵ = (log_3(4n⁵))²$ und
     $ log_3(4n⁵) = (log(4n⁵))/(log 3) = (2 + 5 log n)/(log 3) ≍ log n. $
-    Also ist $log_3^2 4n⁵ ≍ log² n$ (Produkte).
+    Also ist $log_3^2 4n⁵ ≍ log² n$ mit der Regel für Produkte.
   + $n² + n log² n ≍ n²$: Aus $log² n ≺ n$ (@hierarchie) folgt durch Multiplikation mit $n$, dass $n log² n ≺ n²$ (@rechenregeln). Dann bleibt in der Summe der größte Term $n²$.
-  + Es gilt $3^(2n² + n + log_3 n + 1) = 3^(2n² + n) ⋅ 3^(log_3 n) ⋅ 3 = 3 n ⋅ 3^(2n² + n) ≍ n ⋅ 3^(2n² + n)$. Im Exponenten darf man keine Terme weglassen: Nur der Summand $1$ wird zum konstanten Faktor $3$. Der Summand $log_3 n$ wird zum Faktor $n$ und der Summand $n$ zum Faktor $3^n$, beide wachsen unbeschränkt.
+  + Nur die $+1$ im Exponenten entspricht einem Konstanten Faktor. Es wird daher kaum einfacher:
+    $ 3^(2n² + n + log_3 n + 1) &= 3^(2n²)⋅3^n⋅3^(log_3 n) ⋅ 3\
+     &= 3^(2n²)⋅3^n⋅n⋅3 ≍ 3^(2n²)⋅3^n⋅n. $
 ]
 
-#uebung[
-  Warum folgt aus $f ≺ f'$ nicht $f + g ≺ f' + g$?
-]
-
-#loesung[
-  Wächst $g$ stärker als $f$ und $f'$, so überdeckt $g$ den Unterschied. Für $f = 1$, $f' = n$ und $g = n²$ gilt zwar $f ≺ f'$, aber
-  $ f + g = n² + 1 ≍ n² ≍ n² + n = f' + g. $
-  Es gilt also sogar $f + g ≍ f' + g$. Nach @rechenregeln folgt aus $f ≺ f'$ immerhin $f + g ≼ f' + g$.
-]
-
-#satz[Vergleich durch Division][
-  #merkregel[statt $f$ mit $g$ zu vergleichen kann man auch $f/g$ mit $1$ vergleichen]
-  Seien $f, g ∈ ℱ$, wobei $g$ schließlich positiv ist, und sei $R ∈ {≺, ≼, ≍, ≽, ≻}$. Dann gilt
+#satzOhneFarbe[Vergleich durch Division][
+  #merkregel[*statt $f$ mit $g$ zu vergleichen kann man $f/g$ mit $1$ vergleichen*]
+  Seien $f, g ∈ ℱ$, $R ∈ {≺, ≼, ≍, ≽, ≻}$ und $g$ schließlich positiv. Dann gilt
   $ f class("relation", R) g ⇔ (frac(f,g, style: "horizontal")) class("relation", R) 1. $
 ]<division>
 
-#satz[Grenzwertkriterium][
+#satzOhneFarbe[Grenzwertkriterium][
   Seien $f, g ∈ ℱ$, wobei $g$ schließlich positiv ist. Existiert der Grenzwert $L := lim_(n→∞) f(n)/g(n) ∈ ℝ ∪ {∞}$, so gilt
   $
     & L = 0 & ⇔ f ≺ g \
@@ -4062,6 +4075,14 @@
 
 #skript[
   Die Relationen $≼$, $≺$ und $≍$ auf $ℱ$ verhalten sich in vieler Hinsicht wie $≤$, $<$ und $=$ auf $ℝ$. Es gibt aber wichtige Unterschiede.
+]
+
+#uebung[
+  Warum folgt aus $f ≺ f'$ nicht $f + g ≺ f' + g$?
+]
+
+#loesung[
+  Es gilt zwar $1 ≺ n$ aber $1+n² ≍ n + n²$. Eine große Funktion $g$ kann also den Unterschied zwischen $f$ und $f'$ überdecken.
 ]
 
 #uebung[
@@ -4090,6 +4111,7 @@
 ]
 
 == Die O-Notation
+<echte-o-notation>
 
 #skript[In der Praxis arbeitet man nicht mit den Relationen $≼, ≺, ≍, ≽, ≻$, sondern mit Mengen von Funktionen.]
 
@@ -4101,7 +4123,7 @@
     Ω(g) &:= { f ∈ ℱ mid(|) f ≽ g },\
     ω(g) &:= { f ∈ ℱ mid(|) f ≻ g }.
   $
-]
+]<def-o-notation>
 #bemerkung(slides: 1)[Übersetzungstabelle][
   Seien $f,g ∈ ℱ$.
   #align(center, table(
@@ -4145,7 +4167,7 @@
   Hier steht $O(n)$ stellvertretend für eines seiner Elemente. Noch wilder sind schrittweise Abschätzungen wie
   $ 2^n binom(n, 2) = 2^n Θ(n²) = 2^(n + o(n)). $
   Die rechte Gleichung bedeutet: Egal, welchen Vertreter aus $Θ(n²)$ man eingesetzt hat, es gibt einen Vertreter aus $o(n)$, den man einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass solche Gleichungen mit $O$-Notation eine Richtung haben: Vertauscht man linke und rechte Seite, so wird die Aussage falsch.
-]
+]<böse-O-Notation>
 
 == Einige konkrete Abschätzungen
 
