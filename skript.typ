@@ -3817,7 +3817,7 @@
 ]
 
 #definition[Schließlich][
-  Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage und $n₀ ∈ ℕ$. Wir schreiben#footnote[Die Schreibweisen verhalten sich ähnlich wie Quantoren, denn „ab $n₀$ gilt“ und  „schließlich gilt“ _binden_ die Variable $n$ ähnlich wie „es existiert ein $n$ für das gilt“ dies tut. Überformal könnte man $#[schließlich]_n$ schreiben um zu verdeutlichen welche Variable gebunden wird.]
+  Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage und $n₀ ∈ ℕ$. Wir schreiben#footnote[Die Schreibweisen verhalten sich ähnlich wie Quantoren, denn „ab $n₀$ gilt“ und „schließlich gilt“ _binden_ die Variable $n$ ähnlich wie „es existiert ein $n$ für das gilt“ dies tut. Überformal könnte man $#[schließlich]_n$ schreiben um zu verdeutlichen welche Variable gebunden wird.]
   $ 
     #[*ab* $n₀$ gilt] A(n) defiff &∀n ∈ {n₀,n₀+1,…}: A(n),\
     #[*schließlich* gilt] A(n) defiff &∃n₀ ∈ ℕ: ∀n ∈ {n₀,n₀+1,…}: A(n)\
@@ -3836,7 +3836,7 @@
 #loesung[
   + Die Aussage gilt ab $n₀ = 100$, also gilt sie schließlich.
   + Die Aussage gilt für alle $n$, also gilt sie schließlich (ab $n₀ = 0$).
-  + Für jedes $n₀$ gilt es eine größere ungerade Zahl, also gilt „$n$ ist gerade“ nicht schließlich.
+  + Für jedes $n₀$ gibt es eine größere ungerade Zahl, also gilt „$n$ ist gerade“ nicht schließlich.
   + Die Aussage gilt ab $n₀ = k+1$, also gilt sie schließlich.
 ]
 
@@ -3859,7 +3859,7 @@
     [_schreibe_], [_sprich_],
     table.hline(),
     [$f ≺ g$], [#[$f$ wächst (schließlich) schwächer als $g$]],
-    [$f ≼ g$], [#[$f$ wächst (schließlich$#[]^*$) höchstest so stark wie $g$]],
+    [$f ≼ g$], [#[$f$ wächst (schließlich$#[]^*$) höchstens so stark wie $g$]],
     [$f ≍ g$], [#[$f$ wächst (schließlich$#[]^*$) gleich stark wie $g$]],
     [$f ≽ g$], [#[$f$ wächst (schließlich$#[]^*$) mindestens so stark wie $g$]],
     [$f ≻ g$], [#[$f$ wächst (schließlich) stärker als $g$]],
@@ -3877,7 +3877,7 @@
 ]<vergleichEinfach>
 
 #beweis[
-  Für 1 wählen wir $c = 1$ in der Definition von $f ≼ g$. Für 2 nutzen wir: Aus einer $∀$-Aussage folgt die zugehörige $∃$-Aussagen (bei nichtleerer Grundmenge) und aus $<$ folgt $≤$.
+  Für 1 wählen wir $c = 1$ in der Definition von $f ≼ g$. Für 2 nutzen wir: Aus einer $∀$-Aussage folgt die zugehörige $∃$-Aussage (bei nichtleerer Grundmenge) und aus $<$ folgt $≤$.
 ]
 
 #beispiel[
@@ -3889,7 +3889,7 @@
     - $99n ≼ n$: Mit $c = 99$ gilt $99n ≤ c ⋅ n$ sogar für alle $n ∈ ℕ$.
     - $n ≼ 99n$: Folgt schon mit @vergleichEinfach.
   - $n ≺ n²$: Sei $c > 0$ beliebig. Zu zeigen ist, dass schließlich $n < c⋅n²$ gilt. Weil $c < 1$ möglich ist, ist das nicht selbstverständlich. Aber ab $n₀ := ⌈1/c⌉+1$ gilt $n > 1/c$ und damit gilt schließlich $n < n ⋅ c n = c n²$. Wichtig ist hier: $n₀$ darf (und muss) von $c$ abhängen.
-  - $n ⊀ 99n$: Wir prüfen dass $c = 1/100$ ein Gegenbeispiel für die Allaussage ist. Für jedes $n ≥ 1$ gilt nämlich $n > 99/100 ⋅ n = c ⋅ 99n$ also gilt $n < c⋅99n$ nicht schließlich. #qedhere
+  - $n ⊀ 99n$: Wir prüfen, dass $c = 1/100$ ein Gegenbeispiel für die Allaussage ist. Für jedes $n ≥ 1$ gilt nämlich $n > 99/100 ⋅ n = c ⋅ 99n$, also gilt $n < c⋅99n$ nicht schließlich. #qedhere
 ]
 
 #satz[
@@ -3926,9 +3926,9 @@
   Mit den folgenden Regeln muss man die Definitionen nur noch selten direkt nachrechnen. Wir beweisen nur einzelne Regeln exemplarisch. Wichtiger ist, die Regeln anwenden zu können.
 ]
 
-#notation(kurz: $log n = log₂(n), log² a^b + b = (log(a^b))² + b$)[Logarithmen][
+#notation(kurz: $log n = log_2(n), log² a^b + b = (log(a^b))² + b$)[Logarithmen][
   Logarithmen schreibt man oft ohne Klammern. Lässt man die Basis weg, so ist sie implizit $2$. Summation bindet schwächer als log und das wiederum schwächer als Multiplikation und Exponentiation. Ein Exponent am Logarithmus bezieht sich auf das Ergebnis. Zum Beispiel gilt:
-  $ log n = log₂(n) quad "und" quad log² a^b + b = (log(a^b))² + b. $
+  $ log n = log_2(n) quad "und" quad log² a^b + b = (log(a^b))² + b. $
 ]<logKonvention>
 
 #satz[Wachstumshierarchie][
@@ -3938,29 +3938,29 @@
 ]<hierarchie>
 
 #begründung[
-  Ein Gefühl dafür bekommt man, wenn man untersucht was geschieht, wenn man das Argument der entsprechenden Funktionen verdoppelt.
+  Ein Gefühl dafür bekommt man, wenn man untersucht, was geschieht, wenn man das Argument der entsprechenden Funktionen verdoppelt.
   #table(
     columns: 4,
     align: center,
     [$f(n)$],[$2^(c₁n)$],[$n^(c₂)$],[$log n$],
     [$f(2n)$],[$f(n)²$],[$f(n)⋅2^(c₂)$],[$f(n)+1$],
   )
-  Wiederholtes Quadrieren ist am stärksten: Intuition: Mit jedem Schritt verdoppelt sich die Anzahl der _Stellen_ der Zahl. Schwächer ist wiederholtes multiplizieren mit einer Zahl $2^(c₂) > 1$. Intuition: Mit jedem Schritt erhöht sich die Anzahl der Stellen um eine Konstante. Am schwächsten ist wiederholtes addieren von $1$. Ein formales Argument ist recht technisch, wir lasses es weg.
+  Wiederholtes Quadrieren ist am stärksten. Intuition: Mit jedem Schritt verdoppelt sich die Anzahl der _Stellen_ der Zahl. Schwächer ist wiederholtes Multiplizieren mit einer Zahl $2^(c₂) > 1$. Intuition: Mit jedem Schritt erhöht sich die Anzahl der Stellen um eine Konstante. Am schwächsten ist wiederholtes Addieren von $1$. Ein formales Argument ist recht technisch, wir lassen es weg.
 ]
 
 #satz[
   Sei $f ∈ ℱ$ mit $f ≻ 1$ und seien $a,b ∈ ℝ$ mit $a < b$. Dann gilt $ f(n)^a ≺ f(n)^b. $
   #merkregel[*die höhere Potenz schlägt die niedrigere*]
-]
+]<potenzregel>
 
 #begründung[
   Zu zeigen ist, dass für alle $c ∈ ℝ⁺$ schließlich gilt:
   $ f(n)^a < c⋅f(n)^b ⇔ f(n)^(b-a) > 1/c. $
-  Weil $f$ über jede Grenze wächst und $b-a > 0$ wächst auch $f(n)^(b-a)$ schließlich über $1/c$.
+  Weil $f$ über jede Grenze wächst und $b-a > 0$ ist, wächst auch $f(n)^(b-a)$ schließlich über $1/c$.
 ]
 
 #uebung[
-  Begründen Sie mit dem Merkregeln:
+  Begründen Sie mit den Merkregeln:
   + $2^(5 log n) ≺ n^6$
   + $(log n)^2 ≺ n$
   + $n^100 ≺ "1,01"^n$
@@ -3971,7 +3971,13 @@
 ]
 
 #loesung[
-  …
+  + Es gilt $2^(5 log n) = (2^(log n))⁵ = n⁵ ≺ n⁶$ nach @potenzregel mit $f(n) = n$. Dabei gilt $n ≻ 1$ nach @hierarchie.
+  + $log² n ≺ n$ ist ein Spezialfall von @hierarchie.
+  + Es gilt $"1,01"^n = 2^(n log "1,01")$ mit $log "1,01" > 0$, also $n^100 ≺ "1,01"^n$ nach @hierarchie.
+  + $n² ≺ n⁵$ nach @potenzregel mit $f(n) = n$.
+  + $sqrt(n) = n^(1/2) ≺ n²$ nach @potenzregel mit $f(n) = n$.
+  + $1/(n²) = n^(-2) ≺ n^(-1) = 1/n$ nach @potenzregel mit $f(n) = n$. Die Exponenten dürfen negativ sein.
+  + Für $f(n) := 2^n$ gilt $f ≻ 1$ (@hierarchie) und $3^n = 2^(n log 3) = f(n)^(log 3)$. Wegen $1 < log 3$ folgt $2^n = f(n)^1 ≺ f(n)^(log 3) = 3^n$ nach @potenzregel.
 ]
 
 #satz[Vereinfachungsregeln][
@@ -3994,7 +4000,7 @@
 ]<rechenregeln>
 
 #uebung[
-  Finden Sie für folgenden Funktionen $f$ eine möglichst einfache Funktion $g$ sodass gilt $f ≍ g$.
+  Finden Sie für die folgenden Funktionen $f$ jeweils eine möglichst einfache Funktion $g$, sodass $f ≍ g$ gilt.
   + $17n²$
   + $3n⁵ + n⁴ + 15n² - n$
   + $n(n³ + 2n + 1) - n⁴$
@@ -4002,11 +4008,20 @@
   + $binom(n,3)^10$
   + $log^2_3 4n⁵$
   + $n² + n log² n$
-  + $3^(2n²+n+log₃ n + 1)$
+  + $3^(2n²+n+log_3 n + 1)$
 ]
 
 #loesung[
-  …
+  + $17n² ≍ n²$ (konstante Faktoren).
+  + $3n⁵ + n⁴ + 15n² - n ≍ n⁵$: Die Terme $n⁴$, $15n²$ und $n$ sind $≺ 3n⁵$ (@hierarchie). Nach den Regeln für Summen und Differenzen bleibt nur $3n⁵ ≍ n⁵$ übrig.
+  + Erst ausmultiplizieren: $n(n³ + 2n + 1) - n⁴ = 2n² + n ≍ n²$. Den größten Term vorher zu bestimmen geht schief, denn $n(n³ + 2n + 1) ≍ n⁴$. Die Differenzenregel verlangt aber, dass der abgezogene Term _echt_ schwächer wächst.
+  + $binom(n, 3) = (n(n-1)(n-2))/6 ≍ n ⋅ n ⋅ n = n³$, denn $n - 1 ≍ n$ und $n - 2 ≍ n$ (Differenzen), und die Faktoren eines Produkts darf man einzeln vereinfachen.
+  + $binom(n, 3)^10 ≍ (n³)^10 = n^30$, denn die zehnte Potenz ist ein Produkt aus zehn Faktoren, die man einzeln durch $n³$ ersetzen darf.
+  + Es gilt $log_3^2 4n⁵ = (log_3(4n⁵))²$ und
+    $ log_3(4n⁵) = (log(4n⁵))/(log 3) = (2 + 5 log n)/(log 3) ≍ log n. $
+    Also ist $log_3^2 4n⁵ ≍ log² n$ (Produkte).
+  + $n² + n log² n ≍ n²$: Aus $log² n ≺ n$ (@hierarchie) folgt durch Multiplikation mit $n$, dass $n log² n ≺ n²$ (@rechenregeln). Dann bleibt in der Summe der größte Term $n²$.
+  + Es gilt $3^(2n² + n + log_3 n + 1) = 3^(2n² + n) ⋅ 3^(log_3 n) ⋅ 3 = 3 n ⋅ 3^(2n² + n) ≍ n ⋅ 3^(2n² + n)$. Im Exponenten darf man keine Terme weglassen: Nur der Summand $1$ wird zum konstanten Faktor $3$. Der Summand $log_3 n$ wird zum Faktor $n$ und der Summand $n$ zum Faktor $3^n$, beide wachsen unbeschränkt.
 ]
 
 #uebung[
@@ -4014,7 +4029,9 @@
 ]
 
 #loesung[
-  …
+  Wächst $g$ stärker als $f$ und $f'$, so überdeckt $g$ den Unterschied. Für $f = 1$, $f' = n$ und $g = n²$ gilt zwar $f ≺ f'$, aber
+  $ f + g = n² + 1 ≍ n² ≍ n² + n = f' + g. $
+  Es gilt also sogar $f + g ≍ f' + g$. Nach @rechenregeln folgt aus $f ≺ f'$ immerhin $f + g ≼ f' + g$.
 ]
 
 #satz[Vergleich durch Division][
@@ -4039,7 +4056,8 @@
 ]
 
 #loesung[
-  ...
+  + Es gilt $(n⁵)/(n²) = n³ ≻ 1$ (@hierarchie), also $n⁵ ≻ n²$ nach @division.
+  + Es gilt $(n log n)/(n^(3/2)) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@hierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@division). Also ist $(n log n)/(n^(3/2)) ≺ 1$ und damit $n log n ≺ n^(3/2)$ (wieder @division).
 ]
 
 == Fallstricke
@@ -4055,11 +4073,11 @@
   + $f ≍ f'$ aber der Grenzwert $lim_(n → ∞) f(n)/(f'(n))$ existiert nicht
 ]
 #loesung[
-  Im ersten Fall eigenet sich $f(n) = n$ und $f'(n) = n²$. Denn:
+  Im ersten Fall eignet sich $f(n) = n$ und $f'(n) = n²$. Denn:
   $ log f(n) = log n ≍ 2⋅log n = log n² = log f'(n). $
   Im zweiten Fall eignet sich $f(n) = n$ und $f'(n) = 2n$. Denn:
   $ 2^(f(n)) = 2^n ≺ (2^n)^2 = 2^(2n) = 2^(f'(n)). $
-  Im dritten Fall eignet sich $f(n) = 2+sin(x)$ und $f'(n) = 1$.
+  Im dritten Fall eignet sich $f(n) = 2+sin(n)$ und $f'(n) = 1$.
 ]
 
 #satz[
@@ -4086,7 +4104,7 @@
     ω(g) &:= { f ∈ ℱ | f ≻ g }.\
   $
 ]
-#bemerkung(slides: 1)[Übungsetzungstabelle][
+#bemerkung(slides: 1)[Übersetzungstabelle][
   Seien $f,g ∈ ℱ$.
   #align(center, table(
     columns: 3,
@@ -4114,12 +4132,13 @@
 ]
 
 #loesung[
-  [Claude: Bitte in alter Notation vereinfachen (wo sinnvoll) und dann am Ende in O-Notation abschließen.]
-  + Es gilt $2^(3 log n) = (2^(log n))³ = n³$, also $n³ ≍ 2^(3 log n)$.
-  + Nach @hierarchie gilt $(log n)³ ≺ n^(1/3) = root(3, n)$.
-  + Es gilt $2^(n+1) = 2 ⋅ 2^n ≍ 2^n ≺ 4^n$ nach @rechenregeln und @hierarchie, also $2^(n+1) ≺ 4^n$.
-  + Wegen $n sqrt(n) = n^(3/2) ≺ n²$ ist $n² + n sqrt(n) ≍ n²$ (Summenregel). Wegen $log n ≺ n$ ist $n - log n ≍ n$ (Differenzenregel), also $(n - log n)² ≍ n²$ (Ersetzungsregel). Damit gilt $n² + n sqrt(n) ≍ (n - log n)²$.
-  + Nach @umformen ist $(log n)^(log n) = 2^(log n ⋅ log log n) = n^(log log n)$. Für $n ≥ 2^8$ ist $log log n ≥ 3$, also $(n²)/(n^(log log n)) = n^(2 - log log n) ≤ n^(-1)$. Wie im letzten Beispiel nach @division folgt $n² ≺ (log n)^(log n)$.
+  + Es gilt $2^(3 log n) = (2^(log n))³ = n³$. Also ist $n³ ∈ Θ(2^(3 log n))$.
+  + Nach @hierarchie gilt $log³ n ≺ n^(1/3) = root(3, n)$. Also ist $(log n)³ ∈ o(root(3, n))$.
+  + Es gilt $2^(n+1) = 2 ⋅ 2^n ≍ 2^n$ (@rechenregeln) und $2^n ≺ (2^n)² = 4^n$ (@potenzregel mit $f(n) = 2^n$). Also ist $2^(n+1) ∈ o(4^n)$.
+  + Wegen $n sqrt(n) = n^(3/2) ≺ n²$ gilt $n² + n sqrt(n) ≍ n²$ (Summen). Wegen $log n ≺ n$ gilt $n - log n ≍ n$ (Differenzen) und damit $(n - log n)² ≍ n²$ (Produkte, @rechenregeln). Also ist $n² + n sqrt(n) ∈ Θ((n - log n)²)$.
+  + Erst umformen: $(log n)^(log n) = (2^(log log n))^(log n) = (2^(log n))^(log log n) = n^(log log n)$. Wir dividieren:
+    $ (n²)/(n^(log log n)) = n^(2 - log log n) ≤ n^(-1) quad "für" n ≥ 2^8, $
+    denn dann ist $log log n ≥ 3$. Wegen $n^(-1) ≺ 1$ folgt $(n²)/((log n)^(log n)) ≺ 1$ (@vergleichEinfach, @gemischteTransitivitaet). Nach @division gilt also $n² ≺ (log n)^(log n)$, d.h. $n² ∈ o((log n)^(log n))$.
 ]
 
 #bemerkung(slides: "titel")[„Böse“ Schreibweisen][
@@ -4127,7 +4146,7 @@
   $ binom(n, 2) = n^2/2 - O(n). $
   Hier steht $O(n)$ stellvertretend für eines seiner Elemente. Noch wilder sind schrittweise Abschätzungen wie
   $ 2^n binom(n, 2) = 2^n Θ(n²) = 2^(n + o(n)). $
-  Die rechte Gleichung bedeutet: Egal, welchen Vertreter aus $Θ(n²)$ man eingesetzt hat, es gibt einen Vertreter aus $o(n)$, den man einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass solche Gleichungen mit $O$-Notation eine Richtung haben: Vertauscht man linke und rechte Seiten, so wird die Aussage falsch.
+  Die rechte Gleichung bedeutet: Egal, welchen Vertreter aus $Θ(n²)$ man eingesetzt hat, es gibt einen Vertreter aus $o(n)$, den man einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass solche Gleichungen mit $O$-Notation eine Richtung haben: Vertauscht man linke und rechte Seite, so wird die Aussage falsch.
 ]
 
 == Einige konkrete Abschätzungen
@@ -4142,11 +4161,11 @@
   $ 1/i ≤ integral_(i-1)^i 1/x dif x ≤ 1/(i-1), $
   siehe @harmonischBild. Summieren über $i = 2, …, n$ ergibt
   $ H_n - 1 ≤ integral_1^n 1/x dif x = ln n ≤ H_(n-1) ≤ H_n. $
-  Das zeigt die Ungleichungen. Aus $ln n ≤ H_n$ folgt $ln n ≼ H_n$. Aus $H_n ≤ ln n + 1 ≍ ln n$ folgt $H_n ≼ ln n$, dabei verwenden wir die Summenregel aus @rechenregeln mit $1 ≼ ln n$. Schließlich gilt $ln n ≍ log n$ nach @konstantenEgal.
+  Das zeigt die Ungleichungen. Aus $ln n ≤ H_n$ folgt $ln n ≼ H_n$. Aus $H_n ≤ ln n + 1 ≍ ln n$ folgt $H_n ≼ ln n$, dabei verwenden wir die Summenregel aus @rechenregeln mit $1 ≼ ln n$. Schließlich ist $ln n = (log n)/(log e)$, also $ln n ≍ log n$ (@rechenregeln, konstante Faktoren).
 ]
 
 #beispiel[
-  Es gilt $H_n ≺ (log n)²$ und $H_(n²) ≍ log(n²) ≍ log n$ (@einsetzen, @konstantenEgal).
+  Es gilt $H_n ≍ log n ≺ log² n$ (@potenzregel). Setzt man $n²$ in die Ungleichungen aus @harmonisch ein, so folgt $H_(n²) ≍ ln(n²) = 2 ln n ≍ log n$.
 ]
 
 #abbildung(caption: [Die Fläche unter $1/x$ zwischen $i-1$ und $i$ ist mindestens so groß wie die des roten Rechtecks der Höhe $1/i$ und höchstens so groß wie die des blauen Rechtecks der Höhe $1/(i-1)$.])[
@@ -4192,24 +4211,6 @@
   + Es gilt $n!/(n/4)^n ≥ sqrt(2π n) (4/e)^n ≥ (4/e)^n ≻ 1$ wegen $4/e > 1$. Und es gilt $n!/(n/2)^n ≤ e sqrt(n) (2/e)^n ≍ sqrt(n)/(e/2)^n ≺ 1$ wegen $e/2 > 1$.
 ]
 
-#satz[Wachstum von Binomialkoeffizienten][
-  + Für jede Konstante $k ∈ ℕ$ gilt $binom(n, k) ≍ n^k$.
-  + Für alle $n ≥ 1$ gilt
-    $ (2 sqrt(π))/e^2 ⋅ 4^n/sqrt(n) ≤ binom(2n, n) ≤ (e sqrt(2))/(2π) ⋅ 4^n/sqrt(n), quad "insbesondere" quad binom(2n, n) ≍ 4^n/sqrt(n). $
-]<binomWachstum>
-
-#beweis[
-  + Für $n ≥ k$ gilt $binom(n, k) = (n(n-1) ⋯ (n-k+1))/(k!)$. Ausmultipliziert ist das ein Polynom in $n$ vom Grad $k$ mit höchstem Koeffizienten $1/k! > 0$. Nach @polynome folgt $binom(n, k) ≍ n^k$.
-  + Es gilt $binom(2n, n) = ((2n)!)/(n!)^2$. Wir schätzen Zähler und Nenner mit der Stirlingformel aus @fakultaet ab, für den Zähler an der Stelle $2n$:
-    $ binom(2n, n) &≤ (e sqrt(2n) (2n/e)^(2n))/((sqrt(2π n) (n/e)^n)^2) = (e sqrt(2n) ⋅ 4^n)/(2π n) = (e sqrt(2))/(2π) ⋅ 4^n/sqrt(n), \
-      binom(2n, n) &≥ (sqrt(4π n) (2n/e)^(2n))/((e sqrt(n) (n/e)^n)^2) = (2 sqrt(π n) ⋅ 4^n)/(e^2 n) = (2 sqrt(π))/e^2 ⋅ 4^n/sqrt(n). $
-    Mit @vergleichEinfach und @rechenregeln (konstante Faktoren) folgt $binom(2n, n) ≍ 4^n/sqrt(n)$. #qedhere
-]
-
-#beispiel[
-  + Es gilt $binom(n², 3) ≍ (n²)³ = n⁶$ (@einsetzen mit $h(n) = n²$) und $binom(2n, 3) ≍ (2n)³ ≍ n³$.
-  + Es gilt $3^n ≺ binom(2n, n) ≺ 4^n$, denn $binom(2n, n)\/4^n ≍ 1\/sqrt(n) ≺ 1$ und $binom(2n, n)\/3^n ≍ (4\/3)^n\/sqrt(n) ≻ 1$ (@division, @hierarchie).
-]
 ]
 
 #if zeige(9) [
