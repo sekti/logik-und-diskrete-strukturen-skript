@@ -3806,14 +3806,15 @@
   Im Folgenden präzisieren wir, was mit der Notation gemeint ist.
 ]
 
-#abbildung(slides: 1, caption: [Schreibweisen, die wir in diesem Abschnitt sehen werden. Gängig sind nur die beiden $O$-Notationen.])[
+#abbildung(slides: 1, caption: [Schreibweisen für ungefähre Größenangaben. Wir werden nur die letzten beiden verwenden.])[
   #table(
-    columns: 5,
-    align: (left, center,center,center,left),
-    [],[intuitiv],[nützlich],[sauber],[siehe],
-    [$≺,≼,≍,≽,≺$],[✓],[(✓)],[✓],[@asymptVergleich],
-    [O-Notation (Lehre)],[✗],[(✓)],[✓],[@def-o-notation],
-    [O-Notation (Praxis)],[✗],[✓],[(✓)],[@böse-O-Notation],
+    columns: 6,
+    align: (left, left,center,center,center,left),
+    [Notation],[gängig],[intuitiv],[nützlich],[sauber],[siehe],
+    table.hline(),
+    [$f = Θ(g)$],[✓ (Praxis)],[✗],[✓],[(✓)],[@böse-O-Notation],
+    [$f ∈ Θ(g)$],[✓ (Lehre)],[✗],[(✓)],[✓],[@def-o-notation],
+    [$f ≍ g$],[✗],[✓],[(✓)],[✓],[@asymptVergleich],
   )
 ]
 
@@ -3939,16 +3940,16 @@
   Mit den folgenden Regeln muss man die Definitionen nur noch selten direkt nachrechnen.
 ]
 
-#notation(kurz: $ log n = log_2(n), quad log^3 n^b + c = (log(n^b))^3 + c $)[Logarithmen][
+#notation(kurz: $ log n = log_2(n), quad log^3 n^b + c = (log_2(n^b))^3 + c $)[Logarithmen][
   Logarithmen schreibt man oft ohne Klammern. Lässt man die Basis weg, so ist sie implizit $2$. Summation bindet schwächer als log und das wiederum schwächer als Multiplikation und Exponentiation. Ein Exponent am Logarithmus bezieht sich auf das Ergebnis. Zum Beispiel gilt:
-  $ log n = log_2(n) quad "und" quad log^3 n^b + c = (log(n^b))^3 + c. $
+  $ log n = log_2(n) quad "und" quad log^3 n^b + c = (log_2(n^b))^3 + c. $
   Ein Produkt, in dem ein Logarithmus vorne steht, braucht daher Klammern: $(log n) ⋅ m$ ist etwas anderes als $log n ⋅ m = log(n m)$. Steht der Logarithmus hinten, wie in $n log n$, sind keine Klammern nötig.
 ]<logKonvention>
 
 #satzOhneFarbe[Wachstumshierarchie][
   Für $c₁, c₂, c₃, c₄ ∈ ℝ⁺$ gilt
     $ 1 ≺ log^(c₄) log n ≺ log^(c₃) n ≺ n^(c₂) ≺ 2^(c₁ n). $
-  #merkregel[*exp schlägt poly schlägt log schlägt log log*]
+  #merkregel[*exp schlägt poly schlägt log schlägt log log* schlägt 1]
 ]<hierarchie>
 
 #begründung[
@@ -3978,7 +3979,7 @@
 ]
 
 #uebung[
-  Begründen Sie mit den Merkregeln:
+  Begründen Sie mit Merkregeln und Rechnen:
   + $n² ≺ n⁵$
   + $2^(5 log n) ≺ n^6$
   + $(log n)^2 ≺ n$
@@ -4046,9 +4047,9 @@
 ]
 
 #satzOhneFarbe[Vergleich durch Division][
-  #merkregel[*statt $f$ mit $g$ zu vergleichen kann man $f/g$ mit $1$ vergleichen*]
-  Seien $f, g ∈ ℱ$, $R ∈ {≺, ≼, ≍, ≽, ≻}$ und $g$ schließlich positiv. Dann gilt
+  Seien $f, g ∈ ℱ$, wobei $g$ schließlich positiv ist, und sei $R ∈ {≺, ≼, ≍, ≽, ≻}$. Dann gilt
   $ f class("relation", R) g ⇔ (frac(f,g, style: "horizontal")) class("relation", R) 1. $
+  #merkregel[*statt $f$ mit $g$ zu vergleichen kann man $f/g$ mit $1$ vergleichen*]
 ]<division>
 
 #satzOhneFarbe[Grenzwertkriterium][
@@ -4063,51 +4064,12 @@
 #uebung[
   Vergleichen Sie durch Division:
   + $f(n) = n⁵$ und $g(n) = n²$
-  + $f(n) = n log n$ und $g(n) = n^(3/2)$
+  + $f(n) = n log² n$ und $g(n) = n^(3/2) log n$
 ]
 
 #loesung[
   + Es gilt $(n⁵)/(n²) = n³ ≻ 1$ (@hierarchie), also $n⁵ ≻ n²$ nach @division.
-  + Es gilt $(n log n)/(n^(3/2)) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@hierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@division). Also ist $(n log n)/(n^(3/2)) ≺ 1$ und damit $n log n ≺ n^(3/2)$ (wieder @division).
-]
-
-== Fallstricke
-
-#skript[
-  Die Relationen $≼$, $≺$ und $≍$ auf $ℱ$ verhalten sich in vieler Hinsicht wie $≤$, $<$ und $=$ auf $ℝ$. Es gibt aber wichtige Unterschiede.
-]
-
-#uebung[
-  Warum folgt aus $f ≺ f'$ nicht $f + g ≺ f' + g$?
-]
-
-#loesung[
-  Es gilt zwar $1 ≺ n$ aber $1+n² ≍ n + n²$. Eine große Funktion $g$ kann also den Unterschied zwischen $f$ und $f'$ überdecken.
-]
-
-#uebung[
-  Geben Sie jeweils Funktionen an, sodass gilt:
-  + $f(n) ≺ f'(n)$ aber $log(f(n)) ≍ log(f'(n))$
-  + $f ≍ f'$ aber $2^(f(n)) ≺ 2^(f'(n))$
-  + $f ≍ f'$ aber der Grenzwert $lim_(n → ∞) f(n)/(f'(n))$ existiert nicht
-]
-#loesung[
-  Im ersten Fall eignet sich $f(n) = n$ und $f'(n) = n²$. Denn:
-  $ log f(n) = log n ≍ 2⋅log n = log n² = log f'(n). $
-  Im zweiten Fall eignet sich $f(n) = n$ und $f'(n) = 2n$. Denn:
-  $ 2^(f(n)) = 2^n ≺ (2^n)^2 = 2^(2n) = 2^(f'(n)). $
-  Im dritten Fall eignet sich $f(n) = 2+sin(n)$ und $f'(n) = 1$.
-]
-
-#satz[
-  Es gibt $f,g,h ∈ ℱ$ sodass
-  + weder $f ≼ g$ noch $g ≼ f$ gilt (d.h. $≼$ ist nicht total).
-  + es gilt $f ≼ h$, aber weder $f ≺ h$ noch $f ≽ h$ gilt.
-]<fallstricke>
-
-#beweis[
-  Folgende Funktionen sind Beispiele für beides:
-  $ f(n) := cases(n & "falls" n "gerade", 0 & "sonst",) quad g(n) := cases(0 & "falls" n "gerade", n & "sonst",) quad h(n) := n. $
+  + Es gilt $(n log² n)/(n^(3/2) log n) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@hierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@division). Also ist $(n log n)/(n^(3/2)) ≺ 1$ und damit $n log n ≺ n^(3/2)$ (wieder @division).
 ]
 
 == Die O-Notation
@@ -4161,13 +4123,53 @@
     denn dann ist $log log n ≥ 3$. Wegen $n^(-1) ≺ 1$ folgt $(n²)/((log n)^(log n)) ≺ 1$ (@vergleichEinfach, @gemischteTransitivitaet). Nach @division gilt also $n² ≺ (log n)^(log n)$, d.h. $n² ∈ o((log n)^(log n))$.
 ]
 
-#bemerkung(slides: "titel")[„Böse“ Schreibweisen][
-  Es gibt gängige Varianten der $O$-Notation, die im ersten Semester mehr verwirren als nützen. Sie seien hier dennoch erwähnt. Man schreibt manchmal Gleichungen wie
+#bemerkung(slides: "titel")[Verbotene Schreibweisen][
+  In der Praxis wird O-Notation oft in einer eigentümlichen Weise verwendet. Wir wollen sie erwähnen, aber im Folgenden vermeiden.
+  Man schreibt manchmal Gleichungen wie
   $ binom(n, 2) = n^2/2 - O(n). $
   Hier steht $O(n)$ stellvertretend für eines seiner Elemente. Noch wilder sind schrittweise Abschätzungen wie
   $ 2^n binom(n, 2) = 2^n Θ(n²) = 2^(n + o(n)). $
-  Die rechte Gleichung bedeutet: Egal, welchen Vertreter aus $Θ(n²)$ man eingesetzt hat, es gibt einen Vertreter aus $o(n)$, den man einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass solche Gleichungen mit $O$-Notation eine Richtung haben: Vertauscht man linke und rechte Seite, so wird die Aussage falsch.
+  Die rechte Gleichung bedeutet: Egal, welchen Vertreter aus $Θ(n²)$ man einsetzt, es gibt einen Vertreter aus $o(n)$, den man einsetzen kann, sodass die Gleichung gilt. Besonders befremdlich ist, dass solche Gleichungen mit $O$-Notation eine Richtung haben: Vertauscht man linke und rechte Seite, so wird die Aussage falsch.
 ]<böse-O-Notation>
+
+== Fallstricke
+
+#skript[
+  Die Relationen $≼$, $≺$ und $≍$ auf $ℱ$ verhalten sich in vieler Hinsicht wie $≤$, $<$ und $=$ auf $ℝ$. Es gibt aber wichtige Unterschiede.
+]
+
+#uebung[
+  Warum folgt aus $f ≺ f'$ nicht $f + g ≺ f' + g$?
+]
+
+#loesung[
+  Es gilt zwar $1 ≺ n$ aber $1+n² ≍ n + n²$. Eine große Funktion $g$ kann also den Unterschied zwischen $f$ und $f'$ überdecken.
+]
+
+#uebung[
+  Geben Sie jeweils Funktionen an, sodass gilt:
+  + $f(n) ≺ f'(n)$ aber $log(f(n)) ≍ log(f'(n))$
+  + $f ≍ f'$ aber $2^(f(n)) ≺ 2^(f'(n))$
+  + $f ≍ f'$ aber der Grenzwert $lim_(n → ∞) f(n)/(f'(n))$ existiert nicht
+]
+#loesung[
+  Im ersten Fall eignet sich $f(n) = n$ und $f'(n) = n²$. Denn:
+  $ log f(n) = log n ≍ 2⋅log n = log n² = log f'(n). $
+  Im zweiten Fall eignet sich $f(n) = n$ und $f'(n) = 2n$. Denn:
+  $ 2^(f(n)) = 2^n ≺ (2^n)^2 = 2^(2n) = 2^(f'(n)). $
+  Im dritten Fall eignet sich $f(n) = 2+sin(n)$ und $f'(n) = 1$.
+]
+
+#satz[
+  Es gibt $f,g,h ∈ ℱ$ sodass
+  + weder $f ≼ g$ noch $g ≼ f$ gilt (d.h. $≼$ ist nicht total).
+  + es gilt $f ≼ h$, aber weder $f ≺ h$ noch $f ≽ h$ gilt.
+]<fallstricke>
+
+#beweis[
+  Folgende Funktionen sind Beispiele für beides:
+  $ f(n) := cases(n & "falls" n "gerade", 0 & "sonst",) quad g(n) := cases(0 & "falls" n "gerade", n & "sonst",) quad h(n) := n. $
+]
 
 == Einige konkrete Abschätzungen
 
