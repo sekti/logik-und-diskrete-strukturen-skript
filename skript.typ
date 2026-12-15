@@ -4180,66 +4180,21 @@
   $ f(n) := cases(n & "falls" n "gerade", 0 & "sonst",) quad g(n) := cases(0 & "falls" n "gerade", n & "sonst",) quad h(n) := n. $
 ]
 
-== Einige konkrete Abschätzungen
-
-#satz[Harmonische Reihe][
-  Für $n ≥ 1$ sei $H_n := sum_(i=1)^n 1/i$ die $n$-te *harmonische Zahl*. Dann gilt
-  $ ln n ≤ H_n ≤ ln n + 1 quad "für alle" n ≥ 1 quad "und daher" quad H_n ≍ log n. $
-]<harmonisch>
-
-#beweis[
-  Für $i ≥ 2$ und $x ∈ [i-1, i]$ gilt $1/i ≤ 1/x ≤ 1/(i-1)$. Integrieren über das Intervall $[i-1, i]$ der Länge $1$ liefert
-  $ 1/i ≤ integral_(i-1)^i 1/x dif x ≤ 1/(i-1), $
-  siehe @harmonischBild. Summieren über $i = 2, …, n$ ergibt
-  $ H_n - 1 ≤ integral_1^n 1/x dif x = ln n ≤ H_(n-1) ≤ H_n. $
-  Das zeigt die Ungleichungen. Aus $ln n ≤ H_n$ folgt $ln n ≼ H_n$. Aus $H_n ≤ ln n + 1 ≍ ln n$ folgt $H_n ≼ ln n$, dabei verwenden wir die @regelGroessterTerm mit $1 ≼ ln n$. Schließlich ist $ln n = (log n)/(log e)$, also $ln n ≍ log n$ (@regelKonstanten).
-]
-
-#beispiel[
-  Es gilt $H_n ≍ log n ≺ log² n$ (@regelPotenzvergleich). Setzt man $n²$ in die Ungleichungen aus @harmonisch ein, so folgt $H_(n²) ≍ ln(n²) = 2 ln n ≍ log n$.
-]
-
-#abbildung(caption: [Die Fläche unter $1/x$ zwischen $i-1$ und $i$ ist mindestens so groß wie die des roten Rechtecks der Höhe $1/i$ und höchstens so groß wie die des blauen Rechtecks der Höhe $1/(i-1)$.])[
-  #cetz.canvas(length: 1em, {
-    import cetz.draw: *
-    let sx = 1.8
-    let sy = 5
-    for i in range(2, 7) {
-      rect((sx * (i - 1), 0), (sx * i, sy / (i - 1)), fill: catalanBlau.transparentize(88%),
-        stroke: (paint: catalanBlau, thickness: 0.6pt))
-      rect((sx * (i - 1), 0), (sx * i, sy / i), fill: catalanRot.transparentize(70%),
-        stroke: (paint: catalanRot, thickness: 0.6pt))
-    }
-    line(..range(0, 101).map(k => { let x = 0.85 + 5.4 * k / 100; (sx * x, sy / x) }), stroke: 1.2pt)
-    line((sx * 0.6, 0), (sx * 6.6, 0), mark: (end: ">"), stroke: 0.6pt)
-    line((sx * 0.6, 0), (sx * 0.6, sy * 1.25), mark: (end: ">"), stroke: 0.6pt)
-    for i in range(1, 7) { content((sx * i, -0.3), anchor: "north", $#i$) }
-    line((sx * 0.6 - 0.15, sy), (sx * 0.6 + 0.15, sy), stroke: 0.6pt)
-    content((sx * 0.6 - 0.3, sy), anchor: "east", $1$)
-    content((sx * 2.9, sy * 0.42), anchor: "south-west", $1/x$)
-  })
-]<harmonischBild>
+== Jenseits von exponentiellem Wachstum
 
 #satz[Abschätzungen der Fakultät][
-  Für alle $n ≥ 1$ gilt
-  + $(n/2)^(n/2) ≤ n! ≤ n^n$,
-  + $sqrt(2π n) (n/e)^n ≤ n! ≤ e sqrt(n) (n/e)^n$ (*Stirlingformel*).
-  Insbesondere gilt $n! ≍ sqrt(n) (n/e)^n$.
+  + Sei $c ∈ ℝ⁺$ beliebig. Dann gilt $2^(c n) ≺ (n/2)^(n/2) ≤ n! ≤ n^n$.
 ]<fakultaet>
 
 #beweis[
-  Wir zeigen nur 1, die Stirlingformel teilen wir ohne Beweis mit. Jeder der $n$ Faktoren in $n! = 1 ⋅ 2 ⋯ n$ ist höchstens $n$, also gilt $n! ≤ n^n$. Für die untere Schranke sei $n ≥ 2$ (für $n = 1$ prüft man sie direkt). Wir lassen alle Faktoren $i < n/2$ weg, sie sind mindestens $1$. Es bleiben die Faktoren $i$ mit $n/2 ≤ i ≤ n$. Davon gibt es mindestens $n/2$ Stück, und jeder ist mindestens $n/2 ≥ 1$. Also gilt $n! ≥ (n/2)^(n/2)$.
+  Die „$≤$“ Beziehungen sind leicht zu sehen. Für $n ≥ 1$ gilt:
+  $ n^n ≥ n⋅(n-1)⋅…⋅2⋅1 = n! ≥ product_(i = 0)^(⌊n/2⌋) (n-i) ≥ product_(i = 0)^(⌊n/2⌋)n/2 ≥ (n/2)^(n/2) $
+  Für die „$≺$“-Beziehung sei $c ∈ ℝ⁺$ beliebig. Dann gilt ab $n₀ := 2⋅4^(c+1)$:
+  $ (n/2)^(n/2) ≥ ((2⋅4^(c+1))/2)^(n/2) = (4^((c+1)⋅n/2)) = 2^((c+1)n) ≻ 2^(c n).qedhere $
 ]
 
-#beispiel[
-  + Für jede Konstante $c > 0$ gilt $2^(c n) ≺ n! ≺ n^n$.
-  + Es gilt $(n/4)^n ≺ n! ≺ (n/2)^n$. Die Grenze liegt bei $(n/e)^n$.
-]
-
-#begründung[
-  Wir verwenden jeweils @regelQuotiententest.
-  + Für $n ≥ 2 ⋅ 4^(c+1)$ gilt $n/2 ≥ 4^(c+1)$, also $n! ≥ (n/2)^(n/2) ≥ 4^((c+1) n/2) = 2^((c+1) n)$. Damit ist $2^(c n)/n! ≤ 2^(-n) ≺ 1$. Weiter ist $n!/n^n ≤ e sqrt(n) ⋅ e^(-n) ≍ sqrt(n)/e^n ≺ 1$.
-  + Es gilt $n!/(n/4)^n ≥ sqrt(2π n) (4/e)^n ≥ (4/e)^n ≻ 1$ wegen $4/e > 1$. Und es gilt $n!/(n/2)^n ≤ e sqrt(n) (2/e)^n ≍ sqrt(n)/(e/2)^n ≺ 1$ wegen $e/2 > 1$.
+#bemerkung(slides: 1)[Stirling Formel][
+  Es gilt $n! ≍ sqrt(n) (n/e)^n$.
 ]
 
 ]
