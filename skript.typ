@@ -3796,7 +3796,6 @@
     &= binom(2n, n) - n/(n+1) binom(2n, n) = 1/(n+1) binom(2n, n). qedhere $
 ]
 
-#stichpunktgrenze
 ]
 
 #if zeige(8) [
@@ -3806,7 +3805,7 @@
 = O-Notation
 
 #skript[
-  Wir arbeiten auf eine wichtige Schreibweise für ungefähre Größenangaben hin: die O-Notation. Die Hilfsschreibweisen $≺, ≼, ≍, ≽, ≻$, mit denen wir aus didaktischen Gründen starten sind _nicht_ gängig.
+  Wir arbeiten auf eine wichtige Schreibweise für ungefähre Größenangaben hin: die O-Notation. Die Hilfsschreibweisen $≺, ≼, ≍, ≽, ≻$, mit denen wir aus didaktischen Gründen starten, sind _nicht_ gängig.
 ]
 
 #bemerkung[Grundidee][
@@ -3818,11 +3817,11 @@
 #abbildung(slides: 1, caption: [Schreibweisen für ungefähre Größenangaben. Wir werden nur die letzten beiden verwenden.])[
   #table(
     columns: 6,
-    align: (left, left,center,center,center,left),
+    align: (left, center,center,center,center,left),
     [Notation],[gängig],[intuitiv],[nützlich],[sauber],[siehe],
     table.hline(),
-    [$f = Θ(g)$],[✓ (Praxis)],[✗],[✓],[(✓)],[@böse-O-Notation],
-    [$f ∈ Θ(g)$],[✓ (Lehre)],[✗],[(✓)],[✓],[@def-o-notation],
+    [$f = Θ(g)$],[✓],[✗],[✓],[(✓)],[@böse-O-Notation],
+    [$f ∈ Θ(g)$],[✓#footnote[Vor allem in der Lehre, besonders in deutschsprachigen Vorlesungen.]],[✗],[(✓)],[✓],[@def-o-notation],
     [$f ≍ g$],[✗],[✓],[(✓)],[✓],[@asymptVergleich],
   )
 ]
@@ -3839,7 +3838,7 @@
 ]
 
 #definition[Schließlich][
-  Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage und $n₀ ∈ ℕ$. Wir schreiben#footnote[Die Schreibweisen verhalten sich ähnlich wie Quantoren, denn „ab $n₀$ gilt“ und „schließlich gilt“ _binden_ die Variable $n$ ähnlich wie „es existiert ein $n$ für das gilt“ dies tut. Überformal könnte man $#[schließlich]_n$ schreiben um zu verdeutlichen welche Variable gebunden wird.]
+  Für jedes $n ∈ ℕ$ sei $A(n)$ eine Aussage und $n₀ ∈ ℕ$. Wir schreiben#footnote[Die Schreibweisen verhalten sich ähnlich wie Quantoren, denn „ab $n₀$ gilt“ und „schließlich gilt“ _binden_ die Variable $n$ ähnlich wie „es existiert ein $n$ für das gilt“ dies tut. Überformal könnte man $#[schließlich]_n$ schreiben, um zu verdeutlichen welche Variable gebunden wird.]
   $ 
     #[*ab* $n₀$ gilt] A(n) defiff &∀n ∈ {n₀,n₀+1,…}: A(n),\
     #[*schließlich* gilt] A(n) defiff &∃n₀ ∈ ℕ: ∀n ∈ {n₀,n₀+1,…}: A(n)\
@@ -3908,11 +3907,11 @@
 ]
 
 #loesung[
-  - Für $n ≍ 99n$ sind beide Richtungen zu zeigen:
+  + Für $n ≍ 99n$ sind beide Richtungen zu zeigen:
     - $n ≼ 99n$: Folgt schon mit @vergleichEinfach.
     - $99n ≼ n$: Mit $c = 99$ gilt $99n ≤ c ⋅ n$ sogar für alle $n ∈ ℕ$.
-  - $n ≺ n²$: Sei $c > 0$ beliebig. Zu zeigen ist, dass schließlich $n < c⋅n²$ gilt. Weil $c < 1$ möglich ist, ist das nicht selbstverständlich. Aber ab $n₀ := ⌈1/c⌉+1$ gilt $n > 1/c$ und damit gilt schließlich $n < n ⋅ c n = c n²$. Wichtig ist hier: $n₀$ darf (und muss) von $c$ abhängen.
-  - $n ⊀ 99n$: Wir prüfen, dass $c = 1/100$ ein Gegenbeispiel für die Allaussage ist. Für jedes $n ≥ 1$ gilt nämlich $n > 99/100 ⋅ n = c ⋅ 99n$, also gilt $n < c⋅99n$ nicht schließlich.
+  + $n ≺ n²$: Sei $c > 0$ beliebig. Zu zeigen ist, dass schließlich $n < c⋅n²$ gilt. Weil $c < 1$ möglich ist, ist das nicht selbstverständlich. Aber ab $n₀ := ⌈1/c⌉+1$ gilt $n > 1/c$ und damit gilt schließlich $n < n ⋅ c n = c n²$. Wichtig ist hier: $n₀$ darf (und muss) von $c$ abhängen.
+  + $n ⊀ 99n$: Wir prüfen, dass $c = 1/100$ ein Gegenbeispiel für die Allaussage ist. Für jedes $n ≥ 1$ gilt nämlich $n > 99/100 ⋅ n = c ⋅ 99n$, also gilt $n < c⋅99n$ nicht schließlich.
 ]
 
 #satz[
@@ -3925,8 +3924,8 @@
   #set enum(numbering: "(a)")
   + / Reflexivität: Für $f ∈ ℱ$ gilt $f ≼ f$ nach @vergleichEinfach.
     / Transitivität: Seien $f ≼ g$ und $g ≼ h$. Das heißt
-        $ ∃c₁ ∈ ℝ⁺: ∃n₁ ∈ ℕ: "ab" n₁ "gilt": f(n) ≤ c ⋅ g(n) $
-        $ ∃c₂ ∈ ℝ⁺: ∃n₂ ∈ ℕ: "ab" n₂ "gilt": g(n) ≤ c ⋅ h(n) $
+        $ ∃c₁ ∈ ℝ⁺: ∃n₁ ∈ ℕ: "ab" n₁ "gilt": f(n) ≤ c₁ ⋅ g(n) $
+        $ ∃c₂ ∈ ℝ⁺: ∃n₂ ∈ ℕ: "ab" n₂ "gilt": g(n) ≤ c₂ ⋅ h(n) $
         Seien $c₁,c₂,n₁,n₂$ solche Zahlen. Wir definieren $c := c₁⋅c₂$ und $n₀ := max(n₁, n₂)$. Ab $n₀$ gilt dann
         $ f(n) ≤ c₁⋅g(n) ≤ c₁⋅c₂⋅h(n) = c⋅h(n). $
         Also gilt $f(n) ≤ c⋅h(n)$ schließlich. Also gilt $f ≼ h$.
@@ -3950,7 +3949,7 @@
 ]
 
 #notation(kurz: $ log n = log_2(n), quad log^3 n^b + c = (log_2(n^b))^3 + c $)[Logarithmen][
-  Logarithmen schreibt man oft ohne Klammern. Lässt man die Basis weg, so ist sie implizit $2$. Summation bindet schwächer als log und das wiederum schwächer als Multiplikation und Exponentiation. Ein Exponent am Logarithmus bezieht sich auf das Ergebnis. Zum Beispiel gilt:
+  Logarithmen schreibt man oft ohne Klammern. Lässt man die Basis weg, so ist sie implizit $2$. Addition bindet schwächer als log und das wiederum schwächer als Multiplikation und Exponentiation. Ein Exponent am Logarithmus bezieht sich auf das Ergebnis. Zum Beispiel gilt:
   $ log n = log_2(n) quad "und" quad log^3 n^b + c = (log_2(n^b))^3 + c. $
   Ein Produkt, in dem ein Logarithmus vorne steht, braucht daher Klammern: $(log n) ⋅ m$ ist etwas anderes als $log n ⋅ m = log(n m)$. Steht der Logarithmus hinten, wie in $n log n$, sind keine Klammern nötig.
 ]<logKonvention>
@@ -3958,7 +3957,7 @@
 #satzOhneFarbe[Wachstumshierarchie][
   Für $c₁, c₂, c₃, c₄ ∈ ℝ⁺$ gilt
     $ 1 ≺ log^(c₄) log n ≺ log^(c₃) n ≺ n^(c₂) ≺ 2^(c₁ n). $
-  #merkregel("Hierarchie")[*exp schlägt poly schlägt log schlägt log log* schlägt 1]<regelHierarchie>
+  #merkregel("Hierarchie")[*exp schlägt poly schlägt log schlägt log log schlägt 1*]<regelHierarchie>
 ]<hierarchie>
 
 #begründung[
@@ -4010,7 +4009,7 @@
 ]
 
 #satzOhneFarbe[Vereinfachungsregeln][
-  Seien $f, f', g, g' ∈ ℱ$ und $c ∈ ℝ⁺$.
+  Seien $f, f', g ∈ ℱ$ und $c ∈ ℝ⁺$.
   #merkregel("Konstanten weglassen")[*konstante Faktoren kann man weglassen*]<regelKonstanten>
   Formal: Es gilt $c f ≍ f$.
   #merkregel("Größter Term")[*in Summen genügt der größte Term*]<regelGroessterTerm>
@@ -4032,7 +4031,7 @@
   Finden Sie für die folgenden Funktionen $f$ jeweils eine möglichst einfache Funktion $g$, sodass $f ≍ g$ gilt.
   + $17n²$
   + $3n⁵ + n⁴ + 15n² - n$
-  + $n(n³ + 2n + 1) - n⁴$
+  + $2n(n³ + 2n + 1) - 2n⁴$
   + $binom(n,3)$
   + $binom(n,3)^10$
   + $log^2_3 4n⁵$
@@ -4042,7 +4041,7 @@
 
 #loesung[
   + $17n² ≍ n²$ (@regelKonstanten).
-  + $3n⁵ + n⁴ + 15n² - n ≍ n⁵$: Die Terme $n⁴$, $15n²$ und $n$ sind $≺ 3n⁵$ (@regelHierarchie). Nach @regelGroessterTerm bleibt nur $3n⁵$ übrig, und $3n⁵ ≍ n⁵$ nach @regelKonstanten.
+  + $3n⁵ + n⁴ + 15n² - n ≍ n⁵$: Es gilt $n, n², n⁴ ≺ n⁵$ (@regelPotenzvergleich) sowie $15n² ≍ n²$ und $3n⁵ ≍ n⁵$ (@regelKonstanten). Also sind die Terme $n⁴$, $15n²$ und $n$ alle $≺ 3n⁵$ (@gemischteTransitivitaet). Nach @regelGroessterTerm bleibt nur $3n⁵$ übrig, und $3n⁵ ≍ n⁵$.
   + $2n(n³ + 2n + 1) - 2n⁴ = 4n² + 2n ≍ 4n² ≍ n²$. Hier muss man zunächst exakt rechnen um die $n⁴$-Terme loszuwerden. Die @regelGroessterTerm kann das nicht leisten, weil die Konstanten hierbei eine Rolle spielen.
   + $binom(n, 3) = (n(n-1)(n-2))/6 ≍ n ⋅ n ⋅ n = n³$ durch Weglassen von $1/6$ (@regelKonstanten) und getrennte Vereinfachung der Faktoren $n - 1 ≍ n$ und $n - 2 ≍ n$ (@regelTeile).
   + $binom(n, 3)^10 ≍ (n³)^10 = n^30$, denn die zehnte Potenz ist ein Produkt aus zehn Faktoren, die man einzeln durch $n³$ ersetzen darf (@regelTeile).
@@ -4065,9 +4064,10 @@
   Seien $f, g ∈ ℱ$, wobei $g$ schließlich positiv ist. Existiert der Grenzwert $L := lim_(n→∞) f(n)/g(n) ∈ ℝ ∪ {∞}$, so gilt
   $
     & L = 0 & ⇔ f ≺ g \
-    & L ∈ ℝ⁺ & ⇒ f ≍ g \
+    & L ∈ ℝ⁺ & ⇔ f ≍ g \
     & L = ∞ & ⇔ f ≻ g.
   $
+  Aus $f ≍ g$ allein folgt aber nicht, dass der Grenzwert existiert.
 ]<grenzwertkriterium>
 
 #uebung[
@@ -4078,13 +4078,13 @@
 
 #loesung[
   + Es gilt $(n⁵)/(n²) = n³ ≻ 1$ (@regelHierarchie), also $n⁵ ≻ n²$ nach @regelQuotiententest.
-  + Es gilt $(n log² n)/(n^(3/2) log n) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@regelHierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@regelQuotiententest). Also ist $(n log n)/(n^(3/2)) ≺ 1$ und damit $n log n ≺ n^(3/2)$ (wieder @regelQuotiententest).
+  + Es gilt $(n log² n)/(n^(3/2) log n) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@regelHierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@regelQuotiententest). Also ist $(n log² n)/(n^(3/2) log n) ≺ 1$ und damit $n log² n ≺ n^(3/2) log n$ (wieder @regelQuotiententest).
 ]
 
 == Die O-Notation
 <echte-o-notation>
 
-#skript[In der Praxis arbeitet man nicht mit den Relationen $≼, ≺, ≍, ≽, ≻$, sondern mit Mengen von Funktionen.]
+#skript[In der Informatik verwendet man statt der Relationen $≼, ≺, ≍, ≽, ≻$ die $O$-Notation.]
 
 #definition[$O$-Notation][ Für $g ∈ ℱ$ definieren wir
   $
@@ -4132,7 +4132,7 @@
     denn dann ist $log log n ≥ 3$. Wegen $n^(-1) ≺ 1$ folgt $(n²)/((log n)^(log n)) ≺ 1$. Also folgt $n² ≺ (log n)^(log n)$ (@regelQuotiententest), und daher $n² ∈ o((log n)^(log n))$.
 ]
 
-#bemerkung(slides: "titel")[Verbotene Schreibweisen][
+#bemerkung(slides: "titel")[Gleichungen mit O-Notation][
   In der Praxis wird O-Notation oft in einer eigentümlichen Weise verwendet. Wir wollen sie erwähnen, aber im Folgenden vermeiden.
   Man schreibt manchmal Gleichungen wie
   $ binom(n, 2) = n^2/2 - O(n). $
@@ -4170,9 +4170,9 @@
 ]
 
 #satz[
-  Es gibt $f,g,h ∈ ℱ$ sodass
+  Es gibt $f,g,h ∈ ℱ$, sodass
   + weder $f ≼ g$ noch $g ≼ f$ gilt (d.h. $≼$ ist nicht total).
-  + es gilt $f ≼ h$, aber weder $f ≺ h$ noch $f ≽ h$ gilt.
+  + es gilt $f ≼ h$, aber weder $f ≺ h$ noch $f ≍ h$ gilt.
 ]<fallstricke>
 
 #beweis[
@@ -4183,21 +4183,37 @@
 == Jenseits von exponentiellem Wachstum
 
 #satz[Abschätzungen der Fakultät][
-  + Sei $c ∈ ℝ⁺$ beliebig. Dann gilt $2^(c n) ≺ (n/2)^(n/2) ≤ n! ≤ n^n$.
+  Sei $c ∈ ℝ⁺$ beliebig. Dann gilt $2^(c n) ≺ (n/2)^(n/2) ≤ n! ≤ n^n$.
 ]<fakultaet>
 
 #beweis[
-  Die „$≤$“ Beziehungen sind leicht zu sehen. Für $n ≥ 1$ gilt:
-  $ n^n ≥ n⋅(n-1)⋅…⋅2⋅1 = n! ≥ product_(i = 0)^(⌊n/2⌋) (n-i) ≥ product_(i = 0)^(⌊n/2⌋)n/2 ≥ (n/2)^(n/2) $
+  Die „$≤$“-Beziehungen sind leicht zu sehen. Für $n = 1$ prüft man sie direkt. Für $n ≥ 2$ gilt:
+  $ n^n ≥ n⋅(n-1)⋅…⋅2⋅1 = n! ≥ product_(i = 0)^(⌊n/2⌋) (n-i) ≥ product_(i = 0)^(⌊n/2⌋)n/2 ≥ (n/2)^(n/2). $
+  Im letzten Schritt verwenden wir $n/2 ≥ 1$.
   Für die „$≺$“-Beziehung sei $c ∈ ℝ⁺$ beliebig. Dann gilt ab $n₀ := 2⋅4^(c+1)$:
-  $ (n/2)^(n/2) ≥ ((2⋅4^(c+1))/2)^(n/2) = (4^((c+1)⋅n/2)) = 2^((c+1)n) ≻ 2^(c n).qedhere $
+  $ (n/2)^(n/2) ≥ ((2⋅4^(c+1))/2)^(n/2) = 4^((c+1)⋅n/2) = 2^((c+1)n). $
+  Wegen $2^((c+1)n) = (2^n)^(c+1) ≻ (2^n)^c = 2^(c n)$ (@regelPotenzvergleich) folgt mit @vergleichEinfach und @gemischteTransitivitaet, dass $2^(c n) ≺ (n/2)^(n/2)$.
 ]
 
-#bemerkung(slides: 1)[Stirling Formel][
+#korollar[Logarithmus der Fakultät][
+  Es gilt $log(n!) ≍ n log n$.
+]<logFakultaet>
+
+#beweis[
+  Für $n ≥ 2$ gilt $(n/2)^(n/2) ≤ n! ≤ n^n$ nach @fakultaet. Weil der Logarithmus monoton wachsend ist, folgt
+  $ n/2 ⋅ log(n/2) ≤ log(n!) ≤ n log n. $
+  Die rechte Ungleichung liefert $log(n!) ≼ n log n$ (@vergleichEinfach). Für die linke Seite gilt
+  $ n/2 ⋅ log(n/2) = (n log n)/2 - n/2 ≍ n log n, $
+  denn aus $1 ≺ log n$ (@regelHierarchie) folgt $n ≺ n log n$ (@regelTeile), sodass nach @regelGroessterTerm und @regelKonstanten nur $n log n$ übrig bleibt. Mit @vergleichEinfach folgt $n log n ≼ log(n!)$.
+]
+
+#bemerkung(slides: 1)[Stirling-Formel][
   Es gilt $n! ≍ sqrt(n) (n/e)^n$.
 ]
 
 ]
+
+#stichpunktgrenze
 
 #if zeige(9) [
 #kapitelstart(9)
