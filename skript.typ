@@ -3989,21 +3989,21 @@
 #uebung[
   Begründen Sie mit Merkregeln und Rechnen:
   + $n² ≺ n⁵$
+  + $sqrt(n) ≺ n²$
+  + $1/(n²) ≺ 1/n$
   + $2^(5 log n) ≺ n^6$
   + $(log n)^2 ≺ n$
   + $n^100 ≺ "1,01"^n$
-  + $sqrt(n) ≺ n²$
-  + $1/(n²) ≺ 1/n$
   + $2^n ≺ 3^n$
 ]
 
 #loesung[
   + $n² ≺ n⁵$ nach @regelPotenzvergleich mit $f(n) = n$.
+  + $sqrt(n) = n^(1/2) ≺ n²$ nach @regelPotenzvergleich.
+  + $1/(n²) = n^(-2) ≺ n^(-1) = 1/n$ nach @regelPotenzvergleich. Die Exponenten dürfen negativ sein.
   + Es gilt $2^(5 log n) = (2^(log n))⁵ = n⁵ ≺ n⁶$.
   + $log² n ≺ n$ nach @regelHierarchie.
   + Es gilt $"1,01"^n = 2^(n log "1,01")$ mit $log "1,01" > 0$, also $n^100 ≺ "1,01"^n$ nach @regelHierarchie.
-  + $sqrt(n) = n^(1/2) ≺ n²$ nach @regelPotenzvergleich.
-  + $1/(n²) = n^(-2) ≺ n^(-1) = 1/n$ nach @regelPotenzvergleich. Die Exponenten dürfen negativ sein.
   + Weil $log_2 3 ≈ 1.58 > 1$ ist, folgt mit @regelPotenzvergleich:
     $ 2^n = (2^n)^1 ≺ (2^n)^(log 3) = 2^(n log 3) = 3^n. $
 ]
@@ -4063,11 +4063,10 @@
 #satzOhneFarbe[Grenzwertkriterium][
   Seien $f, g ∈ ℱ$, wobei $g$ schließlich positiv ist. Existiert der Grenzwert $L := lim_(n→∞) f(n)/g(n) ∈ ℝ ∪ {∞}$, so gilt
   $
-    & L = 0 & ⇔ f ≺ g \
-    & L ∈ ℝ⁺ & ⇔ f ≍ g \
-    & L = ∞ & ⇔ f ≻ g.
+    &L = 0 &&⇔ f ≺ g \
+    &L ∈ ℝ⁺ &&⇔ f ≍ g \
+    &L = ∞ &&⇔ f ≻ g.
   $
-  Aus $f ≍ g$ allein folgt aber nicht, dass der Grenzwert existiert.
 ]<grenzwertkriterium>
 
 #uebung[
@@ -4110,22 +4109,18 @@
     $f ∈ Ω(g)$, [„$f$ ist Omega von $g$“], $f ≽ g$,
     $f ∈ ω(g)$, [„$f$ ist klein omega von $g$“], $f ≻ g$,
   ))
-  Man schreibt also zum Beispiel $3n² - 5n ∈ Θ(n²)$ statt $3n² - 5n ≍ n²$.
+  Man schreibt also $3n² - 5n ∈ Θ(n²)$ statt $3n² - 5n ≍ n²$.
 ]<oNotation>
 
 #uebung[
   Wie verhalten sich die folgenden Funktionen zueinander? Verwenden Sie jeweils $o$, $Θ$ oder $ω$.
-  + $n³$ und $2^(3 log n)$
-  + $(log n)³$ und $root(3, n)$
-  + $2^(n+1)$ und $4^n$
+  + $log³ n$ und $n^(1/3)$
   + $n² + n sqrt(n)$ und $(n - log n)²$
   + $n²$ und $(log n)^(log n)$
 ]
 
 #loesung[
-  + $2^(3 log n) = (2^(log n))³ = n³$. Also ist $n³ ∈ Θ(2^(3 log n))$.
-  + $(log n)³ = log³ n ≺ n^(1/3) = root(3, n)$. Also ist $(log n)³ ∈ o(root(3, n))$.
-  + $2^(n+1) = 2 ⋅ 2^n ≍ 2^n$ (@regelKonstanten) und $2^n ≺ (2^n)² = 4^n$ (@regelPotenzvergleich). Also ist $2^(n+1) ∈ o(4^n)$.
+  + $log³ n ≺ n^(1/3)$. Also ist $log³ n ∈ o(root(3, n))$ bzw. $root(3,n) ∈ ω(log³ n)$.
   + Es gilt $n sqrt(n) = n^(3/2) ≺ n²$ also $n² + n sqrt(n) ≍ n²$ (@regelGroessterTerm). Wegen $log n ≺ n$ gilt $n - log n ≍ n$ (ebenfalls @regelGroessterTerm) und damit $(n - log n)² ≍ n²$ (@regelTeile). Also ist $n² + n sqrt(n) ∈ Θ((n - log n)²)$.
   + Erst umformen: $(log n)^(log n) = (2^(log log n))^(log n) = (2^(log n))^(log log n) = n^(log log n)$. Wir dividieren:
     $ (n²)/(n^(log log n)) = n^(2 - log log n) ≤ n^(-1) quad "für" n ≥ 2^8, $
@@ -4183,16 +4178,16 @@
 == Jenseits von exponentiellem Wachstum
 
 #satz[Abschätzungen der Fakultät][
-  Sei $c ∈ ℝ⁺$ beliebig. Dann gilt $2^(c n) ≺ (n/2)^(n/2) ≤ n! ≤ n^n$.
+  Sei $k ∈ ℝ⁺$ beliebig. Dann gilt $2^(k n) ≺ (n/2)^(n/2) ≤ n! ≤ n^n$.
 ]<fakultaet>
 
 #beweis[
   Die „$≤$“-Beziehungen sind leicht zu sehen. Für $n = 1$ prüft man sie direkt. Für $n ≥ 2$ gilt:
   $ n^n ≥ n⋅(n-1)⋅…⋅2⋅1 = n! ≥ product_(i = 0)^(⌊n/2⌋) (n-i) ≥ product_(i = 0)^(⌊n/2⌋)n/2 ≥ (n/2)^(n/2). $
   Im letzten Schritt verwenden wir $n/2 ≥ 1$.
-  Für die „$≺$“-Beziehung sei $c ∈ ℝ⁺$ beliebig. Dann gilt ab $n₀ := 2⋅4^(c+1)$:
-  $ (n/2)^(n/2) ≥ ((2⋅4^(c+1))/2)^(n/2) = 4^((c+1)⋅n/2) = 2^((c+1)n). $
-  Wegen $2^((c+1)n) = (2^n)^(c+1) ≻ (2^n)^c = 2^(c n)$ (@regelPotenzvergleich) folgt mit @vergleichEinfach und @gemischteTransitivitaet, dass $2^(c n) ≺ (n/2)^(n/2)$.
+  Für die „$≺$“-Beziehung sei $k ∈ ℝ⁺$ beliebig. Dann gilt ab $n₀ := 2⋅4^(k+1)$:
+  $ (n/2)^(n/2) ≥ ((2⋅4^(k+1))/2)^(n/2) = 4^((k+1)⋅n/2) = 2^((k+1)n). $
+  Wegen $2^((k+1)n) = (2^n)^(k+1) ≻ (2^n)^k = 2^(k n)$ (@regelPotenzvergleich) folgt mit @vergleichEinfach und @gemischteTransitivitaet, dass $2^(k n) ≺ (n/2)^(n/2)$.
 ]
 
 #korollar[Logarithmus der Fakultät][
@@ -4200,11 +4195,12 @@
 ]<logFakultaet>
 
 #beweis[
-  Für $n ≥ 2$ gilt $(n/2)^(n/2) ≤ n! ≤ n^n$ nach @fakultaet. Weil der Logarithmus monoton wachsend ist, folgt
-  $ n/2 ⋅ log(n/2) ≤ log(n!) ≤ n log n. $
-  Die rechte Ungleichung liefert $log(n!) ≼ n log n$ (@vergleichEinfach). Für die linke Seite gilt
-  $ n/2 ⋅ log(n/2) = (n log n)/2 - n/2 ≍ n log n, $
-  denn aus $1 ≺ log n$ (@regelHierarchie) folgt $n ≺ n log n$ (@regelTeile), sodass nach @regelGroessterTerm und @regelKonstanten nur $n log n$ übrig bleibt. Mit @vergleichEinfach folgt $n log n ≼ log(n!)$.
+  Der Logarithmus ist monoton wachsend, das heißt aus $x ≤ y$ folgt $log x ≤ log y$. Wir erhalten
+  $
+    n log n &= log(n^n) ≥ log(n!) ≥ log((n/2)^(n/2))\
+            &= n/2 log(n/2) = n/2 (log n -1) ≍ n log n.
+  $
+  Insofern ist $log(n!)$ von beiden Seiten durch $n log n$ eingesperrt, es gilt also $log(n!) ≼ n log n$ und $log(n!) ≽ n log n$, also $log(n!) ≍ n log n$.
 ]
 
 #bemerkung(slides: 1)[Stirling-Formel][
