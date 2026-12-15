@@ -222,17 +222,26 @@
 #let folien(block) = {
   if not folienModus { [] } else { block }
 }
-// Gerahmter Kasten mit zentriertem Inhalt; die obere Linie wird vom Wort
-// „Merkregel“ unterbrochen. Beispiel: #merkregel[$n^(c₁) ≺ 2^(c₂ n)$]
-#let merkregel(inhalt) = {
-  let farbe = luma(35%)
-  let oben = 1em
-  let titel = box(fill: white, inset: (x: 0.4em), text(size: 0.75em, fill: farbe)[Merkregel])
-  block(width: 100%, breakable: false, stroke: 0.6pt + farbe, radius: 0.25em,
-    inset: (x: 1em, top: oben, bottom: 0.8em), above: 1.6em, below: 1.2em, {
-      context place(top + center, dy: -oben - measure(titel).height / 2, titel)
-      align(center, inhalt)
-    })
+// Gerahmter Kasten mit zentriertem Inhalt; die obere Linie wird vom Namen der
+// Regel unterbrochen. Beispiel: #merkregel("Größter Term")[…]<regelGroessterTerm>
+// Ein Verweis @regelGroessterTerm erscheint als: Regel „Größter Term“.
+#let merkregel(name, inhalt) = figure(kind: "merkregel", supplement: none, numbering: none,
+  caption: name, {
+    let farbe = luma(35%)
+    let oben = 1em
+    let titel = box(fill: white, inset: (x: 0.4em), text(size: 0.75em, fill: farbe, name))
+    block(width: 100%, breakable: false, stroke: 0.6pt + farbe, radius: 0.25em,
+      inset: (x: 1em, top: oben, bottom: 0.8em), above: 1.6em, below: 1.2em, {
+        context place(top + center, dy: -oben - measure(titel).height / 2, titel)
+        align(center, inhalt)
+      })
+  })
+#show figure.where(kind: "merkregel"): it => it.body
+#show ref: it => {
+  let el = it.element
+  if el != none and el.func() == figure and el.kind == "merkregel" {
+    link(it.target)[Regel „#el.caption.body“]
+  } else { it }
 }
 // Kapitelweise setzen (siehe nurKapitel). Ein nicht genommener #if-Zweig wird
 // weder ausgewertet noch umbrochen; daher #if und kein Funktionsaufruf.
@@ -3949,7 +3958,7 @@
 #satzOhneFarbe[Wachstumshierarchie][
   Für $c₁, c₂, c₃, c₄ ∈ ℝ⁺$ gilt
     $ 1 ≺ log^(c₄) log n ≺ log^(c₃) n ≺ n^(c₂) ≺ 2^(c₁ n). $
-  #merkregel[*exp schlägt poly schlägt log schlägt log log* schlägt 1]
+  #merkregel("Hierarchie")[*exp schlägt poly schlägt log schlägt log log* schlägt 1]<regelHierarchie>
 ]<hierarchie>
 
 #begründung[
@@ -3969,7 +3978,7 @@
 
 #satzOhneFarbe[
   Sei $f ∈ ℱ$ mit $f ≻ 1$ und seien $a,b ∈ ℝ$ mit $a < b$. Dann gilt $ f(n)^a ≺ f(n)^b. $
-  #merkregel[*die höhere Potenz schlägt die niedrigere*]
+  #merkregel("Potenzvergleich")[*die höhere Potenz schlägt die niedrigere*]<regelPotenzvergleich>
 ]<potenzregel>
 
 #begründung[
@@ -3990,26 +3999,26 @@
 ]
 
 #loesung[
-  + $n² ≺ n⁵$ nach @potenzregel mit $f(n) = n$.
+  + $n² ≺ n⁵$ nach @regelPotenzvergleich mit $f(n) = n$.
   + Es gilt $2^(5 log n) = (2^(log n))⁵ = n⁵ ≺ n⁶$.
-  + $log² n ≺ n$ nach @hierarchie.
-  + Es gilt $"1,01"^n = 2^(n log "1,01")$ mit $log "1,01" > 0$, also $n^100 ≺ "1,01"^n$ nach @hierarchie.
-  + $sqrt(n) = n^(1/2) ≺ n²$ nach @potenzregel.
-  + $1/(n²) = n^(-2) ≺ n^(-1) = 1/n$ nach @potenzregel. Die Exponenten dürfen negativ sein.
-  + Weil $log_2 3 ≈ 1.58 > 1$ ist folgt mit @potenzregel:
+  + $log² n ≺ n$ nach @regelHierarchie.
+  + Es gilt $"1,01"^n = 2^(n log "1,01")$ mit $log "1,01" > 0$, also $n^100 ≺ "1,01"^n$ nach @regelHierarchie.
+  + $sqrt(n) = n^(1/2) ≺ n²$ nach @regelPotenzvergleich.
+  + $1/(n²) = n^(-2) ≺ n^(-1) = 1/n$ nach @regelPotenzvergleich. Die Exponenten dürfen negativ sein.
+  + Weil $log_2 3 ≈ 1.58 > 1$ ist, folgt mit @regelPotenzvergleich:
     $ 2^n = (2^n)^1 ≺ (2^n)^(log 3) = 2^(n log 3) = 3^n. $
 ]
 
 #satzOhneFarbe[Vereinfachungsregeln][
   Seien $f, f', g, g' ∈ ℱ$ und $c ∈ ℝ⁺$.
-  #merkregel[*konstante Faktoren kann man weglassen*]
+  #merkregel("Konstanten weglassen")[*konstante Faktoren kann man weglassen*]<regelKonstanten>
   Formal: Es gilt $c f ≍ f$.
-  #merkregel[*in Summen genügt der größte Term*]
+  #merkregel("Größter Term")[*in Summen genügt der größte Term*]<regelGroessterTerm>
   Formal:
     - Aus $g ≼ f$ folgt $f + g ≍ f$.
     - Aus $g ≺ f$ folgt $f - g ≍ f$.
-  #merkregel[*um Summen, Produkte und Quotienten zu vereinfachen,\
-  vereinfacht man ihre Teile*]
+  #merkregel("Teile vereinfachen")[*um Summen, Produkte und Quotienten zu vereinfachen,\
+  vereinfacht man ihre Teile*]<regelTeile>
   Formal: Seien alle Funktionen schließlich positiv.
   #set math.frac(style: "horizontal")
   $
@@ -4032,16 +4041,16 @@
 ]
 
 #loesung[
-  + $17n² ≍ n²$ (konstante Faktoren).
-  + $3n⁵ + n⁴ + 15n² - n ≍ n⁵$: Die Terme $n⁴$, $15n²$ und $n$ sind $≺ 3n⁵$ (@hierarchie). Nach den Regeln für Summen und Differenzen bleibt nur $3n⁵ ≍ n⁵$ übrig.
-  + $2n(n³ + 2n + 1) - 2n⁴ = 4n² + 2n ≍ 4n² ≍ n²$. Hier muss man zunächst exakt rechnen um die $n⁴$-Terme loszuwerden. Die Differenzregel kann das nicht leisten, weil die Konstanten hierbei eine Rolle spielen.
-  + $binom(n, 3) = (n(n-1)(n-2))/6 ≍ n ⋅ n ⋅ n = n³$ durch weglassen von $1/6$ und getrennte Vereinfachung der Faktoren $n - 1 ≍ n$ und $n - 2 ≍ n$.
-  + $binom(n, 3)^10 ≍ (n³)^10 = n^30$, denn die zehnte Potenz ist ein Produkt aus zehn Faktoren, die man einzeln durch $n³$ ersetzen darf.
+  + $17n² ≍ n²$ (@regelKonstanten).
+  + $3n⁵ + n⁴ + 15n² - n ≍ n⁵$: Die Terme $n⁴$, $15n²$ und $n$ sind $≺ 3n⁵$ (@regelHierarchie). Nach @regelGroessterTerm bleibt nur $3n⁵$ übrig, und $3n⁵ ≍ n⁵$ nach @regelKonstanten.
+  + $2n(n³ + 2n + 1) - 2n⁴ = 4n² + 2n ≍ 4n² ≍ n²$. Hier muss man zunächst exakt rechnen um die $n⁴$-Terme loszuwerden. Die @regelGroessterTerm kann das nicht leisten, weil die Konstanten hierbei eine Rolle spielen.
+  + $binom(n, 3) = (n(n-1)(n-2))/6 ≍ n ⋅ n ⋅ n = n³$ durch Weglassen von $1/6$ (@regelKonstanten) und getrennte Vereinfachung der Faktoren $n - 1 ≍ n$ und $n - 2 ≍ n$ (@regelTeile).
+  + $binom(n, 3)^10 ≍ (n³)^10 = n^30$, denn die zehnte Potenz ist ein Produkt aus zehn Faktoren, die man einzeln durch $n³$ ersetzen darf (@regelTeile).
   + Es gilt $log_3^2 4n⁵ = (log_3(4n⁵))²$ und
     $ log_3(4n⁵) = (log(4n⁵))/(log 3) = (2 + 5 log n)/(log 3) ≍ log n. $
-    Also ist $log_3^2 4n⁵ ≍ log² n$ mit der Regel für Produkte.
-  + $n² + n log² n ≍ n²$: Aus $log² n ≺ n$ (@hierarchie) folgt durch Multiplikation mit $n$, dass $n log² n ≺ n²$ (@rechenregeln). Dann bleibt in der Summe der größte Term $n²$.
-  + Nur die $+1$ im Exponenten entspricht einem Konstanten Faktor. Es wird daher kaum einfacher:
+    Also ist $log_3^2 4n⁵ ≍ log² n$ nach @regelTeile.
+  + $n² + n log² n ≍ n²$: Aus $log² n ≺ n$ (@regelHierarchie) folgt durch Multiplikation mit $n$, dass $n log² n ≺ n²$ (@regelTeile). Nach @regelGroessterTerm bleibt in der Summe nur $n²$.
+  + Nur die $+1$ im Exponenten entspricht einem konstanten Faktor. Es wird daher kaum einfacher:
     $ 3^(2n² + n + log_3 n + 1) &= 3^(2n²)⋅3^n⋅3^(log_3 n) ⋅ 3\
      &= 3^(2n²)⋅3^n⋅n⋅3 ≍ 3^(2n²)⋅3^n⋅n. $
 ]
@@ -4049,7 +4058,7 @@
 #satzOhneFarbe[Vergleich durch Division][
   Seien $f, g ∈ ℱ$, wobei $g$ schließlich positiv ist, und sei $R ∈ {≺, ≼, ≍, ≽, ≻}$. Dann gilt
   $ f class("relation", R) g ⇔ (frac(f,g, style: "horizontal")) class("relation", R) 1. $
-  #merkregel[*statt $f$ mit $g$ zu vergleichen kann man $f/g$ mit $1$ vergleichen*]
+  #merkregel("Quotiententest")[*statt $f$ mit $g$ zu vergleichen kann man $f/g$ mit $1$ vergleichen*]<regelQuotiententest>
 ]<division>
 
 #satzOhneFarbe[Grenzwertkriterium][
@@ -4068,8 +4077,8 @@
 ]
 
 #loesung[
-  + Es gilt $(n⁵)/(n²) = n³ ≻ 1$ (@hierarchie), also $n⁵ ≻ n²$ nach @division.
-  + Es gilt $(n log² n)/(n^(3/2) log n) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@hierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@division). Also ist $(n log n)/(n^(3/2)) ≺ 1$ und damit $n log n ≺ n^(3/2)$ (wieder @division).
+  + Es gilt $(n⁵)/(n²) = n³ ≻ 1$ (@regelHierarchie), also $n⁵ ≻ n²$ nach @regelQuotiententest.
+  + Es gilt $(n log² n)/(n^(3/2) log n) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@regelHierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@regelQuotiententest). Also ist $(n log n)/(n^(3/2)) ≺ 1$ und damit $n log n ≺ n^(3/2)$ (wieder @regelQuotiententest).
 ]
 
 == Die O-Notation
@@ -4116,11 +4125,11 @@
 #loesung[
   + $2^(3 log n) = (2^(log n))³ = n³$. Also ist $n³ ∈ Θ(2^(3 log n))$.
   + $(log n)³ = log³ n ≺ n^(1/3) = root(3, n)$. Also ist $(log n)³ ∈ o(root(3, n))$.
-  + $2^(n+1) = 2 ⋅ 2^n ≍ 2^n ≺ (2^n)² = 4^n$ (Regel zu höherer Potenz). Also ist $2^(n+1) ∈ o(4^n)$.
-  + Es gilt $n sqrt(n) = n^(3/2) ≺ n²$ also $n² + n sqrt(n) ≍ n²$ (Summenregel). Wegen $log n ≺ n$ gilt $n - log n ≍ n$ (Differenzen) und damit $(n - log n)² ≍ n²$ (Produktregel). Also ist $n² + n sqrt(n) ∈ Θ((n - log n)²)$.
+  + $2^(n+1) = 2 ⋅ 2^n ≍ 2^n$ (@regelKonstanten) und $2^n ≺ (2^n)² = 4^n$ (@regelPotenzvergleich). Also ist $2^(n+1) ∈ o(4^n)$.
+  + Es gilt $n sqrt(n) = n^(3/2) ≺ n²$ also $n² + n sqrt(n) ≍ n²$ (@regelGroessterTerm). Wegen $log n ≺ n$ gilt $n - log n ≍ n$ (ebenfalls @regelGroessterTerm) und damit $(n - log n)² ≍ n²$ (@regelTeile). Also ist $n² + n sqrt(n) ∈ Θ((n - log n)²)$.
   + Erst umformen: $(log n)^(log n) = (2^(log log n))^(log n) = (2^(log n))^(log log n) = n^(log log n)$. Wir dividieren:
     $ (n²)/(n^(log log n)) = n^(2 - log log n) ≤ n^(-1) quad "für" n ≥ 2^8, $
-    denn dann ist $log log n ≥ 3$. Wegen $n^(-1) ≺ 1$ folgt $(n²)/((log n)^(log n)) ≺ 1$. Also folgt $n² ≺ (log n)^(log n)$ (Divisionsregel), und daher $n² ∈ o((log n)^(log n))$.
+    denn dann ist $log log n ≥ 3$. Wegen $n^(-1) ≺ 1$ folgt $(n²)/((log n)^(log n)) ≺ 1$. Also folgt $n² ≺ (log n)^(log n)$ (@regelQuotiententest), und daher $n² ∈ o((log n)^(log n))$.
 ]
 
 #bemerkung(slides: "titel")[Verbotene Schreibweisen][
@@ -4149,8 +4158,8 @@
 #uebung[
   Geben Sie jeweils Funktionen an, sodass gilt:
   + $f(n) ≺ f'(n)$ aber $log(f(n)) ≍ log(f'(n))$
-  + $f ≍ f'$ aber $2^(f(n)) ≺ 2^(f'(n))$
-  + $f ≍ f'$ aber der Grenzwert $lim_(n → ∞) f(n)/(f'(n))$ existiert nicht
+  + $f(n) ≍ f'(n)$ aber $2^(f(n)) ≺ 2^(f'(n))$
+  + $f(n) ≍ f'(n)$ aber der Grenzwert $limits(lim)_(n → ∞) f(n)/(f'(n))$ existiert nicht
 ]
 #loesung[
   Im ersten Fall eignet sich $f(n) = n$ und $f'(n) = n²$. Denn:
@@ -4183,11 +4192,11 @@
   $ 1/i ≤ integral_(i-1)^i 1/x dif x ≤ 1/(i-1), $
   siehe @harmonischBild. Summieren über $i = 2, …, n$ ergibt
   $ H_n - 1 ≤ integral_1^n 1/x dif x = ln n ≤ H_(n-1) ≤ H_n. $
-  Das zeigt die Ungleichungen. Aus $ln n ≤ H_n$ folgt $ln n ≼ H_n$. Aus $H_n ≤ ln n + 1 ≍ ln n$ folgt $H_n ≼ ln n$, dabei verwenden wir die Summenregel aus @rechenregeln mit $1 ≼ ln n$. Schließlich ist $ln n = (log n)/(log e)$, also $ln n ≍ log n$ (@rechenregeln, konstante Faktoren).
+  Das zeigt die Ungleichungen. Aus $ln n ≤ H_n$ folgt $ln n ≼ H_n$. Aus $H_n ≤ ln n + 1 ≍ ln n$ folgt $H_n ≼ ln n$, dabei verwenden wir die @regelGroessterTerm mit $1 ≼ ln n$. Schließlich ist $ln n = (log n)/(log e)$, also $ln n ≍ log n$ (@regelKonstanten).
 ]
 
 #beispiel[
-  Es gilt $H_n ≍ log n ≺ log² n$ (@potenzregel). Setzt man $n²$ in die Ungleichungen aus @harmonisch ein, so folgt $H_(n²) ≍ ln(n²) = 2 ln n ≍ log n$.
+  Es gilt $H_n ≍ log n ≺ log² n$ (@regelPotenzvergleich). Setzt man $n²$ in die Ungleichungen aus @harmonisch ein, so folgt $H_(n²) ≍ ln(n²) = 2 ln n ≍ log n$.
 ]
 
 #abbildung(caption: [Die Fläche unter $1/x$ zwischen $i-1$ und $i$ ist mindestens so groß wie die des roten Rechtecks der Höhe $1/i$ und höchstens so groß wie die des blauen Rechtecks der Höhe $1/(i-1)$.])[
@@ -4228,7 +4237,7 @@
 ]
 
 #begründung[
-  Wir verwenden jeweils @division.
+  Wir verwenden jeweils @regelQuotiententest.
   + Für $n ≥ 2 ⋅ 4^(c+1)$ gilt $n/2 ≥ 4^(c+1)$, also $n! ≥ (n/2)^(n/2) ≥ 4^((c+1) n/2) = 2^((c+1) n)$. Damit ist $2^(c n)/n! ≤ 2^(-n) ≺ 1$. Weiter ist $n!/n^n ≤ e sqrt(n) ⋅ e^(-n) ≍ sqrt(n)/e^n ≺ 1$.
   + Es gilt $n!/(n/4)^n ≥ sqrt(2π n) (4/e)^n ≥ (4/e)^n ≻ 1$ wegen $4/e > 1$. Und es gilt $n!/(n/2)^n ≤ e sqrt(n) (2/e)^n ≍ sqrt(n)/(e/2)^n ≺ 1$ wegen $e/2 > 1$.
 ]
