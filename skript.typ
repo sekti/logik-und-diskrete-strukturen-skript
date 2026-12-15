@@ -4105,7 +4105,7 @@
 ]<oNotation>
 
 #uebung[
-  Wie verhalten sich die folgenden Funktionen in O-Notation zueinander?
+  Wie verhalten sich die folgenden Funktionen zueinander? Verwenden Sie jeweils $o$, $Θ$ oder $ω$.
   + $n³$ und $2^(3 log n)$
   + $(log n)³$ und $root(3, n)$
   + $2^(n+1)$ und $4^n$
@@ -4114,13 +4114,13 @@
 ]
 
 #loesung[
-  + Es gilt $2^(3 log n) = (2^(log n))³ = n³$. Also ist $n³ ∈ Θ(2^(3 log n))$.
-  + Nach @hierarchie gilt $log³ n ≺ n^(1/3) = root(3, n)$. Also ist $(log n)³ ∈ o(root(3, n))$.
-  + Es gilt $2^(n+1) = 2 ⋅ 2^n ≍ 2^n$ (@rechenregeln) und $2^n ≺ (2^n)² = 4^n$ (@potenzregel mit $f(n) = 2^n$). Also ist $2^(n+1) ∈ o(4^n)$.
-  + Wegen $n sqrt(n) = n^(3/2) ≺ n²$ gilt $n² + n sqrt(n) ≍ n²$ (Summen). Wegen $log n ≺ n$ gilt $n - log n ≍ n$ (Differenzen) und damit $(n - log n)² ≍ n²$ (Produkte, @rechenregeln). Also ist $n² + n sqrt(n) ∈ Θ((n - log n)²)$.
+  + $2^(3 log n) = (2^(log n))³ = n³$. Also ist $n³ ∈ Θ(2^(3 log n))$.
+  + $(log n)³ = log³ n ≺ n^(1/3) = root(3, n)$. Also ist $(log n)³ ∈ o(root(3, n))$.
+  + $2^(n+1) = 2 ⋅ 2^n ≍ 2^n ≺ (2^n)² = 4^n$ (Regel zu höherer Potenz). Also ist $2^(n+1) ∈ o(4^n)$.
+  + Es gilt $n sqrt(n) = n^(3/2) ≺ n²$ also $n² + n sqrt(n) ≍ n²$ (Summenregel). Wegen $log n ≺ n$ gilt $n - log n ≍ n$ (Differenzen) und damit $(n - log n)² ≍ n²$ (Produktregel). Also ist $n² + n sqrt(n) ∈ Θ((n - log n)²)$.
   + Erst umformen: $(log n)^(log n) = (2^(log log n))^(log n) = (2^(log n))^(log log n) = n^(log log n)$. Wir dividieren:
     $ (n²)/(n^(log log n)) = n^(2 - log log n) ≤ n^(-1) quad "für" n ≥ 2^8, $
-    denn dann ist $log log n ≥ 3$. Wegen $n^(-1) ≺ 1$ folgt $(n²)/((log n)^(log n)) ≺ 1$ (@vergleichEinfach, @gemischteTransitivitaet). Nach @division gilt also $n² ≺ (log n)^(log n)$, d.h. $n² ∈ o((log n)^(log n))$.
+    denn dann ist $log log n ≥ 3$. Wegen $n^(-1) ≺ 1$ folgt $(n²)/((log n)^(log n)) ≺ 1$. Also folgt $n² ≺ (log n)^(log n)$ (Divisionsregel), und daher $n² ∈ o((log n)^(log n))$.
 ]
 
 #bemerkung(slides: "titel")[Verbotene Schreibweisen][
