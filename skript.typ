@@ -3710,8 +3710,6 @@
   Das ist dieselbe Rekursion wie für die Catalanzahlen. Weil auch der Startwert $D_0 = 1$ gleich ist (der leere Pfad ist ein Dyck-Pfad), folgt die Behauptung wie im Beweis von @binaerbaeumeCatalan.
 ]
 
-#stand[nach Mittwoch 9.12.2026]
-
 === Klammerausdrücke (im WS26/27 nicht behandelt)
 
 #notation[
@@ -3941,7 +3939,6 @@
   $ f ≼ g ∧ g ≺ h ⇒ f ≺ h quad "sowie" quad f ≺ g ∧ g ≼ h ⇒ f ≺ h. $
 ]<gemischteTransitivitaet>
 
-
 == Die wichtigsten Abschätzungsregeln
 
 #skript[
@@ -4002,7 +3999,7 @@
   + $sqrt(n) = n^(1/2) ≺ n²$ nach @regelPotenzvergleich.
   + $1/(n²) = n^(-2) ≺ n^(-1) = 1/n$ nach @regelPotenzvergleich. Die Exponenten dürfen negativ sein.
   + Es gilt $2^(5 log n) = (2^(log n))⁵ = n⁵ ≺ n⁶$.
-  + $log² n ≺ n$ nach @regelHierarchie.
+  + $log^2 n ≺ n$ nach @regelHierarchie.
   + Es gilt $"1,01"^n = 2^(n log "1,01")$ mit $log "1,01" > 0$, also $n^100 ≺ "1,01"^n$ nach @regelHierarchie.
   + Weil $log_2 3 ≈ 1.58 > 1$ ist, folgt mit @regelPotenzvergleich:
     $ 2^n = (2^n)^1 ≺ (2^n)^(log 3) = 2^(n log 3) = 3^n. $
@@ -4035,7 +4032,7 @@
   + $binom(n,3)$
   + $binom(n,3)^10$
   + $log^2_3 4n⁵$
-  + $n² + n log² n$
+  + $n² + n log^2 n$
   + $3^(2n²+n+log_3 n + 1)$
 ]
 
@@ -4047,8 +4044,8 @@
   + $binom(n, 3)^10 ≍ (n³)^10 = n^30$, denn die zehnte Potenz ist ein Produkt aus zehn Faktoren, die man einzeln durch $n³$ ersetzen darf (@regelTeile).
   + Es gilt $log_3^2 4n⁵ = (log_3(4n⁵))²$ und
     $ log_3(4n⁵) = (log(4n⁵))/(log 3) = (2 + 5 log n)/(log 3) ≍ log n. $
-    Also ist $log_3^2 4n⁵ ≍ log² n$ nach @regelTeile.
-  + $n² + n log² n ≍ n²$: Aus $log² n ≺ n$ (@regelHierarchie) folgt durch Multiplikation mit $n$, dass $n log² n ≺ n²$ (@regelTeile). Nach @regelGroessterTerm bleibt in der Summe nur $n²$.
+    Also ist $log_3^2 4n⁵ ≍ log^2 n$ nach @regelTeile.
+  + $n² + n log^2 n ≍ n²$: Aus $log^2 n ≺ n$ (@regelHierarchie) folgt durch Multiplikation mit $n$, dass $n log^2 n ≺ n²$ (@regelTeile). Nach @regelGroessterTerm bleibt in der Summe nur $n²$.
   + Nur die $+1$ im Exponenten entspricht einem konstanten Faktor. Es wird daher kaum einfacher:
     $ 3^(2n² + n + log_3 n + 1) &= 3^(2n²)⋅3^n⋅3^(log_3 n) ⋅ 3\
      &= 3^(2n²)⋅3^n⋅n⋅3 ≍ 3^(2n²)⋅3^n⋅n. $
@@ -4072,12 +4069,12 @@
 #uebung[
   Vergleichen Sie durch Division:
   + $f(n) = n⁵$ und $g(n) = n²$
-  + $f(n) = n log² n$ und $g(n) = n^(3/2) log n$
+  + $f(n) = n log^2 n$ und $g(n) = n^(3/2) log n$
 ]
 
 #loesung[
-  + Es gilt $(n⁵)/(n²) = n³ ≻ 1$ (@regelHierarchie), also $n⁵ ≻ n²$ nach @regelQuotiententest.
-  + Es gilt $(n log² n)/(n^(3/2) log n) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@regelHierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@regelQuotiententest). Also ist $(n log² n)/(n^(3/2) log n) ≺ 1$ und damit $n log² n ≺ n^(3/2) log n$ (wieder @regelQuotiententest).
+  + Es gilt $(n⁵)/(n^2) = n³ ≻ 1$ (@regelHierarchie), also $n⁵ ≻ n²$ nach @regelQuotiententest.
+  + Es gilt $(n log^2 n)/(n^(3/2) log n) = (log n)/sqrt(n)$. Wegen $log n ≺ sqrt(n)$ (@regelHierarchie) gilt $(log n)/sqrt(n) ≺ 1$ (@regelQuotiententest). Also ist $(n log^2 n)/(n^(3/2) log n) ≺ 1$ und damit $n log^2 n ≺ n^(3/2) log n$ (wieder @regelQuotiententest).
 ]
 
 == Die O-Notation
@@ -4112,15 +4109,17 @@
   Man schreibt also $3n² - 5n ∈ Θ(n²)$ statt $3n² - 5n ≍ n²$.
 ]<oNotation>
 
+#stand[nach Mittwoch 9.12.2026]
+
 #uebung[
   Wie verhalten sich die folgenden Funktionen zueinander? Verwenden Sie jeweils $o$, $Θ$ oder $ω$.
-  + $log³ n$ und $n^(1/3)$
+  + $log^3 n$ und $n^(1/3)$
   + $n² + n sqrt(n)$ und $(n - log n)²$
   + $n²$ und $(log n)^(log n)$
 ]
 
 #loesung[
-  + $log³ n ≺ n^(1/3)$. Also ist $log³ n ∈ o(root(3, n))$ bzw. $root(3,n) ∈ ω(log³ n)$.
+  + $log^3 n ≺ n^(1/3)$. Also ist $log^3 n ∈ o(root(3, n))$ bzw. $root(3,n) ∈ ω(log^3 n)$.
   + Es gilt $n sqrt(n) = n^(3/2) ≺ n²$ also $n² + n sqrt(n) ≍ n²$ (@regelGroessterTerm). Wegen $log n ≺ n$ gilt $n - log n ≍ n$ (ebenfalls @regelGroessterTerm) und damit $(n - log n)² ≍ n²$ (@regelTeile). Also ist $n² + n sqrt(n) ∈ Θ((n - log n)²)$.
   + Erst umformen: $(log n)^(log n) = (2^(log log n))^(log n) = (2^(log n))^(log log n) = n^(log log n)$. Wir dividieren:
     $ (n²)/(n^(log log n)) = n^(2 - log log n) ≤ n^(-1) quad "für" n ≥ 2^8, $
@@ -4231,19 +4230,18 @@
   - assoziativ
   - kommutativ
   - idempotent
-  - distributiv
 - Def: neutrales Element
 - Def: inverses Element
+  - Eindeutigkeit, linksneutral und rechtsneutral, Linkseins und Rechtseins.
 - Beispiele: Tabelle mit Operationen und ✓ oder ✗
   - eventuell Mengen mit ∪
   - (andere Beispiele, die auch später kommen)
+- Def: Distributivität zweier Operationen
 
-== Monoide und Gruppen
+== Übersicht Algebraische Strukturen
 
-- Def Strukturen als Tabelle
-  - Halbgruppe
-  - Monoid (sächlich)
-  - Gruppe
+- Tabellarische Übersicht über
+  - Magma, Halbgruppe, Monoid (sächlich), Gruppe, abelsche Gruppe, Ring (mit 1), Körper
 - Beispiele, etwa:
   - ∪ auf Mengen
   - max / min auf ℕ
@@ -4254,12 +4252,11 @@
   - Zahlen Modulo n
   - Freies Monoid (Stringkonkatenation)
   - irgendwas mit Symmetrien, z.B. das Tetraeder, S₄
-- Satz: Eindeutigkeit neutrales Element
-- Satz: Eindeutigkeit inverses Element
 
 == Untergruppen und Nebenklassen
 
 - [siehe Manfreds Notizen, Nr.17]
+- nicht kommutative Fälle weglassen?
 - Unterstrukturen (Notation "≤" einführen?)
   - Übung: Positiv- und Negativbeispiele unterscheiden.
 - Erzeugnis
@@ -4275,13 +4272,9 @@
 == Ringe und Körper
 
 - [siehe Manfreds Notizen]
-- Definitionen als Tabelle?
-  - Ring
-  - Körper
 - Beispiele
   - Ring: Ganze Zahlen mit ⋅ und + (nicht ℕ)
   - ℤ/nℤ ist Ring.
-  - Nullring?
   - Körper: ℚ, ℝ
   - Körper: $ℤ/2ℤ$, also ${0,1}$ mit $1 + 1 = 0$
   - Bemerkung: Polynomringe nur erwähnen, nicht ausführen.
@@ -4300,10 +4293,9 @@
 
 - Teilbarkeit, Rest, Kongruenz modulo n
 - Wohldefiniertheit der Addition und Multiplikation.
-  - Als Technik? Definition einer Funktion auf Äquivalenzklassen durch Definition auf Repräsentanten.
+  - Zeigen, dass das fehlgehen kann: Definition [a] ↦ cases(rot & a gerade, …) für Äquivalenzklassen modulo 7.
 - Euklidischer Algorithmus
   - Satz: Korrektheit
-  - Satz: Laufzeit (hier brauchen wir die O-Notation)
 - Lemma von Bezout, Erweiterter Euklidischer Algorithmus
 - Satz: $(ℤ/n ℤ)^*= {k + n ℤ | "ggT"(k,n) = 1}$
   - Korollar: $ℤ/(p ℤ)$ ist Körper genau dann, wenn $p$ prim ist.
