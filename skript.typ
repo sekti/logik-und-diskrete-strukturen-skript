@@ -4219,6 +4219,8 @@
 
 - Naive Sichtweise: Man rechnet halt aber wenn man aus dem Zahlenbereich herausfällt dann kommt man von der anderen Seite wieder rein.
 - Uhr-Visualisierung
+  - Division mit Rest: a mod b := a - b⋅⌊a/b⌋ (für positive a,b)
+  - Vorsicht: Der Modulo Operator ist für negative Zahlen nicht einheitlich definiert.
 - Anwendungen:
   - Zeitangaben: Welcher Wochentag ist heute?
   - Integer Datentypen modulo 2^32
@@ -4226,8 +4228,7 @@
     - Man will rechnen und braucht gewisse algebraische Eigenschaften
     - Die Rechnung braucht nicht oder soll sogar nicht einfach und intuitiv sein
 - Rechnen mit Äquivalenzklassen
-  - Bedeutung der Notation 3 + 7⋅ℤ = 3 + {…,-14,-7,0,7,14} = {…,-11,-4,3,10,17,…}
-  - Äquivalenzrelation: x ≡ y ⇔ x + nℤ = y + nℤ.
+  - Äquivalenzrelation: x ≡ y ⇔ (x - y) | n.
   - Äquivalenzklassen: [x] = x + nℤ. Davon gibt es genau n Stück.
   - Definition von Addition und Multiplikation auf den Klassen:
     - [x] + [y] := [x+y]
@@ -4236,12 +4237,10 @@
   - Hier stellt sich die Frage der Wohldefiniertheit. Kann das Ergebnis von der Wahl des Repräsentanten abhängen?
     - f([x]) := 1 wenn x gerade und 0 sonst ist _nicht_ wohldefiniert.
   - Beweis, dass + und ⋅ wohldefiniert ist.
-    - [x+y] = (x+y)+nℤ = x + (y + nℤ) = x + y' + nℤ = y' + (x+nℤ) = y' + x' + nℤ = [x'+y']
-    - analog für ⋅
+    - x+y ≡ (x+y)+(x'-x)+(y'-y) = x'+y'
+    - ähnlich für ⋅
   - Intuitive Konsequenz: Man kann zu einem beliebigem Zeitpunkt auf dem Weg Modulorechnen oder auch nicht, oder beliebig Zwischenergebnisse durch äquivalente ersetzen.
     - 19⋅27⋅10+8 + 7⋅ℤ = 5⋅(-1)⋅3 + 7⋅ℤ = (-2)⋅(-1)⋅3 + 7⋅ℤ = 6 + 7⋅ℤ
-  - Anstatt immer [x] oder x + nℤ zu schreiben, schreiben wir manchmal Gleichungen wie:
-    linke Seite ≡ rechte Seite (mod n)
 
 == Kongruenzgleichungen
 
@@ -4258,8 +4257,9 @@
   Claude: Ist das eine gängige und schöne Formulierung? Gibt es andere Dinge, über die man an dieser Stelle sprechen kann, die relevanter sind als solche Kongruenzen?
 - Definition
   • Erinnerung: x | a ⇔ ∃y ∈ ℤ: xy = a.
+  TODO: ggT(0,0) := 0 definieren und Bemerkung dazu. Spätere Inhalte anpassen.
   • ggT(a,b) := max { x ∈ ℕ | x divides a ∧ x divides b} für a,b ∈ ℤ, (a,b) ≠ (0,0).
-- Beispiel: ggT(6,10) = 2, ggT(18,27) = 9, ggT(10,0) = 10, ggT(0,0) = undef
+- Beispiel: ggT(6,10) = 2, ggT(-18,27) = 9, ggT(10,0) = 10, ggT(0,0) = undef
 - Bemerkung: Wohldefiniertheit. Das Maximum einer unendlichen Menge von Zahlen kann undefiniert sein, z.B. hat ℕ kein Maximum. Da aber die $0$ die einzige Zahl mit unendlich vielen Teilern ist (jede Zahl teilt 0), und wir (a,b) ≠ (0,0) gefordert haben, existiert der ggT immer.
 - Beobachtung:
   • ggT(a,b) = ggT(-a,b) // denn a und -a haben die selben Teiler
@@ -4312,7 +4312,7 @@
     - Bemerkung: Floatingpoint-Addition ist nicht assoziativ — ein Beispiel dafür, dass Rechenregeln nicht selbstverständlich sind.
 - Laufendes Beispiel: Zahlen modulo n ∈ ℕ.
 
-== Operationen
+== Übersicht Algebraische Strukturen
 
 - Def: Verknüpfung / Operation und Schreibweise
 - Def Eigenschaften von Operationen
@@ -4320,13 +4320,7 @@
   - kommutativ
 - Def: neutrales Element
 - Def: inverses Element
-- Beispiele: Tabelle mit Operationen und ✓ oder ✗
-  - eventuell Mengen mit ∪
-  - (andere Beispiele, die auch später kommen)
 - Def: Distributivität zweier Operationen
-
-== Übersicht Algebraische Strukturen
-
 - Tabellarische Übersicht über
   - Magma, Halbgruppe, Monoid (sächlich), Gruppe, abelsche Gruppe, Ring (mit 1), Körper
 - Beispiele, etwa:
@@ -4339,9 +4333,11 @@
   - Zahlen Modulo n
   - Freies Monoid (Stringkonkatenation)
   - irgendwas mit Symmetrien, z.B. das Tetraeder, S₄
+  - Rotationen im Dreidimensionalen Raum.
+  - Operationen auf Rubick's Cube.
 - Eindeutigkeit neutrales Element, linksneutral und rechtsneutral
 - Eindeutigkeit inverses
-
+- Multiplikative und additive Schreibweise. Schreibweise $a^k$ für $k ∈ ℤ$.
 
 == Untergruppen und Nebenklassen
 
@@ -4349,36 +4345,41 @@
 - Normalteiler weglassen.
 - Unterstrukturen (Notation "≤" einführen?)
   - Übung: Positiv- und Negativbeispiele unterscheiden.
-- Erzeugnis
-  - Bemerkung: Wenn X ⊆ S dann ist X Untergruppe wenn $<X> = X$
-- Nebenklasse und Modulo
-  - Hauptbeispiel: $a + n ℤ$ ergibt die Modulorechnung!
-  - Nichtabelsches Beispiel: $S_3$ (Symmetrien des Dreiecks) mit einer Untergruppe der Ordnung 2
-  - Ordnung und Orbit
+  - Bedeutung der Notation a + b⋅M für Mengen
+  - Beispiel nℤ ≤ ℤ
+  - $<a> := {a^z | z ∈ ℤ}$ ist die von a erzeugte zyklische Untergruppe. Sie hat Größe ord(a) := min {z ∈ ℕ⁺ | a^z = 1}
+- Definition Nebenklassen und Quotientengruppe für abelsche Gruppen.
+  - Nebenklassen: a + U
+  - 3 + 7⋅ℤ = 3 + {…,-14,-7,0,7,14} = {…,-11,-4,3,10,17,…}
+  - Hauptbeispiel: $ℤ_n = ℤ/nℤ$ ergibt die Modulorechnung!
+- Bemerkung: Sowas gibt es auch in nicht-abelsch.
 - Satz von Lagrange
   - $a^n = 1 ⇔ "ord"(a) | n$
   - $a^(|G|) = 1$
-- Satz (Kleiner Satz von Fermat). Für Primzahl p und a ∈ ℤ gilt a^p ≡ a mod p
-
-  - Beweis mit dem Satz von Lagrange: „Element hoch Gruppenordnung ist 1“.
-
+- Direktes Produkt von Gruppen
 
 == Ringe und Körper
 
 - [siehe Manfreds Notizen]
 - Beispiele
+  - Definition Nullteiler.
   - Ring: (ℤ,+,⋅) (nicht ℕ)
   - ℤ/nℤ ist Ring.
   - Körper: ℚ, ℝ, ℂ
   - Körper: $ℤ/2ℤ$, also ${0,1}$ mit $1 + 1 = 0$
-  - Bemerkung: Polynomringe nur erwähnen, nicht ausführen.
-- Satz: $(ℤ/n ℤ)^*= {k + n ℤ | "ggT"(k,n) = 1}$ ist Gruppe
+  - Matrizenring.
+  - Polynomring
+- Definition Einheitengruppe $R^*$.
+  - Beispiel: $ℤ^* = ({-1,1},⋅)$.
+- Satz: $(ℤ/n ℤ)^*= {k + n ℤ | "ggT"(k,n) = 1}$
   - Korollar: $ℤ/(p ℤ)$ ist Körper genau dann, wenn $p$ prim ist.
   - Bemerkung: Inverse modulo $n$ berechnet man mit dem erweiterten Euklidischen Algorithmus.
+- Satz (Kleiner Satz von Fermat). Für Primzahl p und a ∈ ℤ gilt a^p ≡ a mod p
+  - Beweis mit dem Satz von Lagrange: „Element hoch Gruppenordnung ist 1“.
 
 == Morphismen
 - Bemerkung: Den Graphisomorphismus kennen wir schon. Auch dort ist ein Isomorphismus eine Bijektion, welche die Struktur erhält.
-- Homomorphismen, Epimorphismen, Isomorphismen
+- Homomorphismen, Isomorphismen
     - n ↦ 2n ist Monoid Homomorphismus auf ℕ
     - z ↦ -z auf ℤ ist Gruppenhomomorphismus, aber kein Ringhomomorphismus
     - ℤ → ℤₙ ist Ringhomomorphismus
