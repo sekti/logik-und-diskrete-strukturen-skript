@@ -4219,7 +4219,7 @@
 
 - Naive Sichtweise: Man rechnet halt aber wenn man aus dem Zahlenbereich herausfällt dann kommt man von der anderen Seite wieder rein.
 - Uhr-Visualisierung
-  - Division mit Rest: a mod b := a - b⋅⌊a/b⌋ (für positive a,b)
+  - Division mit Rest: a mod b := a - b⋅⌊a/b⌋ (für a ∈ ℤ, b ∈ ℕ⁺; Ergebnis liegt in {0,…,b-1})
   - Vorsicht: Der Modulo Operator ist für negative Zahlen nicht einheitlich definiert.
 - Anwendungen:
   - Zeitangaben: Welcher Wochentag ist heute?
@@ -4228,19 +4228,24 @@
     - Man will rechnen und braucht gewisse algebraische Eigenschaften
     - Die Rechnung braucht nicht oder soll sogar nicht einfach und intuitiv sein
 - Rechnen mit Äquivalenzklassen
-  - Äquivalenzrelation: x ≡ y ⇔ (x - y) | n.
-  - Äquivalenzklassen: [x] = x + nℤ. Davon gibt es genau n Stück.
+  - Teilbarkeit auf ℤ: a | b :⇔ ∃k ∈ ℤ: a⋅k = b (Kapitel 5 hatte das nur auf ℕ).
+  - Definition: Für n ∈ ℕ⁺ und x,y ∈ ℤ sei x ≡ y (mod n) :⇔ n | x - y („x kongruent y modulo n“).
+  - Das ist eine Äquivalenzrelation: n | 0; aus n | x-y folgt n | y-x; aus n | x-y und n | y-z folgt n | (x-y)+(y-z) = x-z.
+  - Äquivalenzklassen: [x] = {…, x-2n, x-n, x, x+n, x+2n, …}. Davon gibt es genau n Stück, nämlich [0], [1], …, [n-1].
+    - Jedes x liegt in [x mod n], denn x - (x mod n) = n⋅⌊x/n⌋.
+    - Für verschiedene r,r' ∈ {0,…,n-1} gilt 0 < |r-r'| < n, also n ∤ r-r'.
+  - Die Menge der Klassen ist quot(ℤ, ≡) wie in Kapitel 5. Die Schreibweise ℤ/nℤ kommt erst bei den Quotientengruppen.
   - Definition von Addition und Multiplikation auf den Klassen:
     - [x] + [y] := [x+y]
     - [x] ⋅ [y] := [x⋅y]
   - Aufgewickelte Spiraluhr und Vorstellung: Man verrechnet zwei Strahlen indem man je einen Repräsentanten beliebig herausnimmt und mit diesem rechnet. Das Ergebnis ist der Strahl bei dem man dann landet.
   - Hier stellt sich die Frage der Wohldefiniertheit. Kann das Ergebnis von der Wahl des Repräsentanten abhängen?
     - f([x]) := 1 wenn x gerade und 0 sonst ist _nicht_ wohldefiniert.
-  - Beweis, dass + und ⋅ wohldefiniert ist.
-    - x+y ≡ (x+y)+(x'-x)+(y'-y) = x'+y'
-    - ähnlich für ⋅
+  - Beweis, dass + und ⋅ wohldefiniert sind. Seien x ≡ x' und y ≡ y' (mod n).
+    - (x'+y') - (x+y) = (x'-x) + (y'-y) ist Summe zweier Vielfacher von n.
+    - x'y' - xy = x'(y'-y) + (x'-x)y ist ebenfalls ein Vielfaches von n.
   - Intuitive Konsequenz: Man kann zu einem beliebigem Zeitpunkt auf dem Weg Modulorechnen oder auch nicht, oder beliebig Zwischenergebnisse durch äquivalente ersetzen.
-    - 19⋅27⋅10+8 + 7⋅ℤ = 5⋅(-1)⋅3 + 7⋅ℤ = (-2)⋅(-1)⋅3 + 7⋅ℤ = 6 + 7⋅ℤ
+    - 19⋅27⋅10+8 ≡ 5⋅(-1)⋅3+1 = -14 ≡ 0 (mod 7). Probe: 19⋅27⋅10+8 = 5138 = 7⋅734.
 
 == Kongruenzgleichungen
 
@@ -4252,51 +4257,53 @@
     - Auf den ganzen Zahlen gibt es keine Lösung (weil x ∉ ℤ)
     - Modulo 14 gibt es keine Lösung. Mit 4x kriegt man nur {0,2,4,6,8,10,12} hin, man bräuchte aber 7.
     - Modulo 15 gibt es eine Lösung x = 13
-    - Frage: Wann gibt es Lösung? Wie findet man sie?
-- Satz (einfacheKongruenz): Sei, n ∈ ℕ⁺ und a,b ∈ ℤ. Die Gleichung a⋅x ≡ b (mod n) hat eine Lösung x ∈ ℤ genau dann, wenn ggT(a,n) | b.
-  Claude: Ist das eine gängige und schöne Formulierung? Gibt es andere Dinge, über die man an dieser Stelle sprechen kann, die relevanter sind als solche Kongruenzen?
+      - Systematisch: 4⋅4 = 16 ≡ 1 (mod 15). Multiplizieren von 4x ≡ 7 mit 4 ergibt x ≡ 28 ≡ 13.
+    - Frage: Wann gibt es zu a eine Zahl s mit a⋅s ≡ 1 (mod n)? Wie findet man sie?
+- Satz (einfacheKongruenz): Sei n ∈ ℕ⁺ und a ∈ ℤ. Es gibt genau dann ein s ∈ ℤ mit a⋅s ≡ 1 (mod n), wenn ggT(a,n) = 1.
+  - Dann löst x := s⋅b die Gleichung a⋅x ≡ b (mod n) für jedes b ∈ ℤ.
+  - Das Wort „Inverses“ vermeiden wir hier noch. In Kapitel 10 heißt das: [a] ist eine Einheit.
+  - Bemerkung oder Übung: Allgemein ist a⋅x ≡ b (mod n) genau dann lösbar, wenn ggT(a,n) | b.
 - Definition
-  • Erinnerung: x | a ⇔ ∃y ∈ ℤ: xy = a.
-  TODO: ggT(0,0) := 0 definieren und Bemerkung dazu. Spätere Inhalte anpassen.
-  • ggT(a,b) := max { x ∈ ℕ | x divides a ∧ x divides b} für a,b ∈ ℤ, (a,b) ≠ (0,0).
-- Beispiel: ggT(6,10) = 2, ggT(-18,27) = 9, ggT(10,0) = 10, ggT(0,0) = undef
-- Bemerkung: Wohldefiniertheit. Das Maximum einer unendlichen Menge von Zahlen kann undefiniert sein, z.B. hat ℕ kein Maximum. Da aber die $0$ die einzige Zahl mit unendlich vielen Teilern ist (jede Zahl teilt 0), und wir (a,b) ≠ (0,0) gefordert haben, existiert der ggT immer.
+  • ggT(a,b) := max { x ∈ ℕ | x divides a ∧ x divides b} für a,b ∈ ℤ, (a,b) ≠ (0,0), sowie ggT(0,0) := 0.
+- Beispiel: ggT(6,10) = 2, ggT(-18,27) = 9, ggT(10,0) = 10, ggT(0,0) = 0
+- Bemerkung: Wohldefiniertheit. Die Menge der gemeinsamen Teiler ist nicht leer, denn 1 teilt alles. Das Maximum einer unendlichen Menge von Zahlen kann undefiniert sein, z.B. hat ℕ kein Maximum. Da aber die $0$ die einzige Zahl mit unendlich vielen Teilern ist (jede Zahl teilt 0), ist die Menge für (a,b) ≠ (0,0) endlich.
+- Bemerkung zu ggT(0,0) := 0: Jede Zahl teilt 0, in der Teilbarkeitsordnung ist 0 also das größte Element (Hasse-Diagramm in Kapitel 5). Die Konvention erspart Fallunterscheidungen beim Euklidischen Algorithmus und bei Bézout.
 - Beobachtung:
-  • ggT(a,b) = ggT(-a,b) // denn a und -a haben die selben Teiler
-  • ggT(a,b) = ggT(b,a)  // symmetrie der Definition von ggT
-  • ggT(a,b) = ggT(a-b,b) // beide Richtungen prüfen
-- Algorithmus (Euklidischer Algorithmus).
-  Eine rekursive Vorschrift zur Berechnung des ggT lautet
-  undefiniert falls (a,b) = (0,0)
-  ggT(|a|,|b|) falls a < 0 ∨ b < 0
-  ggT(b,a) falls a < b
-  a falls b = 0
-  ggT(a-b,b) sonst
-- Bereinigter Euklidischer Algorithmus. Es sei a,b ∈ ℕ mit a > b. Dann funktioniert folgende Variante des Euklidischen Algorithmus, wobei a mod b den Rest bezeichnet den a modulo b lässt.
-  ggT(a,b) = 
+  • ggT(a,b) = ggT(|a|,|b|) // a und -a haben dieselben Teiler. Es genügt also, a,b ∈ ℕ zu betrachten.
+  • ggT(a,b) = ggT(b,a)  // Symmetrie der Definition
+  • ggT(a,b) = ggT(a - k⋅b, b) für alle k ∈ ℤ // Die gemeinsamen Teiler sind dieselben: beide Richtungen prüfen.
+  • Insbesondere ggT(a,b) = ggT(a mod b, b) für b > 0.
+- Algorithmus (Euklidischer Algorithmus). Für a,b ∈ ℕ gilt
+  ggT(a,b) =
     a falls b = 0
-    ggT(b,a mod b) sonst
-- Begründung...
-- Satz (Lemma von Bezout): Sei a,b ∈ ℤ und g := ggT(a,b). Dann gibt es s,t ∈ ℤ mit sa+tb = g.
-  Wir führen den Euklidischen Algorithmus durch. Für alle Werte die dabei als Argumente von rekursiven Aufrufen auftauchen, führen wir mit wie sie sich als vielfache von a und b darstellen lassen.
-  Seien a_i, b_i die Werte bei einem aufruf dann
-    entweder fertig
-    oder $a_(i+1) = b_i$ und $b_(i+1) = a_i mod b_i = a_i - k_i⋅b_i$ für $k_i := ⌊a_i / b_i⌋$
-    dann ... [werte von $s_(i+1)$ und $t_(i+1)$ aus $s_i$ und $t_i$ herleiten.]
+    ggT(b, a mod b) sonst
+  - Terminierung: Das zweite Argument wird in jedem Schritt echt kleiner, denn a mod b < b.
+  - Korrektheit: Für b = 0 gilt ggT(a,0) = a (dank Konvention auch für a = 0). Für b > 0 folgt sie aus den Beobachtungen.
+  - Ist a < b, so vertauscht der erste Schritt die Argumente. Eine Fallunterscheidung dafür ist nicht nötig.
+  - Beispiel: ggT(11,7) = ggT(7,4) = ggT(4,3) = ggT(3,1) = ggT(1,0) = 1.
+- Satz (Lemma von Bézout): Seien a,b ∈ ℤ und g := ggT(a,b). Dann gibt es s,t ∈ ℤ mit s⋅a + t⋅b = g.
+  - Beweis für a,b ∈ ℕ per starker Induktion über b, entlang des Euklidischen Algorithmus:
+    - b = 0: g = a = 1⋅a + 0⋅b.
+    - b > 0: Sei q := ⌊a/b⌋, also a mod b = a - q⋅b. Nach IV gibt es s',t' mit s'⋅b + t'⋅(a mod b) = ggT(b, a mod b) = g. Einsetzen: g = s'⋅b + t'⋅(a - q⋅b) = t'⋅a + (s' - q⋅t')⋅b.
+  - Für negative a oder b dreht man das Vorzeichen von s bzw. t um.
+  - Erweiterter Euklidischer Algorithmus: Der Beweis ist ein rekursiver Algorithmus, der (s,t,g) berechnet. Ein Rechenschema (Tabelle) für Übung und Klausur festlegen.
+  - Beispiel: 1 = 2⋅11 - 3⋅7.
 - Beweis von einfacheKongruenz
-  - Beweis
-    (⇒)
-      Gibt es eine solche Lösung, so gibt es x,y ∈ ℤ sodass
-      a⋅x = b + y⋅n ⇔ a⋅x - y⋅n = b
-      ggT(a,n) teilt die Linke Seite, also muss ggT(a,n) auch die rechte Seite teilen.
-    (⇐)
-      Sei g = ggT(a,n) und z ∈ ℤ mit b = g⋅z
-      Nach Bezout gibt es ein s,t ∈ ℤ mit a⋅s+t⋅n ≡ g. Wir setzen x := s⋅z:
-      a⋅x = a⋅s⋅z ≡ g⋅z = b
+  (⇒) Gilt a⋅s ≡ 1 (mod n), so gibt es y ∈ ℤ mit a⋅s - 1 = y⋅n, also a⋅s - y⋅n = 1. g := ggT(a,n) teilt die linke Seite, also g | 1 und damit g = 1.
+  (⇐) Nach Bézout gibt es s,t ∈ ℤ mit a⋅s + t⋅n = 1. Also a⋅s - 1 = -t⋅n, d.h. a⋅s ≡ 1 (mod n).
+  - Beispiel: Aus 1 = 2⋅11 - 3⋅7 folgt 7⋅(-3) ≡ 1 (mod 11), also s = -3 ≡ 8.
 
 === Chinesischer Restsatz
 
-- Satz (Chinesischer Restsatz): Sind $n₁,…,n_k$ paarweise teilerfremd und … 
+- Beispiel (Sunzi): Gesucht x mit x ≡ 2 (mod 3), x ≡ 3 (mod 5), x ≡ 2 (mod 7).
+- Definition: $a,b$ heißen teilerfremd, wenn $"ggT"(a,b) = 1$. $n_1,…,n_k$ heißen paarweise teilerfremd, wenn $"ggT"(n_i,n_j) = 1$ für alle $i ≠ j$.
+- Lemma: Sind $n_1,…,n_k$ paarweise teilerfremd und $N_i := product_(j ≠ i) n_j$, so ist $"ggT"(n_i, N_i) = 1$.
+  - Beweis: Nach Bézout gibt es für jedes $j ≠ i$ Zahlen $s_j, t_j$ mit $s_j n_i + t_j n_j = 1$. Wir multiplizieren diese $k-1$ Gleichungen. Nach dem Ausmultiplizieren enthält jeder Summand links den Faktor $n_i$, außer $product_(j≠i) t_j n_j = (product_(j≠i) t_j) ⋅ N_i$. Also gilt $1 = X n_i + Y N_i$ für gewisse $X,Y ∈ ℤ$. Jeder gemeinsame Teiler von $n_i$ und $N_i$ teilt also 1.
+- Satz (Chinesischer Restsatz): Seien $n_1,…,n_k ∈ ℕ⁺$ paarweise teilerfremd und $N := n_1 ⋯ n_k$. Dann gibt es zu allen $a_1,…,a_k ∈ ℤ$ ein $x ∈ ℤ$ mit $x ≡ a_i med (mod n_i)$ für alle $i$. Dieses $x$ ist modulo $N$ eindeutig.
+  - Existenz: Nach Lemma und Bézout gibt es $s_i,t_i$ mit $s_i n_i + t_i N_i = 1$. Setze $e_i := t_i N_i$. Dann gilt $e_i ≡ 1 med (mod n_i)$ und $e_i ≡ 0 med (mod n_j)$ für $j ≠ i$. Setze $x := a_1 e_1 + … + a_k e_k$.
+  - Eindeutigkeit durch Zählen: Die Abbildung $[x]_N ↦ ([x]_(n_1), …, [x]_(n_k))$ ist wohldefiniert (wegen $n_i | N$) und nach dem Existenzteil surjektiv. Beide Seiten haben $N$ Elemente. Eine Surjektion zwischen gleich großen endlichen Mengen ist bijektiv, also ist die Abbildung injektiv.
+  - Beispiel (Sunzi): N = 105, e₁ = 70, e₂ = 21, e₃ = 15, x = 2⋅70 + 3⋅21 + 2⋅15 = 233 ≡ 23 (mod 105).
+  - Ausblick: In Kapitel 10 ist die Abbildung ein Ringisomorphismus.
 
 ]
 #if zeige(10) [
@@ -4338,6 +4345,9 @@
 - Eindeutigkeit neutrales Element, linksneutral und rechtsneutral
 - Eindeutigkeit inverses
 - Multiplikative und additive Schreibweise. Schreibweise $a^k$ für $k ∈ ℤ$.
+- Direktes Produkt: Auf $A × B$ verknüpft man komponentenweise.
+  - Produkte von Monoiden, Gruppen und Ringen sind wieder solche (eine Definition für alle Strukturen).
+  - Produkte von Körpern sind keine Körper: $(1,0) ⋅ (0,1) = (0,0)$ (siehe Nullteiler).
 
 == Untergruppen und Nebenklassen
 
@@ -4347,22 +4357,22 @@
   - Übung: Positiv- und Negativbeispiele unterscheiden.
   - Bedeutung der Notation a + b⋅M für Mengen
   - Beispiel nℤ ≤ ℤ
-  - $<a> := {a^z | z ∈ ℤ}$ ist die von a erzeugte zyklische Untergruppe. Sie hat Größe ord(a) := min {z ∈ ℕ⁺ | a^z = 1}
+  - $<a> := {a^z | z ∈ ℤ}$ ist die von a erzeugte zyklische Untergruppe. Sie hat Größe ord(a) := min {z ∈ ℕ⁺ | a^z = 1} (bzw. ∞, falls es kein solches z gibt)
 - Definition Nebenklassen und Quotientengruppe für abelsche Gruppen.
   - Nebenklassen: a + U
   - 3 + 7⋅ℤ = 3 + {…,-14,-7,0,7,14} = {…,-11,-4,3,10,17,…}
-  - Hauptbeispiel: $ℤ_n = ℤ/nℤ$ ergibt die Modulorechnung!
+  - Hauptbeispiel: $ℤ_n = ℤ/n ℤ$ ergibt die Modulorechnung!
 - Bemerkung: Sowas gibt es auch in nicht-abelsch.
 - Satz von Lagrange
   - $a^n = 1 ⇔ "ord"(a) | n$
   - $a^(|G|) = 1$
-- Direktes Produkt von Gruppen
 
 == Ringe und Körper
 
 - [siehe Manfreds Notizen]
 - Beispiele
   - Definition Nullteiler.
+    - Beispiel: $ℤ/2ℤ × ℤ/2ℤ$ und $ℤ/6ℤ$ ($2 ⋅ 3 = 0$).
   - Ring: (ℤ,+,⋅) (nicht ℕ)
   - ℤ/nℤ ist Ring.
   - Körper: ℚ, ℝ, ℂ
@@ -4375,7 +4385,7 @@
   - Korollar: $ℤ/(p ℤ)$ ist Körper genau dann, wenn $p$ prim ist.
   - Bemerkung: Inverse modulo $n$ berechnet man mit dem erweiterten Euklidischen Algorithmus.
 - Satz (Kleiner Satz von Fermat). Für Primzahl p und a ∈ ℤ gilt a^p ≡ a mod p
-  - Beweis mit dem Satz von Lagrange: „Element hoch Gruppenordnung ist 1“.
+  - Beweis mit dem Satz von Lagrange: „Element hoch Gruppenordnung ist 1“. Das liefert $a^(p-1) ≡ 1$ für $p ∤ a$. Der Fall $p | a$ ist separat (aber trivial).
 
 == Morphismen
 - Bemerkung: Den Graphisomorphismus kennen wir schon. Auch dort ist ein Isomorphismus eine Bijektion, welche die Struktur erhält.
@@ -4383,7 +4393,7 @@
     - n ↦ 2n ist Monoid Homomorphismus auf ℕ
     - z ↦ -z auf ℤ ist Gruppenhomomorphismus, aber kein Ringhomomorphismus
     - ℤ → ℤₙ ist Ringhomomorphismus
-    - $ℤ_(p q) → ℤ_p × Z_q$ ist Ringisomorphismus, das ist gerade der chinesische Restsatz.
+    - $ℤ_N → ℤ_(n_1) × … × ℤ_(n_k)$ für paarweise teilerfremde $n_i$ und $N = n_1 ⋯ n_k$ ist Ringisomorphismus, das ist gerade der chinesische Restsatz.
 
 == Exkurs: Das RSA-Kryptosystem
 
