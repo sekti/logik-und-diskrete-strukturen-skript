@@ -4,7 +4,7 @@
 // Nur ein Kapitel setzen, z.B. 5 (im Editor deutlich schneller); none = alles.
 // Lange Kapitel sind in Teile gespalten: 5.2 setzt nur Teil 2 von Kapitel 5.
 // Auf der Kommandozeile hat „--input kapitel=5“ (oder 5.2) bzw. „--input kapitel=alle“ Vorrang.
-#let nurKapitel = if "kapitel" in sys.inputs { if sys.inputs.kapitel == "alle" { none } else { sys.inputs.kapitel } } else { 8 }
+#let nurKapitel = if "kapitel" in sys.inputs { if sys.inputs.kapitel == "alle" { none } else { sys.inputs.kapitel } } else { 9 }
 
 // imports
   #import "@preview/ctheorems:2.0.0": *
@@ -4213,6 +4213,96 @@
 #if zeige(9) [
 #kapitelstart(9)
 #slidebreak()
+
+= Modulo Rechnung
+<sec:modulo>
+
+- Naive Sichtweise: Man rechnet halt aber wenn man aus dem Zahlenbereich herausfällt dann kommt man von der anderen Seite wieder rein.
+- Uhr-Visualisierung
+- Anwendungen:
+  - Zeitangaben: Welcher Wochentag ist heute?
+  - Integer Datentypen modulo 2^32
+  - Kryptographie: z.B. Caesar
+    - Man will rechnen und braucht gewisse algebraische Eigenschaften
+    - Die Rechnung braucht nicht oder soll sogar nicht einfach und intuitiv sein
+- Rechnen mit Äquivalenzklassen
+  - Bedeutung der Notation 3 + 7⋅ℤ = 3 + {…,-14,-7,0,7,14} = {…,-11,-4,3,10,17,…}
+  - Äquivalenzrelation: x ≡ y ⇔ x + nℤ = y + nℤ.
+  - Äquivalenzklassen: [x] = x + nℤ. Davon gibt es genau n Stück.
+  - Definition von Addition und Multiplikation auf den Klassen:
+    - [x] + [y] := [x+y]
+    - [x] ⋅ [y] := [x⋅y]
+  - Aufgewickelte Spiraluhr und Vorstellung: Man verrechnet zwei Strahlen indem man je einen Repräsentanten beliebig herausnimmt und mit diesem rechnet. Das Ergebnis ist der Strahl bei dem man dann landet.
+  - Hier stellt sich die Frage der Wohldefiniertheit. Kann das Ergebnis von der Wahl des Repräsentanten abhängen?
+    - f([x]) := 1 wenn x gerade und 0 sonst ist _nicht_ wohldefiniert.
+  - Beweis, dass + und ⋅ wohldefiniert ist.
+    - [x+y] = (x+y)+nℤ = x + (y + nℤ) = x + y' + nℤ = y' + (x+nℤ) = y' + x' + nℤ = [x'+y']
+    - analog für ⋅
+  - Intuitive Konsequenz: Man kann zu einem beliebigem Zeitpunkt auf dem Weg Modulorechnen oder auch nicht, oder beliebig Zwischenergebnisse durch äquivalente ersetzen.
+    - 19⋅27⋅10+8 + 7⋅ℤ = 5⋅(-1)⋅3 + 7⋅ℤ = (-2)⋅(-1)⋅3 + 7⋅ℤ = 6 + 7⋅ℤ
+  - Anstatt immer [x] oder x + nℤ zu schreiben, schreiben wir manchmal Gleichungen wie:
+    linke Seite ≡ rechte Seite (mod n)
+
+== Kongruenzgleichungen
+
+=== Euklidischer Algorithmus
+
+- Lösen von Gleichungen
+  - Betrachte die Gleichung 4x + 3 = 10
+    - Im Rellen gibt es eine Lösung durch umstellen: x = 7/4
+    - Auf den ganzen Zahlen gibt es keine Lösung (weil x ∉ ℤ)
+    - Modulo 14 gibt es keine Lösung. Mit 4x kriegt man nur {0,2,4,6,8,10,12} hin, man bräuchte aber 7.
+    - Modulo 15 gibt es eine Lösung x = 13
+    - Frage: Wann gibt es Lösung? Wie findet man sie?
+- Satz (einfacheKongruenz): Sei, n ∈ ℕ⁺ und a,b ∈ ℤ. Die Gleichung a⋅x ≡ b (mod n) hat eine Lösung x ∈ ℤ genau dann, wenn ggT(a,n) | b.
+  Claude: Ist das eine gängige und schöne Formulierung? Gibt es andere Dinge, über die man an dieser Stelle sprechen kann, die relevanter sind als solche Kongruenzen?
+- Definition
+  • Erinnerung: x | a ⇔ ∃y ∈ ℤ: xy = a.
+  • ggT(a,b) := max { x ∈ ℕ | x divides a ∧ x divides b} für a,b ∈ ℤ, (a,b) ≠ (0,0).
+- Beispiel: ggT(6,10) = 2, ggT(18,27) = 9, ggT(10,0) = 10, ggT(0,0) = undef
+- Bemerkung: Wohldefiniertheit. Das Maximum einer unendlichen Menge von Zahlen kann undefiniert sein, z.B. hat ℕ kein Maximum. Da aber die $0$ die einzige Zahl mit unendlich vielen Teilern ist (jede Zahl teilt 0), und wir (a,b) ≠ (0,0) gefordert haben, existiert der ggT immer.
+- Beobachtung:
+  • ggT(a,b) = ggT(-a,b) // denn a und -a haben die selben Teiler
+  • ggT(a,b) = ggT(b,a)  // symmetrie der Definition von ggT
+  • ggT(a,b) = ggT(a-b,b) // beide Richtungen prüfen
+- Algorithmus (Euklidischer Algorithmus).
+  Eine rekursive Vorschrift zur Berechnung des ggT lautet
+  undefiniert falls (a,b) = (0,0)
+  ggT(|a|,|b|) falls a < 0 ∨ b < 0
+  ggT(b,a) falls a < b
+  a falls b = 0
+  ggT(a-b,b) sonst
+- Bereinigter Euklidischer Algorithmus. Es sei a,b ∈ ℕ mit a > b. Dann funktioniert folgende Variante des Euklidischen Algorithmus, wobei a mod b den Rest bezeichnet den a modulo b lässt.
+  ggT(a,b) = 
+    a falls b = 0
+    ggT(b,a mod b) sonst
+- Begründung...
+- Satz (Lemma von Bezout): Sei a,b ∈ ℤ und g := ggT(a,b). Dann gibt es s,t ∈ ℤ mit sa+tb = g.
+  Wir führen den Euklidischen Algorithmus durch. Für alle Werte die dabei als Argumente von rekursiven Aufrufen auftauchen, führen wir mit wie sie sich als vielfache von a und b darstellen lassen.
+  Seien a_i, b_i die Werte bei einem aufruf dann
+    entweder fertig
+    oder $a_(i+1) = b_i$ und $b_(i+1) = a_i mod b_i = a_i - k_i⋅b_i$ für $k_i := ⌊a_i / b_i⌋$
+    dann ... [werte von $s_(i+1)$ und $t_(i+1)$ aus $s_i$ und $t_i$ herleiten.]
+- Beweis von einfacheKongruenz
+  - Beweis
+    (⇒)
+      Gibt es eine solche Lösung, so gibt es x,y ∈ ℤ sodass
+      a⋅x = b + y⋅n ⇔ a⋅x - y⋅n = b
+      ggT(a,n) teilt die Linke Seite, also muss ggT(a,n) auch die rechte Seite teilen.
+    (⇐)
+      Sei g = ggT(a,n) und z ∈ ℤ mit b = g⋅z
+      Nach Bezout gibt es ein s,t ∈ ℤ mit a⋅s+t⋅n ≡ g. Wir setzen x := s⋅z:
+      a⋅x = a⋅s⋅z ≡ g⋅z = b
+
+=== Chinesischer Restsatz
+
+- Satz (Chinesischer Restsatz): Sind $n₁,…,n_k$ paarweise teilerfremd und … 
+
+]
+#if zeige(10) [
+#kapitelstart(10)
+#slidebreak()
+
 = Algebraische Strukturen
 
 - Motivation: Verallgemeinerungen von Zahlen
@@ -4221,7 +4311,6 @@
   - Beispiele in Python: Stringkonkatenation, Modulorechnung mod 2^32, Floatingpoint Zahlen, max, min.
     - Bemerkung: Floatingpoint-Addition ist nicht assoziativ — ein Beispiel dafür, dass Rechenregeln nicht selbstverständlich sind.
 - Laufendes Beispiel: Zahlen modulo n ∈ ℕ.
-  - Notation
 
 == Operationen
 
@@ -4229,10 +4318,8 @@
 - Def Eigenschaften von Operationen
   - assoziativ
   - kommutativ
-  - idempotent
 - Def: neutrales Element
 - Def: inverses Element
-  - Eindeutigkeit, linksneutral und rechtsneutral, Linkseins und Rechtseins.
 - Beispiele: Tabelle mit Operationen und ✓ oder ✗
   - eventuell Mengen mit ∪
   - (andere Beispiele, die auch später kommen)
@@ -4252,11 +4339,14 @@
   - Zahlen Modulo n
   - Freies Monoid (Stringkonkatenation)
   - irgendwas mit Symmetrien, z.B. das Tetraeder, S₄
+- Eindeutigkeit neutrales Element, linksneutral und rechtsneutral
+- Eindeutigkeit inverses
+
 
 == Untergruppen und Nebenklassen
 
 - [siehe Manfreds Notizen, Nr.17]
-- nicht kommutative Fälle weglassen?
+- Normalteiler weglassen.
 - Unterstrukturen (Notation "≤" einführen?)
   - Übung: Positiv- und Negativbeispiele unterscheiden.
 - Erzeugnis
@@ -4268,43 +4358,31 @@
 - Satz von Lagrange
   - $a^n = 1 ⇔ "ord"(a) | n$
   - $a^(|G|) = 1$
+- Satz (Kleiner Satz von Fermat). Für Primzahl p und a ∈ ℤ gilt a^p ≡ a mod p
+
+  - Beweis mit dem Satz von Lagrange: „Element hoch Gruppenordnung ist 1“.
+
 
 == Ringe und Körper
 
 - [siehe Manfreds Notizen]
 - Beispiele
-  - Ring: Ganze Zahlen mit ⋅ und + (nicht ℕ)
+  - Ring: (ℤ,+,⋅) (nicht ℕ)
   - ℤ/nℤ ist Ring.
-  - Körper: ℚ, ℝ
+  - Körper: ℚ, ℝ, ℂ
   - Körper: $ℤ/2ℤ$, also ${0,1}$ mit $1 + 1 = 0$
   - Bemerkung: Polynomringe nur erwähnen, nicht ausführen.
-
-== Morphismen
-- Homomorphismen, Isomorphismen
-  - viele Beispiele!
-    - n ↦ 2n ist Monoid Homomorphismus auf ℕ
-    - z ↦ -z auf ℤ (kommt drauf an ob für +,⋅ als Ring oder Gruppe)
-- ℤ → ℤₙ ist Ringhomomorphismus
-  - Korollar: Wenn am Ende modulo gerechnet wird, darf man jederzeit modulo rechnen ohne das Gesamtergebnis zufälschen.
-- Bemerkung: Den Graphisomorphismus kennen wir schon. Auch dort ist ein Isomorphismus eine Bijektion, welche die Struktur erhält.
-
-== Modulo Rechnung
-<sec:modulo>
-
-- Teilbarkeit, Rest, Kongruenz modulo n
-- Wohldefiniertheit der Addition und Multiplikation.
-  - Zeigen, dass das fehlgehen kann: Definition [a] ↦ cases(rot & a gerade, …) für Äquivalenzklassen modulo 7.
-- Euklidischer Algorithmus
-  - Satz: Korrektheit
-- Lemma von Bezout, Erweiterter Euklidischer Algorithmus
-- Satz: $(ℤ/n ℤ)^*= {k + n ℤ | "ggT"(k,n) = 1}$
+- Satz: $(ℤ/n ℤ)^*= {k + n ℤ | "ggT"(k,n) = 1}$ ist Gruppe
   - Korollar: $ℤ/(p ℤ)$ ist Körper genau dann, wenn $p$ prim ist.
   - Bemerkung: Inverse modulo $n$ berechnet man mit dem erweiterten Euklidischen Algorithmus.
-- Kleiner Satz von Fermat
-  - Beweis mit dem Satz von Lagrange: „Element hoch Gruppenordnung ist 1“.
-- Chinesischer Restsatz
-  - Sicht als Ringisomorphismus: $ℤ/(k ℓ)ℤ ≅ ℤ/k ℤ × ℤ/ℓ ℤ$ für teilerfremde $k, ℓ$
-  - Lösen simultaner Kongruenzen als Algorithmus
+
+== Morphismen
+- Bemerkung: Den Graphisomorphismus kennen wir schon. Auch dort ist ein Isomorphismus eine Bijektion, welche die Struktur erhält.
+- Homomorphismen, Epimorphismen, Isomorphismen
+    - n ↦ 2n ist Monoid Homomorphismus auf ℕ
+    - z ↦ -z auf ℤ ist Gruppenhomomorphismus, aber kein Ringhomomorphismus
+    - ℤ → ℤₙ ist Ringhomomorphismus
+    - $ℤ_(p q) → ℤ_p × Z_q$ ist Ringisomorphismus, das ist gerade der chinesische Restsatz.
 
 == Exkurs: Das RSA-Kryptosystem
 
@@ -4314,8 +4392,8 @@
 - Bemerkung: Warum ist das sicher? Faktorisieren gilt als schwer. Das ist eine Annahme, kein Satz.
 ]
 
-#if zeige(10) [
-#kapitelstart(10)
+#if zeige(11) [
+#kapitelstart(11)
 #slidebreak()
 = Aussagenlogik
 
@@ -4449,8 +4527,8 @@ Das hier kam vom Relationskapitel wo es um bipartite Graphen mit fester Bipartit
   - $∀x:∃y: P(x,y) ∨ ¬ P(x,y)$ ist wahr in jeder Interpretation.
 ]
 
-#if zeige(11) [
-#kapitelstart(11)
+#if zeige(12) [
+#kapitelstart(12)
 #slidebreak()
 = Graphentheorie
 
