@@ -14,6 +14,7 @@
   #import "aequivalenz.typ": *
   #import "maechtigkeit.typ": *
   #import "catalan.typ": *
+  #import "modulo.typ": uhrbild, spiralbild
   #import "@preview/cetz:0.4.2" as cetz
   #import "@preview/ratchet:0.0.4": *
 
@@ -2757,7 +2758,7 @@
 */
 
 #bemerkung(slides: "titel")[Modulorechnung][
-  In @sec:modulo sehen wir die _Modulorechnung_. Dort liegt neben einer Äquivalenzrelation zusätzliche Struktur vor. Die Notation ist dort eine andere.
+  In @sec:modulo sehen wir die _Modulorechnung_. Dort liegt neben einer Äquivalenzrelation zusätzliche Struktur vor.
 ]
 
 === Zusammenhangskomponenten
@@ -4214,147 +4215,359 @@
 #kapitelstart(9)
 #slidebreak()
 
-= Modulo Rechnung
+#let ggT = math.op("ggT")
+#let pmod(n) = $med \(mod #n\)$
+#let grau(x) = text(fill: luma(55%), x)
+
+= Modulorechnung
 <sec:modulo>
 
-- Naive Sichtweise: Man rechnet in ℤ, aber wenn man aus dem Zahlenbereich herausfällt, dann kommt man von der anderen Seite wieder rein.
-- Uhr-Visualisierung
-  - Division mit Rest: a mod b := a - b⋅⌊a/b⌋ (für a ∈ ℤ, b ∈ ℕ⁺; Ergebnis liegt in {0,…,b-1})
-  - Beispiele: 18 mod 5 = 3, -3 mod 5 = 2, 13 mod 1 = 0 (Vorsicht: Der Modulo-Operator funktioniert in manchen Programmiersprachen für negative Argumente anders.)
-- Anwendungen:
-  - Zeitangaben: Welcher Wochentag ist heute?
-  - Integer Datentypen modulo 2^32
-  - Kryptographie: z.B. Caesar
-    - Man will rechnen und braucht gewisse algebraische Eigenschaften
-    - Es kann sogar vorteilhaft sein, wenn die Operationen chaotisch bzw. komplex sind.
+#skript[
+  Beim Rechnen mit Uhrzeiten und Wochentagen rechnen wir wie gewohnt mit ganzen Zahlen. Verlässt das Ergebnis aber den zulässigen Bereich, kommt es von der anderen Seite wieder herein: $9$ Uhr plus $5$ Stunden ist $2$ Uhr. In diesem Kapitel machen wir diese _Modulorechnung_ präzise.
+]
+
+#abbildung(caption: [Rechnen modulo $12$ auf dem Zifferblatt (mit $0$ statt $12$): $9 + 5 = 14$ landet bei $2$.])[
+  #uhrbild()
+]<abbUhr>
+
+#definition[Division mit Rest][
+  Für $a ∈ ℤ$ und $b ∈ ℕ⁺$ sei
+  $ a mod b := a - b ⋅ ⌊a/b⌋, $
+  gesprochen „$a$ modulo $b$“. Die Zahl $a mod b$ heißt *Rest* von $a$ bei Division durch $b$.
+]<divisionMitRest>
+
+#beobachtung[
+  Für $a ∈ ℤ$ und $b ∈ ℕ⁺$ gilt $a mod b ∈ {0,…,b-1}$, und $a - (a mod b) = b ⋅ ⌊a/b⌋$ ist ein Vielfaches von $b$.
+]<restEigenschaften>
+
+#beweis[
+  Wegen $⌊a/b⌋ ≤ a/b < ⌊a/b⌋ + 1$ gilt nach Multiplikation mit $b > 0$
+  $ b ⋅ ⌊a/b⌋ ≤ a < b ⋅ ⌊a/b⌋ + b, $
+  also $0 ≤ a - b ⋅ ⌊a/b⌋ < b$. Der zweite Teil folgt direkt aus der Definition.
+]
+
+#beispiel[
+  Es gilt $18 mod 5 = 3$, denn $18 = 5 ⋅ 3 + 3$. Ebenso gilt $-3 mod 5 = 2$, denn $-3 = 5 ⋅ (-1) + 2$. Außerdem gilt $13 mod 1 = 0$.
+]
+
+#bemerkung[Modulo in Programmiersprachen][
+  Für negative Argumente ist der Modulo-Operator in Programmiersprachen nicht einheitlich definiert. In Python ergibt `-3 % 5` wie bei uns den Wert `2`, in C und Java dagegen den Wert `-3`.
+]
+
+#beispiel[Anwendungen][
+  - *Wochentage:* Ist heute Montag, dann ist in $100$ Tagen Mittwoch, denn $100 mod 7 = 2$.
+  - *Ganzzahlige Datentypen:* Ein vorzeichenloser 32-Bit-Integer speichert nur Zahlen aus ${0,…,2^32 - 1}$. Addition und Multiplikation werden modulo $2^32$ ausgeführt. Zum Beispiel ergibt $(2^32 - 1) + 1$ den Wert $0$.
+  - *Kryptographie:* Die Caesar-Verschlüsselung nummeriert die Buchstaben $A, …, Z$ mit $0, …, 25$ und verschiebt jeden Buchstaben um $3$, verschlüsselt also mit $x ↦ (x + 3) mod 26$. Aus `HALLO` wird so `KDOOR`. Entschlüsselt wird mit $x ↦ (x - 3) mod 26$. Auch moderne Verfahren rechnen modulo einer Zahl $n$. Dabei braucht man gewisse Rechenregeln, zum Beispiel muss sich das Verschlüsseln rückgängig machen lassen. Andererseits ist es sogar erwünscht, dass die Ergebnisse chaotisch aussehen.
+]
 
 == Modulo als Äquivalenzrelation
 
-- Def: Teilbarkeit auf ℤ: $a | b defiff ∃k ∈ ℤ: a⋅k = b$
-- Def: Für n ∈ ℕ⁺ und x,y ∈ ℤ sei $x ≡_n y defiff n | x - y$ (Sprechweise: „x kongruent y modulo n“).
-- Satz: Für $n ∈ ℕ⁺$ ist Kongruenz modulo $n$ eine Äquivalenzrelation. Die Äquivalenzklassen sind $quot(ℤ,≡_n) = {[0],[1],…,[n-1]}$, genannt *Restklassen*.
-  - Für $x,y ∈ ℤ$ gilt:
-      $ x ≡_n y
-      &⇔^"def" n | (x - y)\
-      &⇔ n | ((x mod n) - (y mod n))\
-      &⇔ x mod n = y mod n $
-    Die zweite Äquivalenz gilt, weil sich $x$ und $x mod n$ um ein Vielfaches von $n$ unterscheiden (analog $y$ und $y mod n$). Die letzte Äquivalenz gilt, weil die Differenz zweier Zahlen $r₁, r₂ ∈ {0,…,n-1}$ nur dann ein Vielfaches von $n$ ist, wenn $r₁ = r₂$ ist.
-
-    Es gilt also $x ≡_n y ⇔ f(x) = f(y)$ für die Funktion
-    $ f: ℤ → {0,…,n-1}, x ↦ x mod n. $
-    Nach @induziert ist also $≡_n$ eine Äquivalenzrelation. Wegen $f(k) = k$ für $k ∈ {0,…,n-1}$ ist $f$ surjektiv, und die Äquivalenzklassen sind die Urbilder $f^(-1)({k}) = [k]$ für $k ∈ {0,…,n-1}$.
-
-== Rechnen mit Äquivalenzklassen
-
-#skript[
-  Addition und Multiplikation sind auf den ganzen Zahlen definiert. Wir können sie jetzt auch auf den Restklassen $quot(ℤ,≡_n)$ definieren.
+#definition[Teilbarkeit auf $ℤ$][
+  Für $a, b ∈ ℤ$ sei
+  $ a divides b defiff ∃k ∈ ℤ: a ⋅ k = b. $
+  Für $a, b ∈ ℕ$ stimmt das mit der Teilbarkeit aus @bspRelationen überein.
 ]
 
-- Def von Addition und Multiplikation auf den Klassen:
-    - [x] + [y] := [x+y]
-    - [x] - [y] := [x-y]
-    - [x] ⋅ [y] := [x⋅y]
-- Abbildung: Aufgewickelte Spiraluhr und Vorstellung: Man verrechnet zwei Strahlen indem man je einen Repräsentanten beliebig herausnimmt und mit diesem rechnet. Das Ergebnis ist der Strahl bei dem man dann landet. Sagen wir $n = 12$ und es sind 23 und 14 markiert sowie die Summe 37. Die Strahlen, in denen sich diese Zahlen befinden, sind etwas blasser markiert.
-- Beispiel (Wohldefiniertheit). Man kann eine Funktion nicht ohne weiteres so definieren, wie wir das gerade gemacht haben. Zum Beispiel: [x] ↦ ⌊x/3⌋. Für $n = 12$ müsste dann [3] ↦ 1 sowie [15] ↦ 5 gelten, obwohl [3] = [15] gilt (weil $3 ≡_12 15$).
-- Def: Wohldefiniertheit. Eine Definition heißt *wohldefiniert*, wenn sie jedem Argument genau einen Wert zuordnet. Bei Definitionen über Repräsentanten heißt das: Das Ergebnis hängt nicht von der Wahl der Repräsentanten ab. (Das Wort kam schon in Kapitel 6 vor und kommt beim ggT wieder.) [...]
-- Satz. Die Addition, Subtraktion und Multiplikation in [def] sind wohldefiniert.
-- Beweis (nur für ⋅):  [...]
-- Notation: Für die Quotientenmenge $quot(ℤ,≡_n)$, ausgestattet mit Addition, Subtraktion und Multiplikation, schreibt man auch $ℤ_n$. Statt $≡_n$ schreibt man nur $≡$ und schreibt $(mod n)$ neben die Gleichung, wenn $n$ nicht ohnehin aus dem Kontext hervorgeht.
-- Beobachtung: Gegeben sei ein Term mit Zahlen aus $ℤ$, Multiplikation, Addition und Subtraktion. Wollen wir das Ergebnis modulo $n$ auswerten, so können wir zu einem beliebigen Zeitpunkt auf dem Weg Zwischenergebnisse durch äquivalente ersetzen.
-    - 19⋅27⋅10+8 ≡ 5⋅(-1)⋅3+1 = -14 ≡ 0 (mod 7).
-    - Vorsicht bei Potenzen: Die Basis darf man ersetzen, den Exponenten nicht. Modulo 3 gilt $2^4 = 16 ≡ 1$ und $4 ≡ 1$, aber $2^1 = 2 ≢ 1$.
+#definition[Kongruenz][
+  Sei $n ∈ ℕ⁺$. Für $x, y ∈ ℤ$ sei
+  $ x ≡_n y defiff n divides x - y. $
+  Gesprochen: „$x$ ist kongruent zu $y$ modulo $n$“.
+]<kongruenz>
+
+#beispiel[
+  Es gilt $17 ≡_5 2$ und $-3 ≡_5 2$, aber nicht $4 ≡_5 -4$, denn $5 divides.not 8$.
+]
+
+#satz[Restklassen][
+  #set enum(numbering: "(1)")
+  Sei $n ∈ ℕ⁺$.
+  + Für alle $x, y ∈ ℤ$ gilt $x ≡_n y ⇔ x mod n = y mod n$.
+  + $≡_n$ ist eine Äquivalenzrelation auf $ℤ$ mit genau $n$ Äquivalenzklassen, nämlich
+    $ quot(ℤ, ≡_n) = {[0], [1], …, [n-1]}. $
+  Diese Äquivalenzklassen heißen *Restklassen* modulo $n$.
+]<restklassen>
+
+#beweis[
+  #set enum(numbering: "(1)")
+  + Für $x, y ∈ ℤ$ gilt
+    $ x ≡_n y
+      &⇔^"Def." n divides x - y\
+      &⇔ n divides (x mod n) - (y mod n)\
+      &⇔ x mod n = y mod n. $
+    Die zweite Äquivalenz gilt, weil sich $x - y$ und $(x mod n) - (y mod n)$ nach @restEigenschaften um ein Vielfaches von $n$ unterscheiden. Die letzte Äquivalenz gilt, weil die Differenz zweier Zahlen aus ${0,…,n-1}$ zwischen $-(n-1)$ und $n-1$ liegt und dort nur $0$ ein Vielfaches von $n$ ist.
+  + Nach (1) gilt $x ≡_n y ⇔ f(x) = f(y)$ für die Funktion
+    $ f: ℤ → {0,…,n-1}, quad x ↦ x mod n. $
+    Nach @induziert ist $≡_n$ daher eine Äquivalenzrelation, deren Klassen die Urbilder $f^(-1)({k})$ für $k ∈ f(ℤ)$ sind. Wegen $f(k) = k$ für $k ∈ {0,…,n-1}$ gilt $f(ℤ) = {0,…,n-1}$, und $f^(-1)({k})$ ist die Klasse $[k]$. Als Urbilder verschiedener Werte sind diese $n$ Klassen paarweise verschieden.#qedhere
+]
+
+#beispiel[
+  Modulo $3$ gibt es die drei Restklassen
+  $ [0] = {…,-3,0,3,6,…}, quad [1] = {…,-2,1,4,7,…}, quad [2] = {…,-1,2,5,8,…}. $
+]
+
+== Rechnen mit Restklassen
+
+#skript[
+  Addition, Subtraktion und Multiplikation sind auf den ganzen Zahlen definiert. Wir übertragen sie jetzt auf die Restklassen.
+]
+
+#definition[Rechnen mit Restklassen][
+  Sei $n ∈ ℕ⁺$. Für $x, y ∈ ℤ$ setzen wir
+  $ [x] + [y] := [x + y], quad [x] - [y] := [x - y], quad [x] ⋅ [y] := [x ⋅ y]. $
+]<restklassenOperationen>
+
+#skript[
+  Man verrechnet also zwei Restklassen, indem man aus jeder einen beliebigen Repräsentanten wählt, mit diesen rechnet und die Restklasse des Ergebnisses nimmt (@abbSpirale).
+]
+
+#abbildung(caption: [Die Zahlen $0, …, 47$ auf einer aufgewickelten Uhr mit $n = 12$. Jeder Strahl gehört zu einer Restklasse. Für $[23] + [14]$ wählt man aus den Strahlen $[11]$ und $[2]$ je einen Repräsentanten, etwa $23$ und $14$, und landet mit $23 + 14 = 37$ auf dem Strahl $[1]$. Mit den Repräsentanten $11$ und $2$ landet man bei $13$, also auf demselben Strahl.])[
+  #spiralbild()
+]<abbSpirale>
+
+#skript[
+  Dass dabei unabhängig von der Wahl der Repräsentanten stets derselbe Strahl herauskommt, ist nicht selbstverständlich:
+]
+
+#beispiel[Eine Vorschrift, die nicht funktioniert][
+  Sei $n = 12$. Wir versuchen, eine Funktion auf den Restklassen durch $[x] ↦ ⌊x/3⌋$ zu definieren. Dann müsste $[3] ↦ 1$ und $[15] ↦ 5$ gelten. Wegen $3 ≡_12 15$ ist aber $[3] = [15]$. Das Ergebnis hängt also von der Wahl des Repräsentanten ab, und die Vorschrift definiert keine Funktion.
+]
+
+#definition[Wohldefiniertheit][
+  Eine Definition heißt *wohldefiniert*, wenn sie jedem Argument genau einen Wert zuordnet. Bei Definitionen über Repräsentanten heißt das: Das Ergebnis hängt nicht von der Wahl der Repräsentanten ab.
+]<wohldefiniert>
+
+#bemerkung[
+  Das Wort ist uns schon bei der Mächtigkeit endlicher Mengen begegnet (siehe die Bemerkung nach @endlicheMenge). Dort war zu prüfen, dass die Zahl $|A|$ eindeutig bestimmt ist.
+]
+
+#satz[
+  Die Addition, Subtraktion und Multiplikation aus @restklassenOperationen sind wohldefiniert.
+]<rechnenWohldefiniert>
+
+#beweis[
+  Seien $x, x', y, y' ∈ ℤ$ mit $[x] = [x']$ und $[y] = [y']$, also $n divides x' - x$ und $n divides y' - y$. Wir zeigen $[x ⋅ y] = [x' ⋅ y']$. Es gilt
+  $ x' y' - x y = x' (y' - y) + (x' - x) y. $
+  Beide Summanden sind Vielfache von $n$, also auch ihre Summe. Also gilt $n divides x' y' - x y$, das heißt $[x' y'] = [x y]$. Für Addition und Subtraktion geht man genauso vor, mit
+  $ (x' ± y') - (x ± y) = (x' - x) ± (y' - y). qedhere $
+]
+
+#notation[$ℤ_n$ und $(mod n)$][
+  Die Menge $quot(ℤ, ≡_n)$ mit Addition, Subtraktion und Multiplikation bezeichnet man mit $ℤ_n$. Statt $[x] = [y]$ oder $x ≡_n y$ schreibt man auch
+  $ x ≡ y pmod(n), $
+  wobei man $pmod(n)$ weglässt, wenn $n$ aus dem Kontext klar ist.
+]
+
+#beobachtung[Zwischenergebnisse ersetzen][
+  Soll ein Term aus ganzen Zahlen, $+$, $-$ und $⋅$ modulo $n$ ausgewertet werden, so darf man jederzeit Zwischenergebnisse durch kongruente Zahlen ersetzen. Das folgt aus @rechnenWohldefiniert. Zum Beispiel gilt
+  $ 19 ⋅ 27 ⋅ 10 + 8 ≡ 5 ⋅ (-1) ⋅ 3 + 1 = -14 ≡ 0 pmod(7). $
+]<zwischenergebnisse>
+
+#bemerkung[Vorsicht bei Potenzen][
+  Für $k ∈ ℕ$ ist $a^k$ ein Produkt aus $k$ Faktoren $a$. Die Basis $a$ darf man also durch eine kongruente Zahl ersetzen, den Exponenten $k$ aber nicht. Zum Beispiel gilt modulo $3$ zwar $4 ≡ 1$, aber $2^4 = 16 ≡ 1 ≢ 2 = 2^1$.
+]
+
+#uebung[
+  Bestimmen Sie die letzte Dezimalziffer von $7^2026$.
+]
+
+#loesung[
+  Die letzte Dezimalziffer ist der Rest modulo $10$. Es gilt $7^2 = 49 ≡ -1 pmod(10)$, also $7^4 = (7^2)^2 ≡ (-1)^2 = 1 pmod(10)$. Wegen $2026 = 4 ⋅ 506 + 2$ folgt
+  $ 7^2026 = (7^4)^506 ⋅ 7^2 ≡ 1^506 ⋅ 49 ≡ 9 pmod(10). $
+  Die letzte Ziffer ist also $9$.
+]
 
 == Kongruenzgleichungen
 
 === Inverse modulo $n$
 
-- Beispiel: Lösen von Gleichungen
-  - Betrachte die Gleichung 4x + 3 = 5
-    - Umstellen: 4x = 2
-    - Im Reellen gibt es eine Lösung durch Teilen: x = 1/2
-    - Auf den ganzen Zahlen gibt es keine Lösung (weil 1/2 ∉ ℤ)
-    - Modulo 8 gibt es keine Lösung. Mit 4x kriegt man nur {0,4} hin, man bräuchte aber 2.
-    - Modulo 9 gibt es eine Lösung x = 5
-      - Systematisch: $4⋅7 = 28 ≡ 1 (mod 9)$. In diesem Sinne ist 7 ein _multiplikatives Inverses_ zu 4 (modulo 9):
-      $ 4x ≡ a (mod 9) ⇔ 4⋅x⋅7 ≡ 7⋅a (mod 9) ⇔ x ≡ 7⋅a (mod 9). $
-      Für $a = 2$ wie oben ergibt sich also die Lösung $x := 7⋅2 ≡_9 5$.
-    - Frage: Wann gibt es zu a eine Zahl s mit a⋅s ≡ 1 (mod n)? Wie findet man sie?
-- Satz (einfacheKongruenz): Sei n ∈ ℕ⁺ und a ∈ ℤ. Es gibt genau dann ein s ∈ ℤ mit a⋅s ≡ 1 (mod n), wenn ggT(a,n) = 1.
+#beispiel[Lösen einer Gleichung][
+  Wir betrachten die Gleichung $4x + 3 = 5$, also $4x = 2$.
+  - In $ℝ$ gibt es die Lösung $x = 1/2$.
+  - In $ℤ$ gibt es keine Lösung, denn $1/2 ∉ ℤ$.
+  - Modulo $8$ gibt es keine Lösung: $4x$ ist modulo $8$ stets kongruent zu $0$ oder $4$, nie zu $2$.
+  - Modulo $9$ ist $x = 5$ eine Lösung, denn $4 ⋅ 5 = 20 ≡ 2 pmod(9)$.
+
+  Die Lösung modulo $9$ kann man systematisch finden: Es gilt $4 ⋅ 7 = 28 ≡ 1 pmod(9)$. In diesem Sinne ist $7$ ein _multiplikatives Inverses_ von $4$ modulo $9$. Damit gilt
+  $ 4x ≡ a pmod(9) quad ⇔ quad 7 ⋅ 4 ⋅ x ≡ 7a pmod(9) quad ⇔ quad x ≡ 7a pmod(9). $
+  Für $a = 2$ ergibt sich $x ≡ 14 ≡ 5 pmod(9)$.
+]<bspInverses>
+
+#skript[
+  Wann gibt es zu $a$ eine Zahl $s$ mit $a s ≡ 1 pmod(n)$, und wie findet man sie? Die Antwort hängt vom größten gemeinsamen Teiler von $a$ und $n$ ab, den wir gleich präzise definieren (@ggT).
+]
+
+#satz[Inverse modulo $n$][
+  Sei $n ∈ ℕ⁺$ und $a ∈ ℤ$. Es gibt genau dann ein $s ∈ ℤ$ mit $a ⋅ s ≡ 1 pmod(n)$, wenn $ggT(a, n) = 1$ gilt.
+]<inversModN>
+
+#skript[
+  Für den Beweis brauchen wir den Euklidischen Algorithmus.
+]
 
 === ggT, Euklidischer Algorithmus und Lemma von Bézout
 
-- Definition
-  • ggT(a,b) := max { x ∈ ℕ | x divides a ∧ x divides b} für a,b ∈ ℤ, (a,b) ≠ (0,0), sowie ggT(0,0) := 0.
-- Beispiel: ggT(6,10) = 2, ggT(-18,27) = 9, ggT(10,0) = 10, ggT(0,0) = 0
-- Bemerkung: Auch hier stellt sich die Frage der Wohldefiniertheit, weil das Maximum einer Menge undefiniert sein kann, wenn die Menge leer ist oder beliebig große Elemente enthält. Hier ist die gebildete Menge aber stets endlich und enthält die $1$.
-- Beobachtung:
-  • ggT(a,b) = ggT(|a|,|b|) // a und -a haben dieselben Teiler. Es genügt also, a,b ∈ ℕ zu betrachten.
-  • ggT(a,b) = ggT(b,a)  // Symmetrie der Definition
-  • ggT(a,b) = ggT(a - k⋅b, b) für alle k ∈ ℤ // Die gemeinsamen Teiler sind dieselben: beide Richtungen prüfen.
-  • Insbesondere ggT(a,b) = ggT(a mod b, b) für b > 0.
-- Algorithmus (Euklidischer Algorithmus). Für a,b ∈ ℕ gilt
-  ggT(a,b) =
-    a falls b = 0
-    ggT(b, a mod b) sonst
-  - Terminierung: Das zweite Argument wird in jedem Schritt echt kleiner, denn a mod b < b.
-  - Korrektheit: Für b = 0 gilt ggT(a,0) = a (dank Konvention auch für a = 0). Für b > 0 folgt sie aus den Beobachtungen.
-  - Ist a < b, so vertauscht der erste Schritt die Argumente.
-  - Beispiel: ggT(7,11) = ggT(11,7) = ggT(7,4) = ggT(4,3) = ggT(3,1) = ggT(1,0) = 1.
-- Satz (Lemma von Bézout und erweiterter Euklidischer Algorithmus): Seien a,b ∈ ℤ und g := ggT(a,b). Dann gibt es s,t ∈ ℤ mit s⋅a + t⋅b = g.
-- Man führt den Euklidischen Algorithmus aus. Für jede Zahl $z$, die irgendwann als Argument in ggT(⋅,⋅) auftritt, berechnet man Koeffizienten $s_z$ und $t_z$ sodass $s_z⋅a + t_z⋅b = z$ gilt. Für die Startwerte $a$ und $b$ nimmt man $(s_a,t_a) = (1,0)$ und $(s_b,t_b) = (0,1)$. Jede weitere Zeile entsteht als „vorletzte Zeile minus $q$ mal letzte Zeile“ mit $q := ⌊z_"vorletzte" / z_"letzte"⌋$, und zwar in allen Spalten gleichzeitig. Erfüllen die beiden alten Zeilen $s_z⋅a + t_z⋅b = z$, so erfüllt auch die neue Zeile diese Gleichung. Man sieht das am besten am Beispiel:
+#definition[Größter gemeinsamer Teiler][
+  Für $a, b ∈ ℤ$ mit $(a, b) ≠ (0, 0)$ sei
+  $ ggT(a, b) := max {d ∈ ℕ | d divides a ∧ d divides b}. $
+  Außerdem sei $ggT(0, 0) := 0$.#footnote[Jede Zahl teilt $0$. Bezüglich der Teilbarkeit ist $0$ also der „größte“ Teiler von $0$ (vgl. @hasseTeiler). Die Konvention erspart Fallunterscheidungen.]
+]<ggT>
 
-Tabelle:
-Spalten: z,  s_z, t_z, Entstehung von z
-        99 =  1⋅a  +0⋅b, Eingabe a = 99
-        78 =  0⋅a  +1⋅b, Eingabe b = 78
-        21 =  1⋅a  -1⋅b, 21 = 99 - 78
-        15 = -3⋅a  +4⋅b, 15 = 78 - 3⋅21
-         6 =  4⋅a  -5⋅b,  6 = 21 - 1⋅15
-         3 =-11⋅a +14⋅b,  3 = 15 - 2⋅6
-         0,               0 = 6 - 2⋅3, fertig: ggT(99,78) = 3 = -11⋅99 + 14⋅78
-Bei den Gleichungen die Zeichen "=" "⋅a" und "⋅b" ausgrauen (die Werte $s_z$ und $t_z$ sind ja nur die Koeffizienten).
+#bemerkung[Wohldefiniertheit][
+  Das Maximum einer Menge existiert nicht immer, etwa wenn die Menge leer ist oder beliebig große Elemente enthält. Hier enthält die Menge die $1$, und sie ist endlich: Ist etwa $a ≠ 0$, so gilt $d ≤ |a|$ für jeden Teiler $d ∈ ℕ$ von $a$.
+]
 
-- Beweis von einfacheKongruenz
-  (⇒) 
-  $
-       &a⋅s ≡ 1 (mod n)\
-    ⇔ &∃k ∈ ℤ: a⋅s + k⋅n = 1
-  $
-  Sei nun $g ∈ ℕ$ ein gemeinsamer Teiler von $a$ und $n$. Er teilt die linke Seite $a⋅s+k⋅n$, also auch die rechte Seite. Also ist $g = 1$. Damit ist $"ggT"(a,n) = 1$.
-  (⇐) Nach Bézout gibt es $s,t ∈ ℤ$ mit $a⋅s + t⋅n = 1$. Also a⋅s - 1 = -t⋅n, d.h. a⋅s ≡ 1 (mod n).
+#beispiel[
+  $ ggT(6, 10) = 2, quad ggT(-18, 27) = 9, quad ggT(10, 0) = 10, quad ggT(0, 0) = 0. $
+]
+
+#lemma[Rechenregeln für den ggT][
+  #set enum(numbering: "(1)")
+  Für alle $a, b, k ∈ ℤ$ gilt:
+  + $ggT(a, b) = ggT(|a|, |b|)$,
+  + $ggT(a, b) = ggT(b, a)$,
+  + $ggT(a, b) = ggT(a - k b, b)$,
+  + $ggT(a, b) = ggT(a mod b, b)$, falls $b > 0$.
+]<ggTRegeln>
+
+#beweis[
+  #set enum(numbering: "(1)")
+  In (1)–(3) zeigen wir, dass beide Seiten dieselben gemeinsamen Teiler haben. Dann stimmen auch die Maxima überein. Der Fall $(0, 0)$ tritt dabei auf beiden Seiten gleichzeitig auf.
+  + Es gilt $d divides a ⇔ d divides -a$, denn aus $a = d k$ folgt $-a = d ⋅ (-k)$ und umgekehrt. Ebenso für $b$.
+  + Die Definition ist symmetrisch in $a$ und $b$.
+  + Gilt $d divides a$ und $d divides b$, etwa $a = d u$ und $b = d v$, so folgt $a - k b = d (u - k v)$, also $d divides a - k b$. Gilt umgekehrt $d divides a - k b$ und $d divides b$, so folgt ebenso $d divides (a - k b) + k b = a$.
+  + Folgt aus (3) mit $k := ⌊a/b⌋$, denn $a mod b = a - ⌊a/b⌋ ⋅ b$.#qedhere
+]
+
+#satz[Euklidischer Algorithmus][
+  Für alle $a, b ∈ ℕ$ gilt
+  $ ggT(a, b) = cases(a & "falls" b = 0, ggT(b, a mod b) & "falls" b > 0.) $
+  Wendet man diese Gleichung wiederholt an, so erreicht man nach endlich vielen Schritten den Fall $b = 0$.
+]<euklid>
+
+#beweis[
+  Für $b = 0$ ist jede Zahl ein Teiler von $b$. Die gemeinsamen Teiler sind also die Teiler von $a$, und der größte ist $a$ (für $a = 0$ nach Konvention). Für $b > 0$ gilt nach @ggTRegeln (4) und (2)
+  $ ggT(a, b) = ggT(a mod b, b) = ggT(b, a mod b). $
+  Zur Terminierung: Nach @restEigenschaften gilt $a mod b < b$. Das zweite Argument wird also in jedem Schritt echt kleiner. Da es eine natürliche Zahl ist, ist es nach höchstens $b$ Schritten $0$.
+]
+
+#beispiel[
+  $ ggT(7, 11) = ggT(11, 7) = ggT(7, 4) = ggT(4, 3) = ggT(3, 1) = ggT(1, 0) = 1. $
+  Ist wie hier $a < b$, so vertauscht der erste Schritt die Argumente, denn dann gilt $a mod b = a$.
+]
+
+#satz[Lemma von Bézout][
+  Seien $a, b ∈ ℤ$. Dann gibt es $s, t ∈ ℤ$ mit
+  $ s ⋅ a + t ⋅ b = ggT(a, b). $
+]<bezout>
+
+#beweis[
+  Nach @ggTRegeln (1) dürfen wir $a, b ∈ ℕ$ annehmen. Ist etwa $a < 0$, so ersetzt man am Ende $s$ durch $-s$.
+
+  Der Euklidische Algorithmus durchläuft eine Folge $z_0 := a$, $z_1 := b$ und $z_(i+1) := z_(i-1) mod z_i$, solange $z_i > 0$ gilt. Sei $z_(m+1) = 0$ der erste Eintrag, der $0$ ist. Nach @euklid gilt
+  $ ggT(a, b) = ggT(z_0, z_1) = ggT(z_1, z_2) = … = ggT(z_m, 0) = z_m. $
+  Wir zeigen, dass sich jedes $z_i$ als $z_i = s_i a + t_i b$ mit $s_i, t_i ∈ ℤ$ schreiben lässt. Für $z_0 = 1 ⋅ a + 0 ⋅ b$ und $z_1 = 0 ⋅ a + 1 ⋅ b$ ist das klar. Mit $q_i := ⌊z_(i-1) / z_i⌋$ gilt $z_(i+1) = z_(i-1) - q_i z_i$. Haben $z_(i-1)$ und $z_i$ Darstellungen der gewünschten Form, so auch
+  $ z_(i+1) = (s_(i-1) - q_i s_i) ⋅ a + (t_(i-1) - q_i t_i) ⋅ b. $
+  Induktiv folgt die Behauptung für alle $z_i$, insbesondere für $ggT(a, b) = z_m$.
+]
+
+#technik[Erweiterter Euklidischer Algorithmus][
+  Der Beweis liefert ein Verfahren, um $s$ und $t$ zu berechnen. Man notiert zu jeder Zahl $z$ der Folge die Koeffizienten $s_z$ und $t_z$ mit $z = s_z ⋅ a + t_z ⋅ b$. Jede neue Zeile ist „vorletzte Zeile minus $q$ mal letzte Zeile“, und zwar in allen Spalten gleichzeitig. Für $a = 99$ und $b = 78$ ergibt sich:
+  #align(center, table(
+    columns: 7,
+    align: (right, center, right, left, right, left, left),
+    column-gutter: (0.2em, 0.2em, 0.1em, 0.2em, 0.1em, 1.5em),
+    [$z$], [], [$s_z$], [], [$t_z$], [], [Entstehung],
+    table.hline(),
+    [$99$], grau[$=$], [$1$], grau[$⋅ a$], [$+0$], grau[$⋅ b$], [Eingabe $a$],
+    [$78$], grau[$=$], [$0$], grau[$⋅ a$], [$+1$], grau[$⋅ b$], [Eingabe $b$],
+    [$21$], grau[$=$], [$1$], grau[$⋅ a$], [$-1$], grau[$⋅ b$], [$21 = 99 - 1 ⋅ 78$],
+    [$15$], grau[$=$], [$-3$], grau[$⋅ a$], [$+4$], grau[$⋅ b$], [$15 = 78 - 3 ⋅ 21$],
+    [$6$], grau[$=$], [$4$], grau[$⋅ a$], [$-5$], grau[$⋅ b$], [$6 = 21 - 1 ⋅ 15$],
+    [$3$], grau[$=$], [$-11$], grau[$⋅ a$], [$+14$], grau[$⋅ b$], [$3 = 15 - 2 ⋅ 6$],
+    [$0$], [], [], [], [], [], [$0 = 6 - 2 ⋅ 3$],
+  ))
+  Also gilt $ggT(99, 78) = 3 = -11 ⋅ 99 + 14 ⋅ 78$.
+]<erweiterterEuklid>
+
+#skript[
+  Jetzt können wir @inversModN beweisen.
+]
+
+#beweis[von @inversModN][
+  / „$⇒$“: Gelte $a s ≡ 1 pmod(n)$. Dann ist $a s - 1$ ein Vielfaches von $n$, es gibt also ein $k ∈ ℤ$ mit $a s + k n = 1$. Jeder gemeinsame Teiler $d ∈ ℕ$ von $a$ und $n$ teilt die linke Seite, also auch $1$. Also gilt $d = 1$ und damit $ggT(a, n) = 1$.
+  / „$⇐$“: Nach @bezout gibt es $s, t ∈ ℤ$ mit $a s + t n = 1$. Also ist $a s - 1 = -t n$ ein Vielfaches von $n$, das heißt $a s ≡ 1 pmod(n)$.#qedhere
+]
+
+#beispiel[
+  Für $4$ modulo $9$ aus @bspInverses liefert der erweiterte Euklidische Algorithmus $1 = 9 - 2 ⋅ 4$. Also gilt $4 ⋅ (-2) ≡ 1 pmod(9)$, und $-2 ≡ 7$ ist ein Inverses von $4$ modulo $9$.
+]
+
+#uebung[
+  Bestimmen Sie ein $s ∈ {0, …, 59}$ mit $17 s ≡ 1 pmod(60)$.
+]
+
+#loesung[
+  Der erweiterte Euklidische Algorithmus mit $a = 60$ und $b = 17$ liefert die Zeilen
+  $ 9 = 60 - 3 ⋅ 17 &= 1 ⋅ a - 3 ⋅ b,\
+    8 = 17 - 1 ⋅ 9 &= -1 ⋅ a + 4 ⋅ b,\
+    1 = 9 - 1 ⋅ 8 &= 2 ⋅ a - 7 ⋅ b. $
+  Also gilt $17 ⋅ (-7) ≡ 1 pmod(60)$, und $s := -7 + 60 = 53$ leistet das Gewünschte. Probe: $17 ⋅ 53 = 901 = 15 ⋅ 60 + 1$.
+]
 
 === Chinesischer Restsatz
 
-- Beispiel (Simultane Kongruenz): Gesucht ist x mit x ≡ 2 (mod 3), x ≡ 3 (mod 5), x ≡ 2 (mod 7).
-- Definition: $a,b$ heißen teilerfremd, wenn $"ggT"(a,b) = 1$.
-- Satz (Chinesischer Restsatz): Seien $n_1,n_2 ∈ ℕ⁺$ teilerfremd und $n := n_1 ⋅ n_2$. Dann gibt es zu allen $a_1, a_2 ∈ ℤ$ ein $a ∈ ℤ$, sodass für alle $x ∈ ℤ$ gilt:
-  $ x ≡ a_1 med (mod n_1) ∧ x ≡ a_2 med (mod n_2) quad ⇔ quad x ≡ a med (mod n). $
-  - Konstruktion von $a$: Nach Bézout gibt es $s,t ∈ ℤ$ mit $s n₁ + t n₂ = 1$. Diese Zahlen sind eine Art Inverse:
-  $
-    t n₂ ≡ 1 (mod n_1)\
-    s n₁ ≡ 1 (mod n_2)
-  $
-   Wir setzen $a := a₂ s n₁ + a₁ t n₂$. Dann gilt:
-  $
-    a ≡ a₁ t n₂ ≡ a₁ (mod n_1)\
-    a ≡ a₂ s n₁ ≡ a₂ (mod n_2).
-  $
-  - „⇐“: Aus $x ≡ a med (mod n)$ folgt wegen $n_i | n$ auch $x ≡ a ≡ a_i med (mod n_i)$ für $i = 1,2$.
-  - „⇒“ durch Zählen: Wir betrachten die Abbildung $ f : {0,…,n-1} &→ {0,…,n_1-1} × {0,…,n_2-1},\ z &↦ (z mod n_1, z mod n_2). $
-  Sie ist surjektiv: Zu $(r_1, r_2)$ liefert die Konstruktion (mit $a_i := r_i$) ein $a$, und $f(a mod n) = (r_1, r_2)$. Definitions- und Wertemenge sind gleichmächtig (beide haben $n = n_1 ⋅ n_2$ Elemente), daher ist jede Surjektion auch injektiv (vgl. @endlichInjSurj).
-  Erfüllt nun $x$ beide Kongruenzen, so gilt $f(x mod n) = (a_1 mod n_1, a_2 mod n_2) = f(a mod n)$. Wegen Injektivität folgt $x mod n = a mod n$, also $x ≡ a med (mod n)$.
-- Beispiel (Lösung der simultanen Kongruenz):
-  Wegen $"ggT"(3,5) = 1$ und $"ggT"(15,7) = 1$ können wir den chinesischen Restsatz zweimal anwenden:
-  $
-    x ≡ underbrace(2, a_1) med \(mod underbrace(3, n_1)\) ∧ x ≡ underbrace(3, a_2) med \(mod underbrace(5, n_2)\) &⇔ x ≡ underbrace(8, a) med \(mod underbrace(15, n)\)\
-    x ≡ underbrace(8, a_1) med \(mod underbrace(15, n_1)\) ∧ x ≡ underbrace(2, a_2) med \(mod underbrace(7, n_2)\) &⇔ x ≡ underbrace(23, a) med \(mod underbrace(105, n)\)
-  $
-  Man kann sich auch vorstellen: Der chinesische Restsatz erlaubt es, zwei Kongruenzgleichungen modulo teilerfremder Zahlen $n₁$ und $n₂$ zu einer Kongruenzgleichung modulo $n₁⋅n₂$ zusammenzufassen. Durch Iteration ergibt sich:
-- Satz (Chinesischer Restsatz, allgemein): Seien $n_1,…,n_k ∈ ℕ⁺$ paarweise teilerfremd (d.h. je zwei sind teilerfremd) und $n := n_1 ⋯ n_k$. Dann gibt es zu allen $a_1,…,a_k ∈ ℤ$ ein $a ∈ ℤ$, sodass für alle $x ∈ ℤ$ gilt:
-  $ x ≡ a_i med (mod n_i) "für alle" i ∈ {1,…,k} quad ⇔ quad x ≡ a med (mod n). $
-  Ohne Beweis. Man fasst wie im Beispiel die Kongruenzen nacheinander zusammen.
+#beispiel[Simultane Kongruenz][
+  Gesucht ist ein $x ∈ ℤ$ mit
+  $ x ≡ 2 pmod(3), quad x ≡ 3 pmod(5), quad x ≡ 2 pmod(7). $
+  Diese Aufgabe stammt aus einem chinesischen Rechenbuch, das vermutlich im 3. bis 5. Jahrhundert entstand.
+]<bspSimultan>
+
+#definition[Teilerfremd][
+  Zwei Zahlen $a, b ∈ ℤ$ heißen *teilerfremd*, wenn $ggT(a, b) = 1$ gilt. Zahlen $n_1, …, n_k ∈ ℤ$ heißen *paarweise teilerfremd*, wenn je zwei von ihnen teilerfremd sind.
 ]
 
+#satz[Chinesischer Restsatz][
+  Seien $n_1, n_2 ∈ ℕ⁺$ teilerfremd und $n := n_1 ⋅ n_2$. Dann gibt es zu allen $a_1, a_2 ∈ ℤ$ ein $a ∈ ℤ$, sodass für alle $x ∈ ℤ$ gilt:
+  $ x ≡ a_1 pmod(n_1) ∧ x ≡ a_2 pmod(n_2) quad ⇔ quad x ≡ a pmod(n). $
+]<chinesischerRestsatz>
+
+#beweis[
+  / Konstruktion von $a$: Nach @bezout gibt es $s, t ∈ ℤ$ mit $s n_1 + t n_2 = 1$. Diese Zahlen sind eine Art Inverse:
+    $ t n_2 ≡ 1 pmod(n_1) quad "und" quad s n_1 ≡ 1 pmod(n_2). $
+    Wir setzen $a := a_2 s n_1 + a_1 t n_2$. Dann gilt
+    $ a ≡ a_1 t n_2 ≡ a_1 pmod(n_1) quad "und" quad a ≡ a_2 s n_1 ≡ a_2 pmod(n_2). $
+  / „$⇐$“: Gelte $x ≡ a pmod(n)$. Wegen $n_i divides n$ folgt $x ≡ a ≡ a_i pmod(n_i)$ für $i = 1, 2$.
+  / „$⇒$“: Wir betrachten die Abbildung
+    $ f: {0,…,n-1} &→ {0,…,n_1 - 1} × {0,…,n_2 - 1},\
+      z &↦ (z mod n_1, z mod n_2). $
+    Sie ist surjektiv: Zu $(r_1, r_2)$ liefert die Konstruktion (mit $a_i := r_i$) ein $a$ mit $a ≡ r_i pmod(n_i)$. Für $z := a mod n$ gilt dann auch $z ≡ r_i pmod(n_i)$, nach @restklassen also $f(z) = (r_1, r_2)$. Definitions- und Wertemenge sind gleichmächtig (beide haben $n = n_1 ⋅ n_2$ Elemente), daher ist jede Surjektion auch injektiv (vgl. @endlichInjSurj).
+
+    Erfüllt nun $x$ beide Kongruenzen, so gilt $x mod n ≡ x ≡ a_i ≡ a ≡ a mod n pmod(n_i)$ für $i = 1, 2$, nach @restklassen also $f(x mod n) = f(a mod n)$. Wegen der Injektivität folgt $x mod n = a mod n$, also $x ≡ a pmod(n)$.#qedhere
+]
+
+#beispiel[Lösung der simultanen Kongruenz][
+  Wegen $ggT(3, 5) = 1$ und $ggT(15, 7) = 1$ können wir den chinesischen Restsatz zweimal anwenden:
+  $
+    x ≡ underbrace(2, a_1) pmod(underbrace(3, n_1)) ∧ x ≡ underbrace(3, a_2) pmod(underbrace(5, n_2)) &⇔ x ≡ underbrace(8, a) pmod(underbrace(15, n))\
+    x ≡ underbrace(8, a_1) pmod(underbrace(15, n_1)) ∧ x ≡ underbrace(2, a_2) pmod(underbrace(7, n_2)) &⇔ x ≡ underbrace(23, a) pmod(underbrace(105, n))
+  $
+  Die Lösungen von @bspSimultan sind also genau die $x ∈ ℤ$ mit $x ≡ 23 pmod(105)$.
+]
+
+#skript[
+  Der chinesische Restsatz erlaubt es also, zwei Kongruenzen modulo teilerfremder Zahlen $n_1$ und $n_2$ zu einer Kongruenz modulo $n_1 n_2$ zusammenzufassen. Durch wiederholtes Zusammenfassen ergibt sich:
+]
+
+#satz[Chinesischer Restsatz, allgemein][
+  Seien $n_1, …, n_k ∈ ℕ⁺$ paarweise teilerfremd und $n := n_1 ⋯ n_k$. Dann gibt es zu allen $a_1, …, a_k ∈ ℤ$ ein $a ∈ ℤ$, sodass für alle $x ∈ ℤ$ gilt:
+  $ x ≡ a_i pmod(n_i) "für alle" i ∈ {1, …, k} quad ⇔ quad x ≡ a pmod(n). $
+]<chinesischerRestsatzAllgemein>
+
+#skript[
+  Den Beweis lassen wir aus. Man fasst wie im Beispiel die Kongruenzen nacheinander zusammen.
+]
+
+]
 
 #if zeige(10) [
 #kapitelstart(10)
