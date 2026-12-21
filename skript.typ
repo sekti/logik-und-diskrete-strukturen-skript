@@ -4232,59 +4232,58 @@
 
 #definition[Division mit Rest][
   Für $a ∈ ℤ$ und $b ∈ ℕ⁺$ sei
-  $ a mod b := a - b ⋅ ⌊a/b⌋, $
-  gesprochen „$a$ modulo $b$“. Die Zahl $a mod b$ heißt *Rest* von $a$ bei Division durch $b$.
+  $ a mod b := a - b ⋅ ⌊a/b⌋ ∈ {0,…,b-1}, $
+  gesprochen „$a$ modulo $b$“, der *Rest* von $a$ bei Division durch $b$.
 ]<divisionMitRest>
 
-#beobachtung[
-  Für $a ∈ ℤ$ und $b ∈ ℕ⁺$ gilt $a mod b ∈ {0,…,b-1}$, und $a - (a mod b) = b ⋅ ⌊a/b⌋$ ist ein Vielfaches von $b$.
-]<restEigenschaften>
-
-#beweis[
-  Wegen $⌊a/b⌋ ≤ a/b < ⌊a/b⌋ + 1$ gilt nach Multiplikation mit $b > 0$
-  $ b ⋅ ⌊a/b⌋ ≤ a < b ⋅ ⌊a/b⌋ + b, $
-  also $0 ≤ a - b ⋅ ⌊a/b⌋ < b$. Der zweite Teil folgt direkt aus der Definition.
+#uebung[
+  Bestimmen Sie
+  + $18 mod 5$,
+  + $7 mod 1$,
+  + $-3 mod 5$.
 ]
 
-#beispiel[
-  Es gilt $18 mod 5 = 3$, denn $18 = 5 ⋅ 3 + 3$. Ebenso gilt $-3 mod 5 = 2$, denn $-3 = 5 ⋅ (-1) + 2$. Außerdem gilt $13 mod 1 = 0$.
-]
-
-#bemerkung[Modulo in Programmiersprachen][
-  Für negative Argumente ist der Modulo-Operator in Programmiersprachen nicht einheitlich definiert. In Python ergibt `-3 % 5` wie bei uns den Wert `2`, in C und Java dagegen den Wert `-3`.
+#loesung[
+  + Es gilt $18 mod 5 = 18 - 5⋅⌊18/5⌋ = 18 - 5⋅3 = 3$.
+  + Es gilt $7 mod 1 = 7 - 1⋅⌊7/1⌋ = 0$. (Rechnen mod 1 ergibt immer $0$.)
+  + Es gilt $-3 mod 5 = -3 - 5⋅⌊-3/5⌋ = -3 - 5⋅(-1) = -3+5 = 2$.\
+    Doch Vorsicht: Für negative Argumente ist der Modulo-Operator in Programmiersprachen nicht einheitlich definiert. In Python ergibt `-3 % 5` wie bei uns den Wert `2`, in C und Java dagegen den Wert `-3`.
 ]
 
 #beispiel[Anwendungen][
-  - *Wochentage:* Ist heute Montag, dann ist in $100$ Tagen Mittwoch, denn $100 mod 7 = 2$.
-  - *Ganzzahlige Datentypen:* Ein vorzeichenloser 32-Bit-Integer speichert nur Zahlen aus ${0,…,2^32 - 1}$. Addition und Multiplikation werden modulo $2^32$ ausgeführt. Zum Beispiel ergibt $(2^32 - 1) + 1$ den Wert $0$.
-  - *Kryptographie:* Die Caesar-Verschlüsselung nummeriert die Buchstaben $A, …, Z$ mit $0, …, 25$ und verschiebt jeden Buchstaben um $3$, verschlüsselt also mit $x ↦ (x + 3) mod 26$. Aus `HALLO` wird so `KDOOR`. Entschlüsselt wird mit $x ↦ (x - 3) mod 26$. Auch moderne Verfahren rechnen modulo einer Zahl $n$. Dabei braucht man gewisse Rechenregeln, zum Beispiel muss sich das Verschlüsseln rückgängig machen lassen. Andererseits ist es sogar erwünscht, dass die Ergebnisse chaotisch aussehen.
+  / Wochentage.: Ist heute Montag, dann ist in $100$ Tagen Mittwoch, denn $100 mod 7 = 2$.
+  / Ganzzahlige Datentypen.: Ein vorzeichenloser 32-Bit-Integer speichert nur Zahlen aus ${0,…,2^32 - 1}$. Addition und Multiplikation werden modulo $2^32$ ausgeführt. Zum Beispiel ergibt $5-6$ den Wert $2^32 - 1 = 4.294.967.295$.
+  / Kryptographie.: Die Caesar-Verschlüsselung nummeriert die Buchstaben $A, …, Z$ mit $0, …, 25$ und verschiebt jeden Buchstaben um einen geheimen Offset $d$, verschlüsselt also mit $x ↦ (x + d) mod 26$. Für $d = 3$ wird aus `HALLO` so `KDOOR`. Entschlüsselt wird mit $x ↦ (x - d) mod 26$. Moderne Verfahren sind viel raffinierter, trotzdem spielt Modulorechnung oft eine Rolle.
 ]
 
 == Modulo als Äquivalenzrelation
 
-#definition[Teilbarkeit auf $ℤ$][
+#definition[Teilbarkeit#footnote[Teilbarkeit als Relation auf $ℕ$ hatten wir schon mal in @bspRelationen erwähnt.] auf $ℤ$][
   Für $a, b ∈ ℤ$ sei
   $ a divides b defiff ∃k ∈ ℤ: a ⋅ k = b. $
-  Für $a, b ∈ ℕ$ stimmt das mit der Teilbarkeit aus @bspRelationen überein.
 ]
 
 #definition[Kongruenz][
-  Sei $n ∈ ℕ⁺$. Für $x, y ∈ ℤ$ sei
+  Sei $n ∈ ℕ⁺$. Wir definieren eine Relation $≡_n$ auf $ℤ$, nämlich *Kongruenz modulo $n$*. Für $x, y ∈ ℤ$ gilt
   $ x ≡_n y defiff n divides x - y. $
   Gesprochen: „$x$ ist kongruent zu $y$ modulo $n$“.
 ]<kongruenz>
 
+#notation[
+  Statt $x ≡_n y$ schreibt man meist $x ≡ y med (mod n)$.
+]
+
 #beispiel[
-  Es gilt $17 ≡_5 2$ und $-3 ≡_5 2$, aber nicht $4 ≡_5 -4$, denn $5 divides.not 8$.
+  Es gilt $17 ≡ 2 med (mod 5)$ und $-3 ≡ 2 med (mod 5)$.
 ]
 
 #satz[Restklassen][
   #set enum(numbering: "(1)")
   Sei $n ∈ ℕ⁺$.
   + Für alle $x, y ∈ ℤ$ gilt $x ≡_n y ⇔ x mod n = y mod n$.
-  + $≡_n$ ist eine Äquivalenzrelation auf $ℤ$ mit genau $n$ Äquivalenzklassen, nämlich
+  + $≡_n$ ist eine Äquivalenzrelation auf $ℤ$ mit genau $n$ Äquivalenzklassen:
     $ quot(ℤ, ≡_n) = {[0], [1], …, [n-1]}. $
-  Diese Äquivalenzklassen heißen *Restklassen* modulo $n$.
+    Diese Äquivalenzklassen heißen *Restklassen* modulo $n$.
 ]<restklassen>
 
 #beweis[
@@ -4294,15 +4293,13 @@
       &⇔^"Def." n divides x - y\
       &⇔ n divides (x mod n) - (y mod n)\
       &⇔ x mod n = y mod n. $
-    Die zweite Äquivalenz gilt, weil sich $x - y$ und $(x mod n) - (y mod n)$ nach @restEigenschaften um ein Vielfaches von $n$ unterscheiden. Die letzte Äquivalenz gilt, weil die Differenz zweier Zahlen aus ${0,…,n-1}$ zwischen $-(n-1)$ und $n-1$ liegt und dort nur $0$ ein Vielfaches von $n$ ist.
+    Die zweite Äquivalenz gilt, weil $x$ und $x mod n$ sich nur um ein Vielfaches von $n$ Unterscheiden (analog $y$ und $y mod n$). Die letzte Äquivalenz gilt, weil die Differenz zweier Zahlen aus ${0,…,n-1}$ zwischen $-(n-1)$ und $n-1$ liegt und dort nur $0$ ein Vielfaches von $n$ ist.
   + Nach (1) gilt $x ≡_n y ⇔ f(x) = f(y)$ für die Funktion
     $ f: ℤ → {0,…,n-1}, quad x ↦ x mod n. $
-    Nach @induziert ist $≡_n$ daher eine Äquivalenzrelation, deren Klassen die Urbilder $f^(-1)({k})$ für $k ∈ f(ℤ)$ sind. Wegen $f(k) = k$ für $k ∈ {0,…,n-1}$ gilt $f(ℤ) = {0,…,n-1}$, und $f^(-1)({k})$ ist die Klasse $[k]$. Als Urbilder verschiedener Werte sind diese $n$ Klassen paarweise verschieden.#qedhere
-]
-
-#beispiel[
-  Modulo $3$ gibt es die drei Restklassen
-  $ [0] = {…,-3,0,3,6,…}, quad [1] = {…,-2,1,4,7,…}, quad [2] = {…,-1,2,5,8,…}. $
+    Nach @induziert ist $≡_n$ eine Äquivalenzrelation mit den Äquivalenzklassen:
+    $ quot(ℤ,≡_n) &= {f^(-1)({k}) | k ∈ f(Z)} &&#weil[$f$ surjektiv]\
+    &= {f^(-1)({0}),f^(-1)({1}),…,f^(-1)({n-1})} &&\
+    &= {[0],[1],…,[n-1]}. qedhere $
 ]
 
 == Rechnen mit Restklassen
@@ -4310,6 +4307,10 @@
 #skript[
   Addition, Subtraktion und Multiplikation sind auf den ganzen Zahlen definiert. Wir übertragen sie jetzt auf die Restklassen.
 ]
+
+#abbildung(caption: [Visualisierung der Restklassen modulo $n = 12$. Um zwei Restklassen zu addieren, addiert man beliebige Repräsentanten und bildet die Restklasse des Ergebnisses. Zum Beispiel gilt $[2] + [11] = [14+23] = [37] = [1]$.])[
+  #spiralbild()
+]<abbSpirale>
 
 #definition[Rechnen mit Restklassen][
   Sei $n ∈ ℕ⁺$. Für $x, y ∈ ℤ$ setzen wir
@@ -4320,9 +4321,6 @@
   Man verrechnet also zwei Restklassen, indem man aus jeder einen beliebigen Repräsentanten wählt, mit diesen rechnet und die Restklasse des Ergebnisses nimmt (@abbSpirale).
 ]
 
-#abbildung(caption: [Die Zahlen $0, …, 47$ auf einer aufgewickelten Uhr mit $n = 12$. Jeder Strahl gehört zu einer Restklasse. Für $[23] + [14]$ wählt man aus den Strahlen $[11]$ und $[2]$ je einen Repräsentanten, etwa $23$ und $14$, und landet mit $23 + 14 = 37$ auf dem Strahl $[1]$. Mit den Repräsentanten $11$ und $2$ landet man bei $13$, also auf demselben Strahl.])[
-  #spiralbild()
-]<abbSpirale>
 
 #skript[
   Dass dabei unabhängig von der Wahl der Repräsentanten stets derselbe Strahl herauskommt, ist nicht selbstverständlich:

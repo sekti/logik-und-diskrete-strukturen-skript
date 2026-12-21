@@ -25,44 +25,95 @@
   content((uhrwinkel(ziel, n), r + 0.65), text(size: 9pt, fill: farbe)[$#ziel$])
 })
 
-// Aufgewickelte Uhr: Die Zahlen 0, …, bis liegen auf einer Spirale, die Restklassen
-// modulo n auf Strahlen. Hervorgehoben werden die Zahlen in `markiert` und die Strahlen
-// ihrer Restklassen.
-#let spiralbild(n: 12, bis: 47, markiert: (14, 23, 37)) = canvas(length: 0.85cm, {
+// Aufgewickelte Uhr: Die ganzen Zahlen liegen auf einer Spirale, die Restklassen
+// modulo n auf Strahlen. Außen wächst der Radius pro Umlauf um `abstand`, nach innen
+// schrumpft er pro Umlauf um den Faktor `faktor`, sodass die negativen Zahlen
+// unendlich oft um den Mittelpunkt kreisen. Hervorgehoben werden die Zahlen in
+// `markiert` und die Strahlen ihrer Restklassen. Bei `gedreht: true` zeigt die
+// Oberkante jeder Zahl nach außen.
+#let spiralbild(n: 12, bis: 47, markiert: (14, 23, 37), abstand: 0.85, faktor: auto,
+  rnull: 1.6, schrift: 10pt, gedreht: true) = canvas(length: 1cm, {
   import draw: *
-  let r0 = 0.9
-  let dr = 0.9 / n
-  let radius(t) = r0 + t * dr
+  let faktor = if faktor == auto { if gedreht { 1.45 } else { 1.7 } } else { faktor }
+  // Radius als geglättetes Maximum von 0 und einer Geraden („softplus“):
+  // außen linear (archimedische Spirale), innen exponentiell gegen 0.
+  let s = abstand / calc.ln(faktor)
+  let sp(x) = if x > 30 { x } else { calc.ln(1 + calc.exp(x)) }
+  let c = calc.ln(calc.exp(rnull / s) - 1)
+  let radius(t) = s * sp(t * abstand / (n * s) + c)
   let punkt(t) = {
     let w = 90deg - t * 360deg / n
     (radius(t) * calc.cos(w), radius(t) * calc.sin(w))
   }
-  let rmax = radius(bis) + 0.35
+  // Schriftgröße: außen fest, innen begrenzt durch den Abstand der Windungen
+  // (radial) und den Abstand benachbarter Zahlen (entlang der Spirale)
+  let windung = if gedreht { 30 } else { 14 }
+  let groesse(t) = calc.min(schrift / 1pt,
+    windung * (radius(t + n / 2) - radius(t - n / 2)), 7.5 * radius(t)) * 1pt
+  let drehung(t) = if gedreht { -t * 360deg / n } else { 0deg }
+  let zahl(k) = if k < 0 [−#(-k)] else [#k]
+  let rmax = radius(bis) + 0.4
   let farbe = rgb("#3060c0")
+  let markierteKlassen = markiert.map(k => calc.rem-euclid(k, n))
 
-  // Strahlen der Restklassen
-  let markierteKlassen = markiert.map(k => calc.rem(k, n))
+  // Gezeichnete Zahlen mit Schriftgröße (in cm) und den Lücken (in cm), die Spirale
+  // und Strahl für sie lassen: halbe Breite entlang der Spirale, halbe Höhe radial.
+  let tmin = -12 * n
+  let zahlen = range(tmin, bis + 1).map(k => (k, groesse(k) / 1cm))
+    .filter(((k, g)) => g >= 1.5pt / 1cm)
+  let halbeBreite(k, g) = (0.24 * str(calc.abs(k)).len() + if k < 0 { 0.25 } else { 0 }) * g + 0.03
+  let halbeHoehe(k, g) = 0.38 * g + 0.04
+  let luecke(k, g) = if gedreht { (halbeBreite(k, g), halbeHoehe(k, g)) } else {
+    let m = calc.max(halbeBreite(k, g), halbeHoehe(k, g))
+    (m, m)
+  }
+
+  // Strahlen der Restklassen; graue Strahlen werden an den Zahlen unterbrochen
   for j in range(n) {
     let w = uhrwinkel(j, n)
     if j in markierteKlassen {
-      line((w, 0.35), (w, rmax), stroke: 7pt + farbe.lighten(80%))
+      let b = 4deg
+      line((0, 0), (w - b, rmax), (w + b, rmax), close: true, stroke: none,
+        fill: farbe.lighten(80%))
     } else {
-      line((w, 0.35), (w, rmax), stroke: 0.4pt + luma(80%))
+      let von = 0
+      for (k, g) in zahlen.filter(((k, g)) => calc.rem-euclid(k, n) == j) {
+        let h = luecke(k, g).at(1)
+        if radius(k) - h > von { line((w, von), (w, radius(k) - h), stroke: 0.4pt + luma(80%)) }
+        von = radius(k) + h
+      }
+      line((w, von), (w, rmax), stroke: 0.4pt + luma(80%))
     }
-    content((w, rmax + 0.35), text(size: 7pt, fill: luma(45%))[$[#j]$])
+    content((w, rmax + 0.4), angle: drehung(j), text(size: 9pt, fill: luma(45%))[\[#zahl(j)\]])
   }
 
-  // Spirale
-  let schritte = bis * 8
-  line(..range(schritte + 1).map(i => punkt(i / 8)), stroke: 0.5pt + luma(60%))
+  // Spirale, an den Zahlen unterbrochen. Die Lücke wird von Bogenlänge in den
+  // Parameter t umgerechnet.
+  let tempo(t) = {
+    let (p, q) = (punkt(t - 0.01), punkt(t + 0.01))
+    calc.sqrt(calc.pow(q.at(0) - p.at(0), 2) + calc.pow(q.at(1) - p.at(1), 2)) / 0.02
+  }
+  let stuecke = ()
+  let von = tmin
+  for (k, g) in zahlen {
+    let d = luecke(k, g).at(0) / tempo(k)
+    stuecke.push((von, k - d))
+    von = k + d
+  }
+  stuecke.push((von, bis))
+  for (a, e) in stuecke.filter(((a, e)) => e > a) {
+    let ts = (a,) + range(calc.ceil(a * 8), calc.floor(e * 8) + 1).map(i => i / 8) + (e,)
+    line(..ts.map(punkt), stroke: 0.5pt + luma(60%))
+  }
 
   // Zahlen
-  for k in range(bis + 1) {
+  for (k, g) in zahlen {
+    let z = zahl(k)
     if k in markiert {
-      circle(punkt(k), radius: 0.22, fill: farbe.lighten(60%), stroke: 0.8pt + farbe)
-      content(punkt(k), text(size: 7.5pt, weight: "bold")[#k])
+      circle(punkt(k), radius: g * 0.85, fill: farbe.lighten(60%), stroke: 0.8pt + farbe)
+      content(punkt(k), angle: drehung(k), text(size: g * 1cm, weight: "bold", z))
     } else {
-      content(punkt(k), box(fill: white, inset: 0.5pt, text(size: 6.5pt)[#k]))
+      content(punkt(k), angle: drehung(k), text(size: g * 1cm, z))
     }
   }
 })
