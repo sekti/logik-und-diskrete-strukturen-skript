@@ -4217,57 +4217,72 @@
 = Modulo Rechnung
 <sec:modulo>
 
-- Naive Sichtweise: Man rechnet halt aber wenn man aus dem Zahlenbereich herausfällt dann kommt man von der anderen Seite wieder rein.
+- Naive Sichtweise: Man rechnet in ℤ, aber wenn man aus dem Zahlenbereich herausfällt, dann kommt man von der anderen Seite wieder rein.
 - Uhr-Visualisierung
   - Division mit Rest: a mod b := a - b⋅⌊a/b⌋ (für a ∈ ℤ, b ∈ ℕ⁺; Ergebnis liegt in {0,…,b-1})
-  - Vorsicht: Der Modulo Operator ist für negative Zahlen nicht einheitlich definiert.
+  - Beispiele: 18 mod 5 = 3, -3 mod 5 = 2, 13 mod 1 = 0 (Vorsicht: Der Modulo Operator funktioniert auf für negativen Argumente manchmal anders.)
 - Anwendungen:
   - Zeitangaben: Welcher Wochentag ist heute?
   - Integer Datentypen modulo 2^32
   - Kryptographie: z.B. Caesar
     - Man will rechnen und braucht gewisse algebraische Eigenschaften
-    - Die Rechnung braucht nicht oder soll sogar nicht einfach und intuitiv sein
-- Rechnen mit Äquivalenzklassen
-  - Teilbarkeit auf ℤ: a | b :⇔ ∃k ∈ ℤ: a⋅k = b (Kapitel 5 hatte das nur auf ℕ).
-  - Definition: Für n ∈ ℕ⁺ und x,y ∈ ℤ sei x ≡ y (mod n) :⇔ n | x - y („x kongruent y modulo n“).
-  - Das ist eine Äquivalenzrelation: n | 0; aus n | x-y folgt n | y-x; aus n | x-y und n | y-z folgt n | (x-y)+(y-z) = x-z.
-  - Äquivalenzklassen: [x] = {…, x-2n, x-n, x, x+n, x+2n, …}. Davon gibt es genau n Stück, nämlich [0], [1], …, [n-1].
-    - Jedes x liegt in [x mod n], denn x - (x mod n) = n⋅⌊x/n⌋.
-    - Für verschiedene r,r' ∈ {0,…,n-1} gilt 0 < |r-r'| < n, also n ∤ r-r'.
-  - Die Menge der Klassen ist quot(ℤ, ≡) wie in Kapitel 5. Die Schreibweise ℤ/nℤ kommt erst bei den Quotientengruppen.
-  - Definition von Addition und Multiplikation auf den Klassen:
+    - Es kann sogar vorteilhaft sein, wenn die Operationen chaotisch bzw. komplex sind.
+
+== Modulo als Äquivalenzrelation
+
+- Def: Teilbarkeit auf ℤ: a | b :⇔ ∃k ∈ ℤ: a⋅k = b
+- Def: Für n ∈ ℕ⁺ und x,y ∈ ℤ sei $x ≡_n y defiff n | x - y$ (Sprechweise: „x kongruent y modulo n“).
+- Satz: Für $n ∈ ℕ⁺$ ist Kongruenz mudolo $n$ eine Äquivalenzrelation. Die Äquivalenzklassen sind $quot(Z,≡_n) = {[0],[1],…,[n-1]}$, genannt *Restklassen*.
+  - Für $x,y ∈ ℤ$ gilt:
+      $ x ≡_n y
+      &⇔^"def" (x - y) | n\
+      &⇔ ((x mod n) - (y mod n)) | n\
+      &⇔ x mod n = y mod n $
+    Die zweite Äquivalenz gilt weil sich $x$ und $x mod n$ um ein Vielfaches von $n$ unterscheiden (analog $y$ und $y mod n$). Die letzte Äquivalenz gilt, weil die Differenz zwei Zahlen $r₁, r₂ ∈ {0,…,n-1}$ nur dann ein Vielfaches von $n$ ergibt, wenn $r₁ = r₂$ ist.
+
+    Die Relation $≡_n$ wird also von einer Funktion erzeugt (← besser formulieren): 
+    $ f: ℤ → {0,…,n-1}, x ↦ x mod n $
+    Nach [satz über ÄR aus Funktion] ist also $≡_n$ eine Äquivalenzrelation mit den genannten Äquivalenzklassen.
+
+== Rechnen mit Äquivalenzklassen
+
+#skript[
+  Addition und Multiplikation ist auf den ganzen Zahlen definiert. Wir können sie jetzt auch auf den Restklassen $quot(Z,≡_n)$ definieren.
+]
+
+- Def von Addition und Multiplikation auf den Klassen:
     - [x] + [y] := [x+y]
+    - [x] - [y] := [x-y]
     - [x] ⋅ [y] := [x⋅y]
-  - Aufgewickelte Spiraluhr und Vorstellung: Man verrechnet zwei Strahlen indem man je einen Repräsentanten beliebig herausnimmt und mit diesem rechnet. Das Ergebnis ist der Strahl bei dem man dann landet.
-  - Hier stellt sich die Frage der Wohldefiniertheit. Kann das Ergebnis von der Wahl des Repräsentanten abhängen?
-    - f([x]) := 1 wenn x gerade und 0 sonst ist _nicht_ wohldefiniert.
-  - Beweis, dass + und ⋅ wohldefiniert sind. Seien x ≡ x' und y ≡ y' (mod n).
-    - (x'+y') - (x+y) = (x'-x) + (y'-y) ist Summe zweier Vielfacher von n.
-    - x'y' - xy = x'(y'-y) + (x'-x)y ist ebenfalls ein Vielfaches von n.
-  - Intuitive Konsequenz: Man kann zu einem beliebigem Zeitpunkt auf dem Weg Modulorechnen oder auch nicht, oder beliebig Zwischenergebnisse durch äquivalente ersetzen.
-    - 19⋅27⋅10+8 ≡ 5⋅(-1)⋅3+1 = -14 ≡ 0 (mod 7). Probe: 19⋅27⋅10+8 = 5138 = 7⋅734.
+- Abbildung: Aufgewickelte Spiraluhr und Vorstellung: Man verrechnet zwei Strahlen indem man je einen Repräsentanten beliebig herausnimmt und mit diesem rechnet. Das Ergebnis ist der Strahl bei dem man dann landet. Sagen wir $n = 12$ und es sind 23 und 14 markiert sowie die Summe 37. Die Strahlen, in denen sich diese Zahlen befinden sind etwas blasser markiert.
+- Beispiel (Wohldefiniertheit). Man kann eine Funktion nicht ohne weiteres so definieren, wie wir das gerade gemacht haben. Zum Beispiel: [x] ↦ ⌊x/3⌋. Zum Beispiel müsste gelten [3] ↦ 1 sowie [15] ↦ 5, obwohl [3] = [15] gilt (weil $3 ≡_n 15$).
+- Def: Wohldefiniertheit. [...]
+- Satz. Die Addition und Multiplikation in [def] sind wohldefiniert.
+- Beweis (nur für ⋅):  [...]
+- Notation: Für die Quotientenmenge $quot(Z,≡_n)$, ausgestattet mit Addition und Multiplikation, schreibt man auch $ℤ_n$. Statt $≡_n$ schreibt man nur $≡$ und schreibt $(mod n)$ neben die Gleichung, wenn $n$ nicht ohnehin aus dem Kontext hervorgeht.
+- Beobachtung: Gegeben sei ein Term mit Zahlen aus $ℤ$, Multiplikation, Addition und Division. Wollen wir das Ergebnis modulo $n$ auswerten, so können wir zu einem beliebigem Zeitpunkt auf dem Weg Zwischenergebnisse durch äquivalente ersetzen.
+    - 19⋅27⋅10+8 ≡ 5⋅(-1)⋅3+1 = -14 ≡ 0 (mod 7).
 
 == Kongruenzgleichungen
 
 === Euklidischer Algorithmus
 
-- Lösen von Gleichungen
-  - Betrachte die Gleichung 4x + 3 = 10
-    - Im Rellen gibt es eine Lösung durch umstellen: x = 7/4
-    - Auf den ganzen Zahlen gibt es keine Lösung (weil x ∉ ℤ)
-    - Modulo 14 gibt es keine Lösung. Mit 4x kriegt man nur {0,2,4,6,8,10,12} hin, man bräuchte aber 7.
-    - Modulo 15 gibt es eine Lösung x = 13
-      - Systematisch: 4⋅4 = 16 ≡ 1 (mod 15). Multiplizieren von 4x ≡ 7 mit 4 ergibt x ≡ 28 ≡ 13.
+- Beispiel: Lösen von Gleichungen
+  - Betrachte die Gleichung 4x + 3 = 5
+    - Umstellen: 4x = 2
+    - Im Rellen gibt es eine Lösung durch teilen: x = 1/2
+    - Auf den ganzen Zahlen gibt es keine Lösung (weil 1/2 ∉ ℤ)
+    - Modulo 8 gibt es keine Lösung. Mit 4x kriegt man nur {0,4} hin, man bräuchte aber 2.
+    - Modulo 9 gibt es eine Lösung x = 5
+      - Systematisch: $4⋅7 = 28 ≡ 1 (mod 9)$. In diesem Sinne ist 7 ein _multiplikatives Inverses_ zu 4 (modulo 9):
+      $ 4x ≡ a (mod 9) ⇒ 4⋅x⋅7 ≡ 7⋅a (mod 9) ⇒ x ≡ 7⋅a (mod 9). $
+      Für $a = 2$ wie oben ergibt sich also die Lösung $x := 7⋅2 ≡_9 5$.
     - Frage: Wann gibt es zu a eine Zahl s mit a⋅s ≡ 1 (mod n)? Wie findet man sie?
 - Satz (einfacheKongruenz): Sei n ∈ ℕ⁺ und a ∈ ℤ. Es gibt genau dann ein s ∈ ℤ mit a⋅s ≡ 1 (mod n), wenn ggT(a,n) = 1.
-  - Dann löst x := s⋅b die Gleichung a⋅x ≡ b (mod n) für jedes b ∈ ℤ.
-  - Das Wort „Inverses“ vermeiden wir hier noch. In Kapitel 10 heißt das: [a] ist eine Einheit.
-  - Bemerkung oder Übung: Allgemein ist a⋅x ≡ b (mod n) genau dann lösbar, wenn ggT(a,n) | b.
 - Definition
   • ggT(a,b) := max { x ∈ ℕ | x divides a ∧ x divides b} für a,b ∈ ℤ, (a,b) ≠ (0,0), sowie ggT(0,0) := 0.
 - Beispiel: ggT(6,10) = 2, ggT(-18,27) = 9, ggT(10,0) = 10, ggT(0,0) = 0
-- Bemerkung: Wohldefiniertheit. Die Menge der gemeinsamen Teiler ist nicht leer, denn 1 teilt alles. Das Maximum einer unendlichen Menge von Zahlen kann undefiniert sein, z.B. hat ℕ kein Maximum. Da aber die $0$ die einzige Zahl mit unendlich vielen Teilern ist (jede Zahl teilt 0), ist die Menge für (a,b) ≠ (0,0) endlich.
-- Bemerkung zu ggT(0,0) := 0: Jede Zahl teilt 0, in der Teilbarkeitsordnung ist 0 also das größte Element (Hasse-Diagramm in Kapitel 5). Die Konvention erspart Fallunterscheidungen beim Euklidischen Algorithmus und bei Bézout.
+- Bemerkung: Auch hier stellt sich die Frage der Wohldefiniertheit, weil das Maximum einer Menge undefiniert sein kann, wenn die Menge leer ist oder beliebig große Elemente enthält. Hier ist die gebildete Menge aber stets endlich und enthält die $1$.
 - Beobachtung:
   • ggT(a,b) = ggT(|a|,|b|) // a und -a haben dieselben Teiler. Es genügt also, a,b ∈ ℕ zu betrachten.
   • ggT(a,b) = ggT(b,a)  // Symmetrie der Definition
@@ -4279,33 +4294,59 @@
     ggT(b, a mod b) sonst
   - Terminierung: Das zweite Argument wird in jedem Schritt echt kleiner, denn a mod b < b.
   - Korrektheit: Für b = 0 gilt ggT(a,0) = a (dank Konvention auch für a = 0). Für b > 0 folgt sie aus den Beobachtungen.
-  - Ist a < b, so vertauscht der erste Schritt die Argumente. Eine Fallunterscheidung dafür ist nicht nötig.
-  - Beispiel: ggT(11,7) = ggT(7,4) = ggT(4,3) = ggT(3,1) = ggT(1,0) = 1.
-- Satz (Lemma von Bézout): Seien a,b ∈ ℤ und g := ggT(a,b). Dann gibt es s,t ∈ ℤ mit s⋅a + t⋅b = g.
-  - Beweis für a,b ∈ ℕ per starker Induktion über b, entlang des Euklidischen Algorithmus:
-    - b = 0: g = a = 1⋅a + 0⋅b.
-    - b > 0: Sei q := ⌊a/b⌋, also a mod b = a - q⋅b. Nach IV gibt es s',t' mit s'⋅b + t'⋅(a mod b) = ggT(b, a mod b) = g. Einsetzen: g = s'⋅b + t'⋅(a - q⋅b) = t'⋅a + (s' - q⋅t')⋅b.
-  - Für negative a oder b dreht man das Vorzeichen von s bzw. t um.
-  - Erweiterter Euklidischer Algorithmus: Der Beweis ist ein rekursiver Algorithmus, der (s,t,g) berechnet. Ein Rechenschema (Tabelle) für Übung und Klausur festlegen.
-  - Beispiel: 1 = 2⋅11 - 3⋅7.
+  - Ist a < b, so vertauscht der erste Schritt die Argumente.
+  - Beispiel: ggT(7,11) = ggT(11,7) = ggT(7,4) = ggT(4,3) = ggT(3,1) = ggT(1,0) = 1.
+- Satz (Lemma von Bézout und erweiterter Euklidischer Algorithmus): Seien a,b ∈ ℤ und g := ggT(a,b). Dann gibt es s,t ∈ ℤ mit s⋅a + t⋅b = g.
+- Man führt den Euklidischen Algorithmus aus. Für jede Zahl $z$, die irgendwas als Argument in ggT(⋅,⋅) auftritt, berechnet man Koeffizienten $s_z$ und $t_z$ sodass $s_z⋅a + t_z⋅b = z$ gilt. Für die Startwerte $a$ und $b$ nimmt man $(s_a,t_a) = (1,0)$ und $(s_b,t_b) = (0,1)$. Die Koeffizienten für alle weiteren Zahlen ergeben sich entlang der Rechnung. Man sieht das am besten am Beispiel:
+
+Tabelle:
+Spalten: z,  s_z, t_z, Entstehung von z
+        99 =  1⋅a  +0⋅b, Eingabe a = 99
+        78 =  0⋅a  +1⋅b, Eingabe b = 78
+        21 =  1⋅a  -1⋅b, 21 = 99 - 78
+        15 = -3⋅a  +4⋅b, 15 = 78 - 3⋅21
+        …
+Bei den Gleichungen die Zeichen "=" "⋅a" und "⋅b" ausgrauen (die Werte $s_z$ und $t_z$ sind ja nur die Koeffizienten).
+
 - Beweis von einfacheKongruenz
-  (⇒) Gilt a⋅s ≡ 1 (mod n), so gibt es y ∈ ℤ mit a⋅s - 1 = y⋅n, also a⋅s - y⋅n = 1. g := ggT(a,n) teilt die linke Seite, also g | 1 und damit g = 1.
-  (⇐) Nach Bézout gibt es s,t ∈ ℤ mit a⋅s + t⋅n = 1. Also a⋅s - 1 = -t⋅n, d.h. a⋅s ≡ 1 (mod n).
-  - Beispiel: Aus 1 = 2⋅11 - 3⋅7 folgt 7⋅(-3) ≡ 1 (mod 11), also s = -3 ≡ 8.
+  (⇒) 
+  $
+       &a⋅s ≡ 1 (mod n)
+    ⇔ &∃k ∈ ℤ: a⋅s + k⋅n = 1
+  $
+  Sei nun $g ∈ ℕ$ ein gemeinsamer Teiler von $a$ und $n$. Er teilt die linke Seite $a⋅s+k⋅n$, also auch die rechte Seite. Also ist $g = 1$. Damit ist $"ggT"(a,n) = 1$.
+  (⇐) Nach Bézout gibt es $s,t ∈ ℤ$ mit $a⋅s + t⋅n = 1$. Also a⋅s - 1 = -t⋅n, d.h. a⋅s ≡ 1 (mod n).
 
 === Chinesischer Restsatz
 
-- Beispiel (Sunzi): Gesucht x mit x ≡ 2 (mod 3), x ≡ 3 (mod 5), x ≡ 2 (mod 7).
-- Definition: $a,b$ heißen teilerfremd, wenn $"ggT"(a,b) = 1$. $n_1,…,n_k$ heißen paarweise teilerfremd, wenn $"ggT"(n_i,n_j) = 1$ für alle $i ≠ j$.
-- Lemma: Sind $n_1,…,n_k$ paarweise teilerfremd und $N_i := product_(j ≠ i) n_j$, so ist $"ggT"(n_i, N_i) = 1$.
-  - Beweis: Nach Bézout gibt es für jedes $j ≠ i$ Zahlen $s_j, t_j$ mit $s_j n_i + t_j n_j = 1$. Wir multiplizieren diese $k-1$ Gleichungen. Nach dem Ausmultiplizieren enthält jeder Summand links den Faktor $n_i$, außer $product_(j≠i) t_j n_j = (product_(j≠i) t_j) ⋅ N_i$. Also gilt $1 = X n_i + Y N_i$ für gewisse $X,Y ∈ ℤ$. Jeder gemeinsame Teiler von $n_i$ und $N_i$ teilt also 1.
-- Satz (Chinesischer Restsatz): Seien $n_1,…,n_k ∈ ℕ⁺$ paarweise teilerfremd und $N := n_1 ⋯ n_k$. Dann gibt es zu allen $a_1,…,a_k ∈ ℤ$ ein $x ∈ ℤ$ mit $x ≡ a_i med (mod n_i)$ für alle $i$. Dieses $x$ ist modulo $N$ eindeutig.
-  - Existenz: Nach Lemma und Bézout gibt es $s_i,t_i$ mit $s_i n_i + t_i N_i = 1$. Setze $e_i := t_i N_i$. Dann gilt $e_i ≡ 1 med (mod n_i)$ und $e_i ≡ 0 med (mod n_j)$ für $j ≠ i$. Setze $x := a_1 e_1 + … + a_k e_k$.
-  - Eindeutigkeit durch Zählen: Die Abbildung $[x]_N ↦ ([x]_(n_1), …, [x]_(n_k))$ ist wohldefiniert (wegen $n_i | N$) und nach dem Existenzteil surjektiv. Beide Seiten haben $N$ Elemente. Eine Surjektion zwischen gleich großen endlichen Mengen ist bijektiv, also ist die Abbildung injektiv.
-  - Beispiel (Sunzi): N = 105, e₁ = 70, e₂ = 21, e₃ = 15, x = 2⋅70 + 3⋅21 + 2⋅15 = 233 ≡ 23 (mod 105).
-  - Ausblick: In Kapitel 10 ist die Abbildung ein Ringisomorphismus.
-
+- Beispiel (Simultane Kongruenz): Gesucht ist x mit x ≡ 2 (mod 3), x ≡ 3 (mod 5), x ≡ 2 (mod 7).
+- Definition: $a,b$ heißen teilerfremd, wenn $"ggT"(a,b) = 1$.
+- Satz (Chinesischer Restsatz): Seien $n_1,n_2 ∈ ℕ⁺$ teilerfremd, $n := n_1 ⋅n_2$ und $a_1 ∈ {0,…,n_1 - 1}$, $a_2 ∈ {0,…,n_2 - 1}$. Dann gibt es eine eindeutige Zahl $x ∈ {0,…,n-1}$ mit $x ≡ a₁ (mod n_1)$ und $x ≡ a₂ (mod n_2)$.
+  - Existenz: Nach Lemma und Bézout gibt es $s,t ∈ ℤ$ mit $s n₁ + t n₂ = 1$. Diese Zahlen sind eine Art Inverse:
+  $ 
+    t n₂ ≡ 1 (mod n_1)\
+    s n₁ ≡ 1 (mod n_2)
+  $
+   Wir setzen $x := (a₂ s n₁ + a₁ t n₂) mod n$. Dann gilt wie gewünscht:
+  $
+    x ≡ a₂s n₁ + a₁ t n₂ ≡ a₁ t n₂ ≡ a₁ (mod n_1)\
+    x ≡ a₂s n₁ + a₁ t n₂ ≡ a₂ s n₁ ≡ a₂ (mod n_2).
+  $
+  - Eindeutigkeit durch Zählen: Seien $n₁$ und $n₂$ fest. Wir betrachten die Abbildung $ f : {0,…,n-1} → {0,…,n_1-1} × {0,…,n_2-1}, quad x ↦ (x mod n_1, x mod n_2). $
+  Die Abbildung ist nach dem ersten Teil des Beweises surjektiv. Weil Definitions- und Wertemenge gleich groß sind, ist die Abbildung auch injektiv.
+- Beispiel (Lösung der Simultanen Kongrenz):
+  Da die Zahlen $3,5,7$ paarweise teilerfremd sind (d.h. je zwei Zahlen sind teilerfremd), können wir durch zweifache Anwendung des chinesischen Restsatzes eine Lösung für die geforderte Kongruenz finden:
+  $ 
+    x ≡ 2 (mod 3) ∧ x ≡ 3 (mod 5) ⇔ x ≡ 8 (mod 15)\
+    #[Claude: dekoriere die Zahlen 2,3,3,5 mit a₁,n₂,a₂,n₂, z.B. als underbrace]\
+    x ≡ 8 (mod 15) ∧ x ≡ 2 (mod 7) ⇔ x ≡ 23 (mod 105)\
+    #[Claude: ditto]
+  $
+  Man kann sich auch vorstellen: Der chinesische Restsatz erlaubt es zwei Kongruenzgleichung modulo teilerfremder Zahlen $n₁$ und $n₂$ zu einer Kongruenzgleichung modulo $n₁⋅n₂$ zusammenzufassen. Durch Iteration ergibt sich:
+- Satz: Allgemeiner chinesischer Restsatz.
 ]
+
+
 #if zeige(10) [
 #kapitelstart(10)
 #slidebreak()
