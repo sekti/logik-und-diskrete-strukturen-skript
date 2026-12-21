@@ -4220,7 +4220,7 @@
 - Naive Sichtweise: Man rechnet in ℤ, aber wenn man aus dem Zahlenbereich herausfällt, dann kommt man von der anderen Seite wieder rein.
 - Uhr-Visualisierung
   - Division mit Rest: a mod b := a - b⋅⌊a/b⌋ (für a ∈ ℤ, b ∈ ℕ⁺; Ergebnis liegt in {0,…,b-1})
-  - Beispiele: 18 mod 5 = 3, -3 mod 5 = 2, 13 mod 1 = 0 (Vorsicht: Der Modulo Operator funktioniert auf für negativen Argumente manchmal anders.)
+  - Beispiele: 18 mod 5 = 3, -3 mod 5 = 2, 13 mod 1 = 0 (Vorsicht: Der Modulo-Operator funktioniert in manchen Programmiersprachen für negative Argumente anders.)
 - Anwendungen:
   - Zeitangaben: Welcher Wochentag ist heute?
   - Integer Datentypen modulo 2^32
@@ -4230,55 +4230,59 @@
 
 == Modulo als Äquivalenzrelation
 
-- Def: Teilbarkeit auf ℤ: a | b :⇔ ∃k ∈ ℤ: a⋅k = b
+- Def: Teilbarkeit auf ℤ: $a | b defiff ∃k ∈ ℤ: a⋅k = b$
 - Def: Für n ∈ ℕ⁺ und x,y ∈ ℤ sei $x ≡_n y defiff n | x - y$ (Sprechweise: „x kongruent y modulo n“).
-- Satz: Für $n ∈ ℕ⁺$ ist Kongruenz mudolo $n$ eine Äquivalenzrelation. Die Äquivalenzklassen sind $quot(Z,≡_n) = {[0],[1],…,[n-1]}$, genannt *Restklassen*.
+- Satz: Für $n ∈ ℕ⁺$ ist Kongruenz modulo $n$ eine Äquivalenzrelation. Die Äquivalenzklassen sind $quot(ℤ,≡_n) = {[0],[1],…,[n-1]}$, genannt *Restklassen*.
   - Für $x,y ∈ ℤ$ gilt:
       $ x ≡_n y
-      &⇔^"def" (x - y) | n\
-      &⇔ ((x mod n) - (y mod n)) | n\
+      &⇔^"def" n | (x - y)\
+      &⇔ n | ((x mod n) - (y mod n))\
       &⇔ x mod n = y mod n $
-    Die zweite Äquivalenz gilt weil sich $x$ und $x mod n$ um ein Vielfaches von $n$ unterscheiden (analog $y$ und $y mod n$). Die letzte Äquivalenz gilt, weil die Differenz zwei Zahlen $r₁, r₂ ∈ {0,…,n-1}$ nur dann ein Vielfaches von $n$ ergibt, wenn $r₁ = r₂$ ist.
+    Die zweite Äquivalenz gilt, weil sich $x$ und $x mod n$ um ein Vielfaches von $n$ unterscheiden (analog $y$ und $y mod n$). Die letzte Äquivalenz gilt, weil die Differenz zweier Zahlen $r₁, r₂ ∈ {0,…,n-1}$ nur dann ein Vielfaches von $n$ ist, wenn $r₁ = r₂$ ist.
 
-    Die Relation $≡_n$ wird also von einer Funktion erzeugt (← besser formulieren): 
-    $ f: ℤ → {0,…,n-1}, x ↦ x mod n $
-    Nach [satz über ÄR aus Funktion] ist also $≡_n$ eine Äquivalenzrelation mit den genannten Äquivalenzklassen.
+    Es gilt also $x ≡_n y ⇔ f(x) = f(y)$ für die Funktion
+    $ f: ℤ → {0,…,n-1}, x ↦ x mod n. $
+    Nach @induziert ist also $≡_n$ eine Äquivalenzrelation. Wegen $f(k) = k$ für $k ∈ {0,…,n-1}$ ist $f$ surjektiv, und die Äquivalenzklassen sind die Urbilder $f^(-1)({k}) = [k]$ für $k ∈ {0,…,n-1}$.
 
 == Rechnen mit Äquivalenzklassen
 
 #skript[
-  Addition und Multiplikation ist auf den ganzen Zahlen definiert. Wir können sie jetzt auch auf den Restklassen $quot(Z,≡_n)$ definieren.
+  Addition und Multiplikation sind auf den ganzen Zahlen definiert. Wir können sie jetzt auch auf den Restklassen $quot(ℤ,≡_n)$ definieren.
 ]
 
 - Def von Addition und Multiplikation auf den Klassen:
     - [x] + [y] := [x+y]
     - [x] - [y] := [x-y]
     - [x] ⋅ [y] := [x⋅y]
-- Abbildung: Aufgewickelte Spiraluhr und Vorstellung: Man verrechnet zwei Strahlen indem man je einen Repräsentanten beliebig herausnimmt und mit diesem rechnet. Das Ergebnis ist der Strahl bei dem man dann landet. Sagen wir $n = 12$ und es sind 23 und 14 markiert sowie die Summe 37. Die Strahlen, in denen sich diese Zahlen befinden sind etwas blasser markiert.
-- Beispiel (Wohldefiniertheit). Man kann eine Funktion nicht ohne weiteres so definieren, wie wir das gerade gemacht haben. Zum Beispiel: [x] ↦ ⌊x/3⌋. Zum Beispiel müsste gelten [3] ↦ 1 sowie [15] ↦ 5, obwohl [3] = [15] gilt (weil $3 ≡_n 15$).
-- Def: Wohldefiniertheit. [...]
-- Satz. Die Addition und Multiplikation in [def] sind wohldefiniert.
+- Abbildung: Aufgewickelte Spiraluhr und Vorstellung: Man verrechnet zwei Strahlen indem man je einen Repräsentanten beliebig herausnimmt und mit diesem rechnet. Das Ergebnis ist der Strahl bei dem man dann landet. Sagen wir $n = 12$ und es sind 23 und 14 markiert sowie die Summe 37. Die Strahlen, in denen sich diese Zahlen befinden, sind etwas blasser markiert.
+- Beispiel (Wohldefiniertheit). Man kann eine Funktion nicht ohne weiteres so definieren, wie wir das gerade gemacht haben. Zum Beispiel: [x] ↦ ⌊x/3⌋. Für $n = 12$ müsste dann [3] ↦ 1 sowie [15] ↦ 5 gelten, obwohl [3] = [15] gilt (weil $3 ≡_12 15$).
+- Def: Wohldefiniertheit. Eine Definition heißt *wohldefiniert*, wenn sie jedem Argument genau einen Wert zuordnet. Bei Definitionen über Repräsentanten heißt das: Das Ergebnis hängt nicht von der Wahl der Repräsentanten ab. (Das Wort kam schon in Kapitel 6 vor und kommt beim ggT wieder.) [...]
+- Satz. Die Addition, Subtraktion und Multiplikation in [def] sind wohldefiniert.
 - Beweis (nur für ⋅):  [...]
-- Notation: Für die Quotientenmenge $quot(Z,≡_n)$, ausgestattet mit Addition und Multiplikation, schreibt man auch $ℤ_n$. Statt $≡_n$ schreibt man nur $≡$ und schreibt $(mod n)$ neben die Gleichung, wenn $n$ nicht ohnehin aus dem Kontext hervorgeht.
-- Beobachtung: Gegeben sei ein Term mit Zahlen aus $ℤ$, Multiplikation, Addition und Division. Wollen wir das Ergebnis modulo $n$ auswerten, so können wir zu einem beliebigem Zeitpunkt auf dem Weg Zwischenergebnisse durch äquivalente ersetzen.
+- Notation: Für die Quotientenmenge $quot(ℤ,≡_n)$, ausgestattet mit Addition, Subtraktion und Multiplikation, schreibt man auch $ℤ_n$. Statt $≡_n$ schreibt man nur $≡$ und schreibt $(mod n)$ neben die Gleichung, wenn $n$ nicht ohnehin aus dem Kontext hervorgeht.
+- Beobachtung: Gegeben sei ein Term mit Zahlen aus $ℤ$, Multiplikation, Addition und Subtraktion. Wollen wir das Ergebnis modulo $n$ auswerten, so können wir zu einem beliebigen Zeitpunkt auf dem Weg Zwischenergebnisse durch äquivalente ersetzen.
     - 19⋅27⋅10+8 ≡ 5⋅(-1)⋅3+1 = -14 ≡ 0 (mod 7).
+    - Vorsicht bei Potenzen: Die Basis darf man ersetzen, den Exponenten nicht. Modulo 3 gilt $2^4 = 16 ≡ 1$ und $4 ≡ 1$, aber $2^1 = 2 ≢ 1$.
 
 == Kongruenzgleichungen
 
-=== Euklidischer Algorithmus
+=== Inverse modulo $n$
 
 - Beispiel: Lösen von Gleichungen
   - Betrachte die Gleichung 4x + 3 = 5
     - Umstellen: 4x = 2
-    - Im Rellen gibt es eine Lösung durch teilen: x = 1/2
+    - Im Reellen gibt es eine Lösung durch Teilen: x = 1/2
     - Auf den ganzen Zahlen gibt es keine Lösung (weil 1/2 ∉ ℤ)
     - Modulo 8 gibt es keine Lösung. Mit 4x kriegt man nur {0,4} hin, man bräuchte aber 2.
     - Modulo 9 gibt es eine Lösung x = 5
       - Systematisch: $4⋅7 = 28 ≡ 1 (mod 9)$. In diesem Sinne ist 7 ein _multiplikatives Inverses_ zu 4 (modulo 9):
-      $ 4x ≡ a (mod 9) ⇒ 4⋅x⋅7 ≡ 7⋅a (mod 9) ⇒ x ≡ 7⋅a (mod 9). $
+      $ 4x ≡ a (mod 9) ⇔ 4⋅x⋅7 ≡ 7⋅a (mod 9) ⇔ x ≡ 7⋅a (mod 9). $
       Für $a = 2$ wie oben ergibt sich also die Lösung $x := 7⋅2 ≡_9 5$.
     - Frage: Wann gibt es zu a eine Zahl s mit a⋅s ≡ 1 (mod n)? Wie findet man sie?
 - Satz (einfacheKongruenz): Sei n ∈ ℕ⁺ und a ∈ ℤ. Es gibt genau dann ein s ∈ ℤ mit a⋅s ≡ 1 (mod n), wenn ggT(a,n) = 1.
+
+=== ggT, Euklidischer Algorithmus und Lemma von Bézout
+
 - Definition
   • ggT(a,b) := max { x ∈ ℕ | x divides a ∧ x divides b} für a,b ∈ ℤ, (a,b) ≠ (0,0), sowie ggT(0,0) := 0.
 - Beispiel: ggT(6,10) = 2, ggT(-18,27) = 9, ggT(10,0) = 10, ggT(0,0) = 0
@@ -4297,7 +4301,7 @@
   - Ist a < b, so vertauscht der erste Schritt die Argumente.
   - Beispiel: ggT(7,11) = ggT(11,7) = ggT(7,4) = ggT(4,3) = ggT(3,1) = ggT(1,0) = 1.
 - Satz (Lemma von Bézout und erweiterter Euklidischer Algorithmus): Seien a,b ∈ ℤ und g := ggT(a,b). Dann gibt es s,t ∈ ℤ mit s⋅a + t⋅b = g.
-- Man führt den Euklidischen Algorithmus aus. Für jede Zahl $z$, die irgendwas als Argument in ggT(⋅,⋅) auftritt, berechnet man Koeffizienten $s_z$ und $t_z$ sodass $s_z⋅a + t_z⋅b = z$ gilt. Für die Startwerte $a$ und $b$ nimmt man $(s_a,t_a) = (1,0)$ und $(s_b,t_b) = (0,1)$. Die Koeffizienten für alle weiteren Zahlen ergeben sich entlang der Rechnung. Man sieht das am besten am Beispiel:
+- Man führt den Euklidischen Algorithmus aus. Für jede Zahl $z$, die irgendwann als Argument in ggT(⋅,⋅) auftritt, berechnet man Koeffizienten $s_z$ und $t_z$ sodass $s_z⋅a + t_z⋅b = z$ gilt. Für die Startwerte $a$ und $b$ nimmt man $(s_a,t_a) = (1,0)$ und $(s_b,t_b) = (0,1)$. Jede weitere Zeile entsteht als „vorletzte Zeile minus $q$ mal letzte Zeile“ mit $q := ⌊z_"vorletzte" / z_"letzte"⌋$, und zwar in allen Spalten gleichzeitig. Erfüllen die beiden alten Zeilen $s_z⋅a + t_z⋅b = z$, so erfüllt auch die neue Zeile diese Gleichung. Man sieht das am besten am Beispiel:
 
 Tabelle:
 Spalten: z,  s_z, t_z, Entstehung von z
@@ -4305,13 +4309,15 @@ Spalten: z,  s_z, t_z, Entstehung von z
         78 =  0⋅a  +1⋅b, Eingabe b = 78
         21 =  1⋅a  -1⋅b, 21 = 99 - 78
         15 = -3⋅a  +4⋅b, 15 = 78 - 3⋅21
-        …
+         6 =  4⋅a  -5⋅b,  6 = 21 - 1⋅15
+         3 =-11⋅a +14⋅b,  3 = 15 - 2⋅6
+         0,               0 = 6 - 2⋅3, fertig: ggT(99,78) = 3 = -11⋅99 + 14⋅78
 Bei den Gleichungen die Zeichen "=" "⋅a" und "⋅b" ausgrauen (die Werte $s_z$ und $t_z$ sind ja nur die Koeffizienten).
 
 - Beweis von einfacheKongruenz
   (⇒) 
   $
-       &a⋅s ≡ 1 (mod n)
+       &a⋅s ≡ 1 (mod n)\
     ⇔ &∃k ∈ ℤ: a⋅s + k⋅n = 1
   $
   Sei nun $g ∈ ℕ$ ein gemeinsamer Teiler von $a$ und $n$. Er teilt die linke Seite $a⋅s+k⋅n$, also auch die rechte Seite. Also ist $g = 1$. Damit ist $"ggT"(a,n) = 1$.
@@ -4321,29 +4327,32 @@ Bei den Gleichungen die Zeichen "=" "⋅a" und "⋅b" ausgrauen (die Werte $s_z$
 
 - Beispiel (Simultane Kongruenz): Gesucht ist x mit x ≡ 2 (mod 3), x ≡ 3 (mod 5), x ≡ 2 (mod 7).
 - Definition: $a,b$ heißen teilerfremd, wenn $"ggT"(a,b) = 1$.
-- Satz (Chinesischer Restsatz): Seien $n_1,n_2 ∈ ℕ⁺$ teilerfremd, $n := n_1 ⋅n_2$ und $a_1 ∈ {0,…,n_1 - 1}$, $a_2 ∈ {0,…,n_2 - 1}$. Dann gibt es eine eindeutige Zahl $x ∈ {0,…,n-1}$ mit $x ≡ a₁ (mod n_1)$ und $x ≡ a₂ (mod n_2)$.
-  - Existenz: Nach Lemma und Bézout gibt es $s,t ∈ ℤ$ mit $s n₁ + t n₂ = 1$. Diese Zahlen sind eine Art Inverse:
-  $ 
+- Satz (Chinesischer Restsatz): Seien $n_1,n_2 ∈ ℕ⁺$ teilerfremd und $n := n_1 ⋅ n_2$. Dann gibt es zu allen $a_1, a_2 ∈ ℤ$ ein $a ∈ ℤ$, sodass für alle $x ∈ ℤ$ gilt:
+  $ x ≡ a_1 med (mod n_1) ∧ x ≡ a_2 med (mod n_2) quad ⇔ quad x ≡ a med (mod n). $
+  - Konstruktion von $a$: Nach Bézout gibt es $s,t ∈ ℤ$ mit $s n₁ + t n₂ = 1$. Diese Zahlen sind eine Art Inverse:
+  $
     t n₂ ≡ 1 (mod n_1)\
     s n₁ ≡ 1 (mod n_2)
   $
-   Wir setzen $x := (a₂ s n₁ + a₁ t n₂) mod n$. Dann gilt wie gewünscht:
+   Wir setzen $a := a₂ s n₁ + a₁ t n₂$. Dann gilt:
   $
-    x ≡ a₂s n₁ + a₁ t n₂ ≡ a₁ t n₂ ≡ a₁ (mod n_1)\
-    x ≡ a₂s n₁ + a₁ t n₂ ≡ a₂ s n₁ ≡ a₂ (mod n_2).
+    a ≡ a₁ t n₂ ≡ a₁ (mod n_1)\
+    a ≡ a₂ s n₁ ≡ a₂ (mod n_2).
   $
-  - Eindeutigkeit durch Zählen: Seien $n₁$ und $n₂$ fest. Wir betrachten die Abbildung $ f : {0,…,n-1} → {0,…,n_1-1} × {0,…,n_2-1}, quad x ↦ (x mod n_1, x mod n_2). $
-  Die Abbildung ist nach dem ersten Teil des Beweises surjektiv. Weil Definitions- und Wertemenge gleich groß sind, ist die Abbildung auch injektiv.
-- Beispiel (Lösung der Simultanen Kongrenz):
-  Da die Zahlen $3,5,7$ paarweise teilerfremd sind (d.h. je zwei Zahlen sind teilerfremd), können wir durch zweifache Anwendung des chinesischen Restsatzes eine Lösung für die geforderte Kongruenz finden:
-  $ 
-    x ≡ 2 (mod 3) ∧ x ≡ 3 (mod 5) ⇔ x ≡ 8 (mod 15)\
-    #[Claude: dekoriere die Zahlen 2,3,3,5 mit a₁,n₂,a₂,n₂, z.B. als underbrace]\
-    x ≡ 8 (mod 15) ∧ x ≡ 2 (mod 7) ⇔ x ≡ 23 (mod 105)\
-    #[Claude: ditto]
+  - „⇐“: Aus $x ≡ a med (mod n)$ folgt wegen $n_i | n$ auch $x ≡ a ≡ a_i med (mod n_i)$ für $i = 1,2$.
+  - „⇒“ durch Zählen: Wir betrachten die Abbildung $ f : {0,…,n-1} &→ {0,…,n_1-1} × {0,…,n_2-1},\ z &↦ (z mod n_1, z mod n_2). $
+  Sie ist surjektiv: Zu $(r_1, r_2)$ liefert die Konstruktion (mit $a_i := r_i$) ein $a$, und $f(a mod n) = (r_1, r_2)$. Definitions- und Wertemenge sind gleichmächtig (beide haben $n = n_1 ⋅ n_2$ Elemente), daher ist jede Surjektion auch injektiv (vgl. @endlichInjSurj).
+  Erfüllt nun $x$ beide Kongruenzen, so gilt $f(x mod n) = (a_1 mod n_1, a_2 mod n_2) = f(a mod n)$. Wegen Injektivität folgt $x mod n = a mod n$, also $x ≡ a med (mod n)$.
+- Beispiel (Lösung der simultanen Kongruenz):
+  Wegen $"ggT"(3,5) = 1$ und $"ggT"(15,7) = 1$ können wir den chinesischen Restsatz zweimal anwenden:
   $
-  Man kann sich auch vorstellen: Der chinesische Restsatz erlaubt es zwei Kongruenzgleichung modulo teilerfremder Zahlen $n₁$ und $n₂$ zu einer Kongruenzgleichung modulo $n₁⋅n₂$ zusammenzufassen. Durch Iteration ergibt sich:
-- Satz: Allgemeiner chinesischer Restsatz.
+    x ≡ underbrace(2, a_1) med \(mod underbrace(3, n_1)\) ∧ x ≡ underbrace(3, a_2) med \(mod underbrace(5, n_2)\) &⇔ x ≡ underbrace(8, a) med \(mod underbrace(15, n)\)\
+    x ≡ underbrace(8, a_1) med \(mod underbrace(15, n_1)\) ∧ x ≡ underbrace(2, a_2) med \(mod underbrace(7, n_2)\) &⇔ x ≡ underbrace(23, a) med \(mod underbrace(105, n)\)
+  $
+  Man kann sich auch vorstellen: Der chinesische Restsatz erlaubt es, zwei Kongruenzgleichungen modulo teilerfremder Zahlen $n₁$ und $n₂$ zu einer Kongruenzgleichung modulo $n₁⋅n₂$ zusammenzufassen. Durch Iteration ergibt sich:
+- Satz (Chinesischer Restsatz, allgemein): Seien $n_1,…,n_k ∈ ℕ⁺$ paarweise teilerfremd (d.h. je zwei sind teilerfremd) und $n := n_1 ⋯ n_k$. Dann gibt es zu allen $a_1,…,a_k ∈ ℤ$ ein $a ∈ ℤ$, sodass für alle $x ∈ ℤ$ gilt:
+  $ x ≡ a_i med (mod n_i) "für alle" i ∈ {1,…,k} quad ⇔ quad x ≡ a med (mod n). $
+  Ohne Beweis. Man fasst wie im Beispiel die Kongruenzen nacheinander zusammen.
 ]
 
 
