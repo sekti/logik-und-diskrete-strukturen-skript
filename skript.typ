@@ -4,7 +4,7 @@
 // Nur ein Kapitel setzen, z.B. 5 (im Editor deutlich schneller); none = alles.
 // Lange Kapitel sind in Teile gespalten: 5.2 setzt nur Teil 2 von Kapitel 5.
 // Auf der Kommandozeile hat „--input kapitel=5“ (oder 5.2) bzw. „--input kapitel=alle“ Vorrang.
-#let nurKapitel = if "kapitel" in sys.inputs { if sys.inputs.kapitel == "alle" { none } else { sys.inputs.kapitel } } else { 9 }
+#let nurKapitel = if "kapitel" in sys.inputs { if sys.inputs.kapitel == "alle" { none } else { sys.inputs.kapitel } } else { 10 }
 
 // imports
   #import "@preview/ctheorems:2.0.0": *
@@ -4593,18 +4593,32 @@
 
 = Algebraische Strukturen
 
-- Motivation: Verallgemeinerungen von Zahlen
-  - Welche Eigenschaften haben welche Konsequenzen, was wenn diese Eigenschaften fehlen?
-  - Können wir die zahlenähnlichen Strukturen klassifizieren?
-  - Beispiele in Python: Stringkonkatenation, Modulorechnung mod 2^32, Floatingpoint Zahlen, max, min.
-    - Bemerkung: Floatingpoint-Addition ist nicht assoziativ — ein Beispiel dafür, dass Rechenregeln nicht selbstverständlich sind.
-- Laufendes Beispiel: Zahlen modulo n ∈ ℕ.
+In der Schule rechnet man vor allem mit reellen Zahlen. Man kann aber auch mit anderen Objekten rechnen. Manche Rechenregeln gelten weiterhin, andere gehen irgendwie „kaputt“. Hier sind einige einfache Beispiel. (als Tabelle:)
+  Vektoren: 3⋅(1,2)+(5,-2) = ...
+  Matrizen: [zwei Beispiel 2 × 2 Matrizen multiplizieren]
+  Funktionen aus $ℕ^ℕ$: (n ↦ n²) ∘ (n ↦ 2n) = (n ↦ 4n²)
+  Strings: "Hello" + "World" = "HelloWorld"
+                     `4*"hi" = "hihihihi"`
+  $ℤ$: 127 + 1 = 128
+  `int8`: `127 + 1 = -128, 64*4 = 0`
+  $ℝ$: 3⋅0.1 = 0.3
+  64-bit float-Werte: `3*0.1 = 0.30000000000000004`
+  komplexe Zahlen: $e^(2π i) = 1$
+
+Ein Ziel im Folgenden wird es sein diese und weitere Strukturen anhand der Rechenregeln zu klassifizieren die wie gewohnt gelten. Die wichtigsten Begriffe dabei sind Gruppe, Ring und Körper.
+Sie können sich das wie einen mathematischen Industriestandard vorstellen: Hat ein Gerät einen USB-C Anschluss, können Sie es problemlos laden, ist eine Struktur ein Körper, so können Sie problemlos lineare Gleichungen lösen.
+
+Ein wichtiges Beispiel ist die Modulorechnung, 
 
 == Rechnen mit Restklassen <sec:rechnenRestklassen>
 
-#skript[
-  Addition, Subtraktion und Multiplikation sind auf den ganzen Zahlen definiert. Wir übertragen sie jetzt auf die Restklassen aus @restklassen.
-]
+Bislang war Modulorechnung für uns, dass wir mit Elementen der (unendlichen) Menge $ℤ$ rechnen, aber nur die Äquivalenzklasse des Ergebnisses angeschaut haben. Im Folgenden ist es wichtig, dass es Modulo $n$ nur $n$ verschiedene Werte gibt, und wir wollen als mit $=$ statt mit $≡$ ausdrücken.
+
+Eine einfache Möglichkeit wäre es ausschließlich mit den Zahlen ${0,…,n-1}$ zu arbeiten, das heißt Zwischenergebnisse immer sofort in den erlaubten Zahlenbereich zurück zu verschieben. Das ist aber unbequem, zum Beispiel es manchmal praktisch mit $-1$ statt $n-1$ schreiben zu dürfen.
+
+Wir verwenden daher eine praktische (wenn auch gewöhnungsbedürftige) Sichtweise, wo wir mit den $n$ Elementen von $quot(ℤ,≡_n)$ rechnen, also den jeweils unendlich großen Restklassen. Dafür müssen wir definieren, was die Rechenoperationen mit solchen Mengen machen sollen.
+
+TODO: Intro zu lang?
 
 #definition[Rechnen mit Restklassen][
   Sei $n ∈ ℕ⁺$. Für $x, y ∈ ℤ$ setzen wir
