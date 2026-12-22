@@ -49,7 +49,7 @@
   // (radial) und den Abstand benachbarter Zahlen (entlang der Spirale)
   let windung = if gedreht { 30 } else { 14 }
   let groesse(t) = calc.min(schrift / 1pt,
-    windung * (radius(t + n / 2) - radius(t - n / 2)), 7.5 * radius(t)) * 1pt
+    windung * (radius(t + n / 2) - radius(t - n / 2)), 6 * radius(t)) * 1pt
   let drehung(t) = if gedreht { -t * 360deg / n } else { 0deg }
   let zahl(k) = if k < 0 [−#(-k)] else [#k]
   let rmax = radius(bis) + 0.4
@@ -72,7 +72,7 @@
   for j in range(n) {
     let w = uhrwinkel(j, n)
     if j in markierteKlassen {
-      let b = 4deg
+      let b = 8deg
       line((0, 0), (w - b, rmax), (w + b, rmax), close: true, stroke: none,
         fill: farbe.lighten(80%))
     } else {
