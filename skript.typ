@@ -4573,9 +4573,6 @@
 
 ]
 
-#skript[
-]
-
 #beispiel[Lösung von @bspSimultan][
   Gegeben sind Kongruenzen modulo $3$, $5$ und $7$. Die ersten beiden fassen wir zu einer Kongruenz modulo $15$ zusammen. Zusammen mit der letzten ergibt sich eine Kongruenz modulo $105$. Die Rechnungen lassen wir weg:
   $
@@ -4610,15 +4607,22 @@ Sie können sich das wie einen mathematischen Industriestandard vorstellen: Hat 
 
 Ein wichtiges Beispiel ist die Modulorechnung, 
 
-== Rechnen mit Restklassen <sec:rechnenRestklassen>
+== Rechnen mit Restklassen
+<sec:rechnenRestklassen>
 
-Bislang war Modulorechnung für uns, dass wir mit Elementen der (unendlichen) Menge $ℤ$ rechnen, aber nur die Äquivalenzklasse des Ergebnisses angeschaut haben. Im Folgenden ist es wichtig, dass es Modulo $n$ nur $n$ verschiedene Werte gibt, und wir wollen als mit $=$ statt mit $≡$ ausdrücken.
+Es gibt verschiedene Sichtweisen auf die Modulorechnung. Zwei davon haben wir schon gesehen, die dritte ist neu.
+  / Uhr.: Wir rechnen mit Zahlen in ${0,…,n-1}$. Verlässt man den Bereich in eine Richtung, kommt man von der anderen Seite wieder rein.
+  / Spirale.: Wir rechnen mit Zahlen aus $ℤ$, aber Ergebnisse vergleichen wir mit $≡_n$ statt mit $=$.
+  / Strahlen.: Wir rechnen mit den Restklassen $[0]$, $[1]$, $…$, $[n-1]$ anstatt mit einzelnen Vertretern. Dafür müssen wir aber noch definieren, was zum Beispiel $[1]+[3]$ bedeuten soll.
 
-Eine einfache Möglichkeit wäre es ausschließlich mit den Zahlen ${0,…,n-1}$ zu arbeiten, das heißt Zwischenergebnisse immer sofort in den erlaubten Zahlenbereich zurück zu verschieben. Das ist aber unbequem, zum Beispiel es manchmal praktisch mit $-1$ statt $n-1$ schreiben zu dürfen.
+Todo:
+  Zwei Kopien des Spiralbilds des letzten Kapitels.
+  Die Kopie in Kapitel 9: Darstellung der Restklasse [2] als ein Strahl.
+  Die Kopie hier:
+    • Ein gebogener Streifen markiert die Zahlen 0,…,11 in Rot. In der Uhrsichtweise gibt es nur diese Zahlen.
+    • Für die Spiralsichtweise nichts weiter markiert, es gibt ja einfach alle Zahlen.
+    • Für die Strahlensichtweise sind drei Strahlen markiert, nämlich [11], [2] und [1], es gilt schließlich [11]+[2]=[1].
 
-Wir verwenden daher eine praktische (wenn auch gewöhnungsbedürftige) Sichtweise, wo wir mit den $n$ Elementen von $quot(ℤ,≡_n)$ rechnen, also den jeweils unendlich großen Restklassen. Dafür müssen wir definieren, was die Rechenoperationen mit solchen Mengen machen sollen.
-
-TODO: Intro zu lang?
 
 #definition[Rechnen mit Restklassen][
   Sei $n ∈ ℕ⁺$. Für $x, y ∈ ℤ$ setzen wir
