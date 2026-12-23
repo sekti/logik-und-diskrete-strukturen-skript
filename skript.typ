@@ -4590,17 +4590,41 @@
 
 = Algebraische Strukturen
 
-In der Schule rechnet man vor allem mit reellen Zahlen. Man kann aber auch mit anderen Objekten rechnen. Manche Rechenregeln gelten weiterhin, andere gehen irgendwie „kaputt“. Hier sind einige einfache Beispiel. (als Tabelle:)
-  Vektoren: 3⋅(1,2)+(5,-2) = ...
-  Matrizen: [zwei Beispiel 2 × 2 Matrizen multiplizieren]
-  Funktionen aus $ℕ^ℕ$: (n ↦ n²) ∘ (n ↦ 2n) = (n ↦ 4n²)
-  Strings: "Hello" + "World" = "HelloWorld"
-                     `4*"hi" = "hihihihi"`
-  $ℤ$: 127 + 1 = 128
-  `int8`: `127 + 1 = -128, 64*4 = 0`
-  $ℝ$: 3⋅0.1 = 0.3
-  64-bit float-Werte: `3*0.1 = 0.30000000000000004`
-  komplexe Zahlen: $e^(2π i) = 1$
+In der Schule rechnet man vor allem mit reellen Zahlen. Man kann aber auch mit anderen Objekten rechnen. Manche Rechenregeln gelten weiterhin, andere gehen irgendwie „kaputt“. @abbRechenbeispiele zeigt einige einfache Beispiele.
+
+#abbildung(caption: [Rechnen mit verschiedenen Objekten. Die Code-Beispiele sind in Python geschrieben. Dabei steht `int8` für ganze Zahlen, die in 8 Bit gespeichert werden (etwa `numpy.int8`), und `float` für Gleitkommazahlen mit 64 Bit.])[
+  #show raw: set text(size: 0.85em)
+  #show math.equation.where(block: true): set align(left)
+  #table(
+    columns: (auto, 1fr, auto),
+    align: left + horizon,
+    table.header[*Objekte*][*Beispiel*][*Auffällig*],
+    table.hline(),
+    [Vektoren], [$3 ⋅ (1, 2) + (5, -2) = (8, 4)$], [Zahl mal Vektor],
+    [Matrizen],
+      grid(row-gutter: 6pt,
+        $ mat(1, 1; 0, 1) mat(1, 0; 1, 1) = mat(2, 1; 1, 1) $,
+        $ mat(1, 0; 1, 1) mat(1, 1; 0, 1) = mat(1, 1; 1, 2) $),
+      [$A B ≠ B A$],
+    [Funktionen \ $ℕ → ℕ$],
+      [$f(n) = n²$, $g(n) = 2n$: \
+       $f ∘ g = (n ↦ 4n²)$ \
+       $g ∘ f = (n ↦ 2n²)$],
+      [$f ∘ g ≠ g ∘ f$],
+    [Strings],
+      [`"Hello"+"World" == "HelloWorld"` \
+       `4*"hi" == "hihihihi"`],
+      [Zahl mal String; \ kein $-$ und kein $÷$],
+    [$ℤ$], [$127 + 1 = 128$], [],
+    [`int8`], [`127+1 == -128` \ `64*4 == 0`], [Überlauf; \ $a b = 0$ mit $a, b ≠ 0$],
+    [$ℝ$], [$3 ⋅ 0.1 = 0.3$], [],
+    [`float`],
+      [`3*0.1 == 0.30000000000000004` \
+       `(0.1+0.2)+0.3 != 0.1+(0.2+0.3)`],
+      [Rundungsfehler; \ nicht assoziativ],
+    [$ℂ$], [$e^(2π i) = 1$, #h(0.5em) $i² = -1$], [Quadrat negativ],
+  )
+]<abbRechenbeispiele>
 
 Ein Ziel im Folgenden wird es sein diese und weitere Strukturen anhand der Rechenregeln zu klassifizieren die wie gewohnt gelten. Die wichtigsten Begriffe dabei sind Gruppe, Ring und Körper.
 Sie können sich das wie einen mathematischen Industriestandard vorstellen: Hat ein Gerät einen USB-C Anschluss, können Sie es problemlos laden, ist eine Struktur ein Körper, so können Sie problemlos lineare Gleichungen lösen.
