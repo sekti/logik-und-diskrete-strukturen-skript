@@ -4590,9 +4590,11 @@
 
 = Algebraische Strukturen
 
-In der Schule rechnet man vor allem mit reellen Zahlen. Man kann aber auch mit anderen Objekten rechnen. Manche Rechenregeln gelten weiterhin, andere gehen irgendwie „kaputt“. @abbRechenbeispiele zeigt einige einfache Beispiele.
+#bemerkung(slides: "titel")[Rechnen mit Dingen, die keine Zahlen sind][
+  In der Schule rechnet man vor allem mit reellen Zahlen. Man kann aber auch mit anderen Objekten rechnen. Manche Rechenregeln gelten weiterhin, andere gehen irgendwie „kaputt“. @abbRechenbeispiele zeigt einige einfache Beispiele.
+]
 
-#abbildung(caption: [Rechnen mit verschiedenen Objekten. Die Code-Beispiele sind in Python geschrieben. Dabei steht `int8` für ganze Zahlen, die in 8 Bit gespeichert werden (etwa `numpy.int8`), und `float` für Gleitkommazahlen mit 64 Bit.])[
+#abbildung(slides: 1, caption: [Rechnen mit verschiedenen Objekten. Die Code-Beispiele sind in Python geschrieben. Dabei steht `int8` für ganze Zahlen, die in 8 Bit gespeichert werden (etwa `numpy.int8`), und `float` für Gleitkommazahlen mit 64 Bit.])[
   #show raw: set text(size: 0.85em)
   #show math.equation.where(block: true): set align(left)
   #table(
@@ -4622,22 +4624,26 @@ In der Schule rechnet man vor allem mit reellen Zahlen. Man kann aber auch mit a
       [`3*0.1 == 0.30000000000000004` \
        `(0.1+0.2)+0.3 != 0.1+(0.2+0.3)`],
       [Rundungsfehler; \ nicht assoziativ],
-    [$ℂ$], [$e^(2π i) = 1$, #h(0.5em) $i² = -1$], [Quadrat negativ],
+    [$ℂ$], [$i² = -1$, #h(0.5em) $e^(2π i) = 1$], [Quadrat negativ],
   )
 ]<abbRechenbeispiele>
 
-Ein Ziel im Folgenden wird es sein diese und weitere Strukturen anhand der Rechenregeln zu klassifizieren die wie gewohnt gelten. Die wichtigsten Begriffe dabei sind Gruppe, Ring und Körper.
-Sie können sich das wie einen mathematischen Industriestandard vorstellen: Hat ein Gerät einen USB-C Anschluss, können Sie es problemlos laden, ist eine Struktur ein Körper, so können Sie problemlos lineare Gleichungen lösen.
-
-Ein wichtiges Beispiel ist die Modulorechnung, 
+#bemerkung(slides: "titel")[„Mathematische Industriestandards“][
+  Ein Ziel im Folgenden wird es sein, diese und weitere Strukturen anhand der Rechenregeln zu klassifizieren, die wie gewohnt gelten. Die wichtigsten Begriffe dabei sind Gruppe, Ring und Körper.
+  Sie können sich das wie einen mathematischen Industriestandard vorstellen: Hat ein Gerät einen USB-C-Anschluss, können Sie es problemlos laden. Ist eine Struktur ein Körper, so können Sie problemlos lineare Gleichungen lösen.
+]
+#skript[
+  Ein wichtiges Beispiel ist die Modulorechnung, die wir noch leicht anders fassen müssen.
+]
 
 == Rechnen mit Restklassen
 <sec:rechnenRestklassen>
 
-Es gibt verschiedene Sichtweisen auf die Modulorechnung. Zwei davon haben wir schon gesehen, die dritte ist neu.
+#bemerkung[Sichtweisen auf die Modulorechnung][
   / Uhr.: Wir rechnen mit Zahlen in ${0,…,n-1}$. Verlässt man den Bereich in eine Richtung, kommt man von der anderen Seite wieder rein.
   / Spirale.: Wir rechnen mit Zahlen aus $ℤ$, aber Ergebnisse vergleichen wir mit $≡_n$ statt mit $=$.
-  / Strahlen.: Wir rechnen mit den Restklassen $[0]$, $[1]$, $…$, $[n-1]$ anstatt mit einzelnen Vertretern. Dafür müssen wir aber noch definieren, was zum Beispiel $[1]+[3]$ bedeuten soll.
+  / Strahlen.: Wir rechnen mit den Restklassen $[0]$, $[1]$, $…$, $[n-1]$ anstatt mit einzelnen Vertretern. Dafür müssen wir aber noch definieren, was zum Beispiel $[1]+[3]$ bedeuten soll. Das kommt jetzt.
+]
 
 #abbildung(caption: [Drei Sichtweisen auf die Modulorechnung für $n = 12$. Die Uhr kennt nur die rot unterlegten Zahlen $0, …, 11$. Die Spirale enthält alle ganzen Zahlen, etwa $14 + 23 = 37$. Bei den Strahlen rechnet man mit ganzen Restklassen: $[2] + [11] = [1]$.])[
   #spiralbild(strahlen: (11, 2, 1), streifen: (0, 11))
@@ -4645,17 +4651,17 @@ Es gibt verschiedene Sichtweisen auf die Modulorechnung. Zwei davon haben wir sc
 
 
 #definition[Rechnen mit Restklassen][
-  Sei $n ∈ ℕ⁺$. Für $[x],[y] ∈ quot(ℤ,≡_n)$ definieren wir:
-  $ [x] + [y] := [x + y], quad -[x] := [-x] quad [x] - [y] := [x - y], quad [x] ⋅ [y] := [x ⋅ y]. $
+  Seien $n ∈ ℕ⁺$ sowie $[x],[y] ∈ quot(ℤ,≡_n)$. Wir definieren:
+  $ [x] + [y] := [x + y], quad -[x] := [-x], quad [x] - [y] := [x - y], quad [x] ⋅ [y] := [x ⋅ y]. $
 ]<restklassenOperationen>
 
 #beobachtung[Die Operationen sind wohldefiniert][
-  Wir schauen die Operation „$+$“ nochmal genauer an. Die Summe $K = K₁ + K₂$ zweier Restklassen $K₁,K₂ ∈ quot(ℤ,≡_n)$ wird wie folgt bestimmt
+  Wir schauen die Operation „$+$“ nochmal genauer an. Die Summe $K = K₁ + K₂$ zweier Restklassen $K₁,K₂ ∈ quot(ℤ,≡_n)$ wird wie folgt bestimmt:
   + Wähle einen Repräsentanten $x ∈ K₁$ beliebig.
   + Wähle einen Repräsentanten $y ∈ K₂$ beliebig.
   + Berechne $z := x+y$ in $ℤ$.
   + Bilde die Klasse $K := [z]$ bezüglich $≡_n$.
-  Potentiell problematisch ist hier „wähle … beliebig“. Wenn das Ergebnis $K$ abhängig von der getroffenen Wahl verschieden ausfallen kann, wäre $K$ nicht _wohldefiniert_#footnote[Das Wort ist uns in @endlicheMenge schon mal begegnet.]. Tatsächlich beeinflusst die Wahl aber nur das Zwischenergebnis $z$, nicht das Endergebnis $K$ (siehe @zwischenergebnisse).
+  Potentiell problematisch ist hier „wähle … beliebig“. Wenn das Ergebnis $K$ abhängig von der getroffenen Wahl verschieden ausfallen könnte, wäre „$+$“ nicht _wohldefiniert_#footnote[Das Wort ist uns in @endlicheMenge schon mal begegnet.]. Tatsächlich beeinflusst die Wahl aber nur das Zwischenergebnis $z$, nicht das Endergebnis $K$ (siehe @wohldefiniertEndlich).
 ]
 
 #notation[$ℤ_n$][
@@ -4664,12 +4670,12 @@ Es gibt verschiedene Sichtweisen auf die Modulorechnung. Zwei davon haben wir sc
 
 #uebung[
   Beantworten Sie folgende Verständnisfragen.
-  + Wieviele Elemente hat $ℤ_n$?
+  + Wie viele Elemente hat $ℤ_n$?
   + Seien $a,b,c ∈ ℤ_n$. Wie schreibt man auf, dass $a$ und $b$ sich zu $c$ summieren?
 ]
 
 #loesung[
-  + Genau $n$ Elemente, nämlich $[0]$, $[1]$, … , $[n-1]$.
+  + Genau $n$ Elemente, nämlich $[0]$, $[1]$, …, $[n-1]$.
   + $a+b = c$. Hierbei kommt „$+$“ aus @restklassenOperationen und „$=$“ ist die Gleichheit von Mengen.
 ]
 
