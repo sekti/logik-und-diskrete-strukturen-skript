@@ -3103,7 +3103,7 @@
 
 #bemerkung(slides: "titel")[Wohldefiniertheit][
   Die Zahl $n$ in @endlicheMenge ist eindeutig bestimmt. Denn wäre $A$ gleichmächtig zu ${1,…,n}$ und gleichmächtig zu ${1,…,m}$ mit $m < n$, dann wären ${1,…,m}$ und ${1,…,n}$ gleichmächtig, im Widerspruch zu @endlichKette.
-]
+]<wohldefiniertEndlich>
 
 #satz[Die Schreibweisen passen zusammen][
   #set enum(numbering: "(1)")
@@ -4675,53 +4675,267 @@
 
 == Übersicht Algebraische Strukturen
 
-- Def: Verknüpfung / Operation und Schreibweise
-- Def Eigenschaften von Operationen
-  - assoziativ
-  - kommutativ
-- Def: neutrales Element
-- Def: inverses Element
-- Def: Distributivität zweier Operationen (beidseitig definieren)
-- Tabellarische Übersicht über
-  - Magma, Halbgruppe, Monoid (sächlich), Gruppe, abelsche Gruppe, Ring (mit 1), Körper
-  - Die Tabelle soll als Definition dienen, keine separaten Definitionen für jede Einzelstruktur,.
-- Beispiele, tabellarisch.
-  → Jeweils Haken setzen bei den entsprechenden Eigenschaften:
-  → Eine Spalte die sagt was also vorliegt (z.B. Gruppe oder Ring)
-  Mögliche Beispiele (Bemerkungen stehen als Text außerhalb der Tabelle):
-  - ∪ auf Mengen
-  - floating point Addition
-  - (ℤ,-)
-  - max / min auf ℕ
-  - max / min auf ℕ ∪ {∞}
-  - ℤ,+
-  - (ℝ,+,⋅)
-  - ⋅/+ auf ℕ₀
-  - A^A mit ∘
-  - Bijektionen A^A mit ∘
-  - Zahlen Modulo n
-  - Addition auf int8
-  - Strings mit Konkatenation (in der Bemerkung: *Freies Monoid* sagen)
-  - Operationen auf Rubik's Cube (als Ausblick; Tabelle ausfüllen, aber Erklärung ungenau).
+// Tabelle mit den Eigenschaften einer bzw. zweier Verknüpfungen. Jede Zeile ist
+// (Name, Kürzel) oder (Name, Kürzel, Ergebnis); `none` erzeugt eine Trennlinie.
+// Das Kürzel enthält 9 Zeichen ✓, ✗, – oder _ (leer); „|“ dient nur der Lesbarkeit.
+#let strukturTabelle(spalte, also: none, ..zeilen) = {
+  let senkrecht(t) = rotate(-90deg, reflow: true, t)
+  let eigenschaften(invers) = ([assoziativ], [neutral], invers, [kommutativ]).map(senkrecht)
+  let mitAlso = also != none
+  let zellen = ()
+  for z in zeilen.pos() {
+    if z == none { zellen.push(table.hline(stroke: 0.4pt)); continue }
+    zellen.push(z.at(0))
+    for c in z.at(1).clusters().filter(c => c != "|") {
+      zellen.push(if c == "_" [] else [#c])
+    }
+    if mitAlso { zellen.push(z.at(2)) }
+  }
+  table(
+    columns: (auto,) + (1.5em,) * 9 + if mitAlso { (auto,) } else { () },
+    align: (x, y) => (if x == 0 or x == 10 { left } else { center })
+      + (if y <= 1 { bottom } else { horizon }),
+    inset: (x: 4pt, y: 3pt),
+    stroke: (x, y) => (left: if x in (1, 5, 9, 10) { 0.4pt } else { none }),
+    table.header(
+      table.cell(rowspan: 2, align: left + bottom, spalte),
+      table.cell(colspan: 4)[$∘$ bzw. $+$],
+      table.cell(colspan: 4)[$⋅$],
+      table.cell(rowspan: 2, align: center + bottom, senkrecht[distributiv]),
+      ..if mitAlso { (table.cell(rowspan: 2, align: left + bottom, also),) } else { () },
+      ..eigenschaften([invers]),
+      ..eigenschaften([invers ($a ≠ 0$)]),
+    ),
+    table.hline(stroke: 0.6pt),
+    ..zellen
+  )
+}
 
-Satz:
-  • Eindeutigkeit neutrales Element
-  • linksneutral ist rechtsneutral
-  • Eindeutigkeit inverses
+#skript[
+  Wir legen jetzt die Rechenregeln fest, nach denen wir Strukturen wie die aus @abbRechenbeispiele sortieren. Jede dieser Strukturen besteht aus einer Menge und einer oder zwei Verknüpfungen.
+]
 
-Satz: In Gruppe ist a ∘ x = b Eindeutig lösbar.
-Bemerkung: Jede Zeile/Spalte der Verknüpfungstabelle enthält jedes Element nur einmal. Beispieltabelle für $(ℤ_6,+)$ und $(ℤ_6,⋅)$ oder so.
+#definition[Verknüpfung][
+  Sei $M$ eine Menge. Eine *Verknüpfung* auf $M$ ist eine Funktion $∘ : M × M → M$. Statt $∘(a, b)$ schreiben wir $a ∘ b$.
+]<verknuepfung>
 
-Satz: Die Invertierbaren Elemente eines Monoids bilden eine Gruppe.
-Beispiel: Bijektionen bilden Gruppe.
+#beispiel[
+  Die Addition ist eine Verknüpfung auf $ℕ$, auf $ℤ$ und auf $ℤ_n$. Die Subtraktion ist eine Verknüpfung auf $ℤ$, aber nicht auf $ℕ$, denn $2 - 3 ∉ ℕ$. Die Division ist keine Verknüpfung auf $ℤ$, denn $1 / 2 ∉ ℤ$, und $a / 0$ ist gar nicht definiert. Eine Verknüpfung führt also nie aus der Menge heraus. Man sagt auch: $M$ ist unter $∘$ _abgeschlossen_.
+]
 
-Bemerkung: Multiplikative und additive Schreibweise. Schreibweise $a^k$ für $k ∈ ℤ$.
+#definition[Assoziativ, kommutativ][
+  Sei $∘$ eine Verknüpfung auf $M$. Sie heißt
+  - *assoziativ*, wenn $(a ∘ b) ∘ c = a ∘ (b ∘ c)$ für alle $a, b, c ∈ M$ gilt,
+  - *kommutativ*, wenn $a ∘ b = b ∘ a$ für alle $a, b ∈ M$ gilt.
+]
 
-- Direktes Produkt: Auf $A × B$ verknüpft man komponentenweise.
-  - Produkte von Monoiden, Gruppen und Ringen sind wieder solche (eine Definition für alle Strukturen).
-    - Beispiel: Direktes Produkt (ℝ,+) × (ℝ,+) sind Punkte in der kartesischen Ebene mit Vektorrechnung
-    - Weiteres Beispiel?
-  - Produkte von Körpern sind keine Körper: $(1,0) ⋅ (0,1) = (0,0)$ (siehe Nullteiler).
+#bemerkung[
+  Ist $∘$ assoziativ, so hängt der Wert von $a_1 ∘ a_2 ∘ … ∘ a_k$ nicht davon ab, wie man Klammern setzt. Man lässt die Klammern deshalb weg. Die Reihenfolge der $a_i$ darf man aber nur dann ändern, wenn $∘$ auch kommutativ ist.
+]
+
+#definition[Neutrales Element][
+  Sei $∘$ eine Verknüpfung auf $M$. Ein Element $e ∈ M$ heißt
+  - *linksneutral*, wenn $e ∘ a = a$ für alle $a ∈ M$ gilt,
+  - *rechtsneutral*, wenn $a ∘ e = a$ für alle $a ∈ M$ gilt,
+  - *neutral*, wenn es links- und rechtsneutral ist.
+]<neutralesElement>
+
+#beispiel[
+  - $0$ ist neutral bezüglich $+$ auf $ℤ$, und $1$ ist neutral bezüglich $⋅$ auf $ℤ$.
+  - $∅$ ist neutral bezüglich $∪$ auf $2^U$, denn $∅ ∪ X = X = X ∪ ∅$ für alle $X ⊆ U$.
+  - $id_A$ ist neutral bezüglich $∘$ auf $A^A$, denn $id_A ∘ f = f = f ∘ id_A$ für alle $f: A → A$.
+  - $0$ ist rechtsneutral bezüglich $-$ auf $ℤ$, denn $a - 0 = a$. Aber $0$ ist nicht linksneutral, denn $0 - 1 ≠ 1$.
+]
+
+#satz[Eindeutigkeit des neutralen Elements][
+  Sei $∘$ eine Verknüpfung auf $M$. Ist $e$ linksneutral und $e'$ rechtsneutral, so gilt $e = e'$. Insbesondere gibt es höchstens ein neutrales Element.
+]<neutralEindeutig>
+
+#beweis[
+  Weil $e'$ rechtsneutral ist, gilt $e ∘ e' = e$. Weil $e$ linksneutral ist, gilt $e ∘ e' = e'$. Also ist $e = e'$. Sind $e$ und $e'$ beide neutral, so ist insbesondere $e$ linksneutral und $e'$ rechtsneutral, also $e = e'$.
+]
+
+#definition[Inverses Element][
+  Sei $∘$ eine Verknüpfung auf $M$ mit neutralem Element $e$ und sei $a ∈ M$. Ein Element $b ∈ M$ heißt *invers* zu $a$, wenn $a ∘ b = e$ und $b ∘ a = e$ gilt. Gibt es ein solches $b$, so heißt $a$ *invertierbar*.
+]<inversesElement>
+
+#beispiel[
+  - Bezüglich $+$ auf $ℤ$ ist $-a$ invers zu $a$.
+  - Bezüglich $⋅$ auf $ℤ$ sind nur $1$ und $-1$ invertierbar. Bezüglich $⋅$ auf $ℚ$ ist jedes $a ≠ 0$ invertierbar, mit Inversem $1 / a$.
+  - Bezüglich $⋅$ auf $ℤ_n$ ist $[a]$ genau dann invertierbar, wenn $"ggT"(n, a) = 1$ gilt (@inversModN).
+  - Bezüglich $∘$ auf $A^A$ ist $f$ genau dann invertierbar, wenn $f$ bijektiv ist. Das Inverse ist dann die Umkehrfunktion $f^(-1)$ (@umkehrfunktion, @bijektion-durch-umkehrung). Wir schreiben $"Bij"(A)$ für die Menge der Bijektionen $A → A$.
+]
+
+#satz[Eindeutigkeit des Inversen][
+  Sei $∘$ eine assoziative Verknüpfung auf $M$ mit neutralem Element $e$. Dann hat jedes $a ∈ M$ höchstens ein Inverses. Ist $a$ invertierbar, so bezeichnen wir sein Inverses mit $a^(-1)$.
+]<inversEindeutig>
+
+#beweis[
+  Seien $b$ und $c$ invers zu $a$. Dann gilt
+  $ b = b ∘ e = b ∘ (a ∘ c) = (b ∘ a) ∘ c = e ∘ c = c. qedhere $
+]
+
+#definition[Distributivität][
+  Seien $+$ und $⋅$ Verknüpfungen auf $M$. Dabei bindet $⋅$ wie gewohnt stärker als $+$. Die Verknüpfung $⋅$ heißt *distributiv* über $+$, wenn für alle $a, b, c ∈ M$ gilt:
+  $ a ⋅ (b + c) = a ⋅ b + a ⋅ c quad "und" quad (a + b) ⋅ c = a ⋅ c + b ⋅ c. $
+  Ist $⋅$ kommutativ, so folgt die zweite Gleichung aus der ersten.
+]<distributivitaet>
+
+#definition[Algebraische Strukturen][
+  Eine Menge $M$ mit einer Verknüpfung $∘$ heißt *Magma*, *Halbgruppe*, *Monoid*, *Gruppe* oder *abelsche Gruppe*, wenn $(M, ∘)$ die in der folgenden Tabelle angehakten Eigenschaften hat. Eine Menge $R$ mit zwei Verknüpfungen $+$ und $⋅$ heißt *Ring* oder *Körper*, wenn $(R, +, ⋅)$ die angehakten Eigenschaften hat.
+  #align(center, strukturTabelle([*Struktur*],
+    ([Magma], "____|____|_"),
+    ([Halbgruppe], "✓___|____|_"),
+    ([Monoid], "✓✓__|____|_"),
+    ([Gruppe], "✓✓✓_|____|_"),
+    ([abelsche Gruppe], "✓✓✓✓|____|_"),
+    none,
+    ([Ring], "✓✓✓✓|✓✓__|✓"),
+    ([Körper], "✓✓✓✓|✓✓✓✓|✓"),
+  ))
+  Die Spalten bedeuten: Die Verknüpfung ist assoziativ; es gibt ein neutrales Element; jedes Element ist invertierbar; die Verknüpfung ist kommutativ; $⋅$ ist distributiv über $+$. Dabei bezeichnet $0$ das neutrale Element von $+$ und $1$ das neutrale Element von $⋅$. Bezüglich $⋅$ wird nur für $a ≠ 0$ ein Inverses verlangt. Bei einem Körper fordert man zusätzlich $0 ≠ 1$.
+]<algStrukturen>
+
+#bemerkung[
+  - Ein Ring ist also eine abelsche Gruppe $(R, +)$ zusammen mit einem Monoid $(R, ⋅)$, die durch das Distributivgesetz verbunden sind.
+  - Ist $⋅$ kommutativ, spricht man von einem *kommutativen Ring*. Ebenso spricht man von kommutativen Halbgruppen und Monoiden.
+  - Viele Autoren verlangen von einem Ring kein neutrales Element bezüglich $⋅$. Bei uns hat jeder Ring eine $1$.
+  - Es heißt _das_ Monoid. Abelsche Gruppen sind nach dem norwegischen Mathematiker Niels Henrik Abel benannt.
+]
+
+#abbildung(caption: [Beispiele für algebraische Strukturen. Ein Strich bedeutet, dass es kein neutrales Element gibt und die Frage nach Inversen deshalb keinen Sinn ergibt.])[
+  #strukturTabelle([*Beispiel*], also: [*also*],
+    ([$(2^U, ∪)$], "✓✓✗✓|____|_", [Monoid]),
+    ([`float` mit `+`], "✗✓✗✓|____|_", [Magma]),
+    ([$(ℤ, -)$], "✗✗–✗|____|_", [Magma]),
+    ([$(ℕ, max)$], "✓✓✗✓|____|_", [Monoid]),
+    ([$(ℕ, min)$], "✓✗–✓|____|_", [Halbgruppe]),
+    ([$(ℕ ∪ {∞}, min)$], "✓✓✗✓|____|_", [Monoid]),
+    ([$(ℤ, +)$], "✓✓✓✓|____|_", [abelsche Gruppe]),
+    ([$(A^A, ∘)$], "✓✓✗✗|____|_", [Monoid]),
+    ([$("Bij"(A), ∘)$], "✓✓✓✗|____|_", [Gruppe]),
+    ([Strings mit `+`], "✓✓✗✗|____|_", [Monoid]),
+    ([Zauberwürfel], "✓✓✓✗|____|_", [Gruppe]),
+    none,
+    ([$(ℕ, +, ⋅)$], "✓✓✗✓|✓✓✗✓|✓", [kein Ring]),
+    ([$(ℤ, +, ⋅)$], "✓✓✓✓|✓✓✗✓|✓", [Ring]),
+    ([$(ℤ_6, +, ⋅)$], "✓✓✓✓|✓✓✗✓|✓", [Ring]),
+    ([`int8` mit `+`, `*`], "✓✓✓✓|✓✓✗✓|✓", [Ring]),
+    ([$(ℤ_7, +, ⋅)$], "✓✓✓✓|✓✓✓✓|✓", [Körper]),
+    ([$(ℝ, +, ⋅)$], "✓✓✓✓|✓✓✓✓|✓", [Körper]),
+  )
+]<abbStrukturBeispiele>
+
+#bemerkung[Zu @abbStrukturBeispiele][
+  - Bei $(2^U, ∪)$ sei $U ≠ ∅$. Aus $X ∪ Y = ∅$ folgt $X = Y = ∅$, also ist nur $∅$ invertierbar.
+  - Bei `float` fehlt die Assoziativität (@abbRechenbeispiele). Inverse fehlen wegen Sonderwerten wie `inf` (unendlich): Für jedes endliche `x` ist `inf + x == inf`, und `inf + -inf` ergibt `nan` („not a number“).
+  - Bei $(ℤ, -)$ ist $0$ nur rechtsneutral.
+  - Ein neutrales Element $e$ bezüglich $min$ müsste $min(e, a) = a$ für alle $a ∈ ℕ$ erfüllen, also mindestens so groß sein wie jede natürliche Zahl. Ein solches Element gibt es erst, wenn man $∞$ hinzunimmt.
+  - Die Kreuze bei $A^A$ gelten für $|A| ≥ 2$, das Kreuz bei der Kommutativität von $"Bij"(A)$ für $|A| ≥ 3$.
+  - Bei Strings ist `+` die Verkettung, und das neutrale Element ist der leere String `""`. Die Menge aller Strings über einem Alphabet mit der Verkettung heißt *freies Monoid* über diesem Alphabet.
+  - Beim Zauberwürfel sind die Elemente die Zugfolgen, wobei zwei Zugfolgen als gleich gelten, wenn sie dieselbe Wirkung haben. Die Verknüpfung ist das Hintereinanderausführen. Jede Zugfolge lässt sich rückgängig machen, aber die Reihenfolge spielt eine Rolle.
+  - $(ℕ, +, ⋅)$ fehlen zum Ring nur die Inversen bezüglich $+$. Diese Lücke schließen die ganzen Zahlen.
+  - In $ℤ_6$ ist $[2]$ wegen $"ggT"(6, 2) = 2$ nicht invertierbar (@inversModN), in $ℤ_7$ ist jedes $[a] ≠ [0]$ invertierbar. Allgemein ist $ℤ_n$ genau dann ein Körper, wenn $n$ eine Primzahl ist. Darauf kommen wir bei Ringen und Körpern zurück.
+  - `int8` rechnet modulo $2^8 = 256$. Es ist also im Wesentlichen $ℤ_256$, nur mit den Repräsentanten $-128, …, 127$ statt $0, …, 255$.
+]
+
+#satz[Gleichungen in Gruppen][
+  Sei $(G, ∘)$ eine Gruppe und seien $a, b ∈ G$. Dann hat die Gleichung $a ∘ x = b$ genau eine Lösung $x ∈ G$, nämlich $x = a^(-1) ∘ b$. Ebenso hat $x ∘ a = b$ genau eine Lösung, nämlich $x = b ∘ a^(-1)$.
+]<gleichungGruppe>
+
+#beweis[
+  Sei $e$ das neutrale Element. Dann ist $x := a^(-1) ∘ b$ eine Lösung, denn
+  $ a ∘ (a^(-1) ∘ b) = (a ∘ a^(-1)) ∘ b = e ∘ b = b. $
+  Ist umgekehrt $x$ eine Lösung, so gilt
+  $ x = e ∘ x = (a^(-1) ∘ a) ∘ x = a^(-1) ∘ (a ∘ x) = a^(-1) ∘ b. $
+  Die Gleichung $x ∘ a = b$ behandelt man genauso.
+]
+
+#skript[
+  Diesen Satz haben wir einmal bewiesen und können ihn nun in jeder Gruppe verwenden, ob in $(ℤ, +)$, in $("Bij"(A), ∘)$ oder beim Zauberwürfel.
+]
+
+#bemerkung[Verknüpfungstafeln][
+  Ist $M$ endlich, so kann man eine Verknüpfung $∘$ als Tabelle angeben: In Zeile $a$ und Spalte $b$ steht $a ∘ b$. Ist $(M, ∘)$ eine Gruppe, so kommt nach @gleichungGruppe in jeder Zeile und in jeder Spalte jedes Element genau einmal vor, ähnlich wie beim Sudoku. @abbTafeln zeigt das für $(ℤ_6, +)$. Die Tafel von $(ℤ_6, ⋅)$ enthält dagegen Wiederholungen, also ist $(ℤ_6, ⋅)$ keine Gruppe.
+]
+
+#let tafel(op, f, hervor: ()) = table(
+  columns: 7,
+  align: center,
+  inset: 4pt,
+  stroke: (x, y) => (left: if x == 1 { 0.4pt }, top: if y == 1 { 0.4pt }),
+  fill: (x, y) => if y > 0 and (y - 1) in hervor { luma(90%) },
+  op, ..range(6).map(b => [#b]),
+  ..range(6).map(a => ([#a],) + range(6).map(b => [#f(a, b)])).flatten(),
+)
+
+#abbildung(caption: [Die Verknüpfungstafeln von $(ℤ_6, +)$ und $(ℤ_6, ⋅)$. Wir schreiben kurz $k$ statt $[k]$. Rechts sind die Zeilen der invertierbaren Elemente $1$ und $5$ hervorgehoben.])[
+  #grid(columns: 2, column-gutter: 3em,
+    tafel([$+$], (a, b) => calc.rem(a + b, 6)),
+    tafel([$⋅$], (a, b) => calc.rem(a * b, 6), hervor: (1, 5)),
+  )
+]<abbTafeln>
+
+#satz[Invertierbare Elemente][
+  Sei $(M, ∘)$ ein Monoid und sei $M^*$ die Menge der invertierbaren Elemente von $M$. Dann ist $(M^*, ∘)$ eine Gruppe. Für alle $a, b ∈ M^*$ gilt dabei $(a ∘ b)^(-1) = b^(-1) ∘ a^(-1)$.
+]<invertierbareGruppe>
+
+#beweis[
+  Sei $e$ das neutrale Element von $M$.
+  - _$∘$ ist eine Verknüpfung auf $M^*$._ Seien $a, b ∈ M^*$. Dann gilt
+    $ (a ∘ b) ∘ (b^(-1) ∘ a^(-1)) = a ∘ (b ∘ b^(-1)) ∘ a^(-1) = a ∘ e ∘ a^(-1) = a ∘ a^(-1) = e $
+    und ebenso $(b^(-1) ∘ a^(-1)) ∘ (a ∘ b) = e$. Also ist $a ∘ b$ invertierbar mit Inversem $b^(-1) ∘ a^(-1)$.
+  - _Assoziativität._ Sie gilt in $M$, also erst recht in $M^*$.
+  - _Neutrales Element._ Wegen $e ∘ e = e$ ist $e$ invertierbar, also $e ∈ M^*$.
+  - _Inverse._ Ist $a ∈ M^*$, so ist $a$ invers zu $a^(-1)$. Also ist auch $a^(-1) ∈ M^*$.#qedhere
+]
+
+#beispiel[
+  - In $(A^A, ∘)$ sind die invertierbaren Elemente genau die Bijektionen. Also ist $("Bij"(A), ∘)$ eine Gruppe. Sie heißt *symmetrische Gruppe* von $A$.
+  - In $(ℤ_6, ⋅)$ sind genau $[1]$ und $[5]$ invertierbar. Also ist $({[1], [5]}, ⋅)$ eine Gruppe (siehe @abbTafeln).
+]
+
+#bemerkung[
+  Die Formel $(a ∘ b)^(-1) = b^(-1) ∘ a^(-1)$ kennt man aus dem Alltag: Wer erst Socken und dann Schuhe anzieht, muss zuerst die Schuhe und dann die Socken ausziehen.
+]
+
+#bemerkung[Multiplikative und additive Schreibweise][
+  Oft schreibt man $⋅$ statt $∘$ oder lässt das Zeichen ganz weg: $a b$ statt $a ⋅ b$. Das neutrale Element heißt dann $1$ und das Inverse $a^(-1)$. Für $k ∈ ℕ$ setzt man
+  $ a^k := underbrace(a ⋅ a ⋅ … ⋅ a, k "Faktoren"), quad a^0 := 1, $
+  und in Gruppen zusätzlich $a^(-k) := (a^(-1))^k$. Bei kommutativen Verknüpfungen verwendet man oft die additive Schreibweise: $a + b$, neutrales Element $0$, Inverses $-a$ und $k a := a + … + a$ statt $a^k$.
+  Man kann zeigen, dass die Potenzgesetze $a^(m+n) = a^m a^n$ und $(a^m)^n = a^(m n)$ für alle $m, n ∈ ℕ$ gelten, in Gruppen sogar für alle $m, n ∈ ℤ$. Die Regel $(a b)^k = a^k b^k$ gilt dagegen im Allgemeinen nur, wenn die Verknüpfung kommutativ ist.
+]
+
+#definition[Direktes Produkt][
+  Seien $∘_A$ eine Verknüpfung auf $A$ und $∘_B$ eine Verknüpfung auf $B$. Auf $A × B$ definieren wir die Verknüpfung $∘$ komponentenweise:
+  $ (a, b) ∘ (a', b') := (a ∘_A a', b ∘_B b'). $
+  Bei zwei Verknüpfungen $+$ und $⋅$ verfährt man mit beiden so, bei mehr als zwei Faktoren analog.
+]<direktesProdukt>
+
+#satz[
+  Sind $A$ und $B$ beide Halbgruppen, Monoide, Gruppen, abelsche Gruppen oder Ringe, so ist auch $A × B$ eine solche Struktur.
+]<produktStrukturen>
+
+#beweis[
+  Jede Eigenschaft überträgt sich komponentenweise. Zum Beispiel gilt für die Assoziativität
+  $ ((a, b) ∘ (a', b')) ∘ (a'', b'') &= ((a ∘_A a') ∘_A a'', (b ∘_B b') ∘_B b'') \
+    &= (a ∘_A (a' ∘_A a''), b ∘_B (b' ∘_B b'')) \
+    &= (a, b) ∘ ((a', b') ∘ (a'', b'')). $
+  Sind $e_A$ und $e_B$ neutral, so ist $(e_A, e_B)$ neutral. Ist $a^(-1)$ invers zu $a$ und $b^(-1)$ invers zu $b$, so ist $(a^(-1), b^(-1))$ invers zu $(a, b)$. Kommutativität und Distributivität rechnet man genauso nach.
+]
+
+#skript[
+  Ein einziger Beweis erledigt hier fünf Arten von Strukturen auf einmal.
+]
+
+#beispiel[
+  - $(ℝ, +) × (ℝ, +)$ ist die Ebene mit der Vektoraddition, zum Beispiel $(1, 2) + (5, -2) = (6, 0)$.
+  - $(ℤ_2)^n = ℤ_2 × … × ℤ_2$ ist die Menge der Bitstrings der Länge $n$. Die Addition ist das bitweise XOR, zum Beispiel $(1, 0, 1, 0) + (0, 1, 1, 0) = (1, 1, 0, 0)$. Jedes Element ist zu sich selbst invers.
+]
+
+#bemerkung[Produkte von Körpern][
+  Für Körper gilt @produktStrukturen nicht. Sind $K$ und $L$ Körper, so ist $K × L$ zwar ein Ring, aber kein Körper: Es gilt $(1, 0) ≠ (0, 0)$, aber $(1, 0)$ ist nicht invertierbar, denn $(1, 0) ⋅ (x, y) = (x, 0) ≠ (1, 1)$ für alle $(x, y)$. Der Grund ist, dass sich die Bedingung „jedes Element $≠ 0$ ist invertierbar“ nicht komponentenweise überträgt. Außerdem gilt $(1, 0) ⋅ (0, 1) = (0, 0)$. Solche Elemente heißen _Nullteiler_, dazu später mehr.
+]
 
 == Untergruppen und Nebenklassen
 
