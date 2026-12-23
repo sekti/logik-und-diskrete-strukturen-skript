@@ -4596,18 +4596,12 @@
 
 #abbildung(slides: 1, caption: [Rechnen mit verschiedenen Objekten. Die Code-Beispiele sind in Python geschrieben. Dabei steht `int8` für ganze Zahlen, die in 8 Bit gespeichert werden (etwa `numpy.int8`), und `float` für Gleitkommazahlen mit 64 Bit.])[
   #show raw: set text(size: 0.85em)
-  #show math.equation.where(block: true): set align(left)
   #table(
     columns: (auto, 1fr, auto),
     align: left + horizon,
     table.header[*Objekte*][*Beispiel*][*Auffällig*],
     table.hline(),
     [Vektoren], [$3 ⋅ (1, 2) + (5, -2) = (8, 4)$], [Zahl mal Vektor],
-    [Matrizen],
-      grid(row-gutter: 6pt,
-        $ mat(1, 1; 0, 1) mat(1, 0; 1, 1) = mat(2, 1; 1, 1) $,
-        $ mat(1, 0; 1, 1) mat(1, 1; 0, 1) = mat(1, 1; 1, 2) $),
-      [$A B ≠ B A$],
     [Funktionen \ $ℕ → ℕ$],
       [$f(n) = n²$, $g(n) = 2n$: \
        $f ∘ g = (n ↦ 4n²)$ \
@@ -4690,23 +4684,34 @@
 - Def: Distributivität zweier Operationen
 - Tabellarische Übersicht über
   - Magma, Halbgruppe, Monoid (sächlich), Gruppe, abelsche Gruppe, Ring (mit 1), Körper
-- Beispiele, etwa:
+- Beispiele, tabellarisch.
+  → Jeweils Haken setzen bei den entsprechenden Eigenschaften:
+  → Eine Spalte die sagt was also vorliegt (z.B. Gruppe oder Ring)
+  Mögliche Beispiele (Bemerkungen stehen als Text außerhalb der Tabelle):
   - ∪ auf Mengen
+  - floating point Addition
   - max / min auf ℕ
   - max / min auf ℕ ∪ {∞}
+  - ℤ,+
+  - (ℝ,+,⋅)
   - ⋅/+ auf ℕ₀
   - ∘ für Bijektionen auf A:
       - Für jede Funktion $f: A → B$ gilt $f ∘ id_A = f = id_B ∘ f$.
   - Zahlen Modulo n
   - Freies Monoid (Stringkonkatenation)
-  - irgendwas mit Symmetrien, z.B. das Tetraeder, S₄
-  - Rotationen im Dreidimensionalen Raum.
   - Operationen auf Rubick's Cube.
-- Eindeutigkeit neutrales Element, linksneutral und rechtsneutral
-- Eindeutigkeit inverses
-- Multiplikative und additive Schreibweise. Schreibweise $a^k$ für $k ∈ ℤ$.
+
+Satz:
+  • Eindeutigkeit neutrales Element
+  • linksneutral ist rechtsneutral
+  • Eindeutigkeit inverses
+
+Bemerkung: Multiplikative und additive Schreibweise. Schreibweise $a^k$ für $k ∈ ℤ$.
+
 - Direktes Produkt: Auf $A × B$ verknüpft man komponentenweise.
   - Produkte von Monoiden, Gruppen und Ringen sind wieder solche (eine Definition für alle Strukturen).
+    - Beispiel: Direktes Produkt (ℝ,+) × (ℝ,+) sind Punkte in der kartesischen Ebene mit Vektorrechnung
+    - Weiteres Beispiel?
   - Produkte von Körpern sind keine Körper: $(1,0) ⋅ (0,1) = (0,0)$ (siehe Nullteiler).
 
 == Untergruppen und Nebenklassen
