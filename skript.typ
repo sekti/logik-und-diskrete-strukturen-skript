@@ -4302,8 +4302,8 @@
     &= {[0],[1],…,[n-1]}. qedhere $
 ]
 
-#abbildung(caption: [Die Restklassen modulo $n = 12$ als Strahlen. Die ganzen Zahlen liegen auf einer Spirale, die sich nach innen mit den negativen Zahlen fortsetzt. Jede Zahl liegt auf dem Strahl ihrer Restklasse, zum Beispiel ist $[2] = {…, -10, 2, 14, 26, …}$. Die hervorgehobenen Zahlen greifen wir in @sec:rechnenRestklassen wieder auf.])[
-  #spiralbild()
+#abbildung(caption: [Die Restklassen modulo $n = 12$ als Strahlen. Die ganzen Zahlen liegen auf einer Spirale, die sich nach innen mit den negativen Zahlen fortsetzt. Jede Zahl liegt auf dem Strahl ihrer Restklasse, zum Beispiel ist $[2] = {…, -10, 2, 14, 26, …}$.])[
+  #spiralbild(markiert: (), strahlen: (2,))
 ]<abbSpirale>
 
 #abbildung(slides: 1, caption: [Verschiedene Schreibweisen für dieselbe Aussage über $x, y ∈ ℤ$ und $n ∈ ℕ⁺$.])[
@@ -4615,46 +4615,38 @@ Es gibt verschiedene Sichtweisen auf die Modulorechnung. Zwei davon haben wir sc
   / Spirale.: Wir rechnen mit Zahlen aus $ℤ$, aber Ergebnisse vergleichen wir mit $≡_n$ statt mit $=$.
   / Strahlen.: Wir rechnen mit den Restklassen $[0]$, $[1]$, $…$, $[n-1]$ anstatt mit einzelnen Vertretern. Dafür müssen wir aber noch definieren, was zum Beispiel $[1]+[3]$ bedeuten soll.
 
-Todo:
-  Zwei Kopien des Spiralbilds des letzten Kapitels.
-  Die Kopie in Kapitel 9: Darstellung der Restklasse [2] als ein Strahl.
-  Die Kopie hier:
-    • Ein gebogener Streifen markiert die Zahlen 0,…,11 in Rot. In der Uhrsichtweise gibt es nur diese Zahlen.
-    • Für die Spiralsichtweise nichts weiter markiert, es gibt ja einfach alle Zahlen.
-    • Für die Strahlensichtweise sind drei Strahlen markiert, nämlich [11], [2] und [1], es gilt schließlich [11]+[2]=[1].
+#abbildung(caption: [Drei Sichtweisen auf die Modulorechnung für $n = 12$. Die Uhr kennt nur die rot unterlegten Zahlen $0, …, 11$. Die Spirale enthält alle ganzen Zahlen, etwa $14 + 23 = 37$. Bei den Strahlen rechnet man mit ganzen Restklassen: $[2] + [11] = [1]$.])[
+  #spiralbild(strahlen: (11, 2, 1), streifen: (0, 11))
+]<abbSichtweisen>
 
 
 #definition[Rechnen mit Restklassen][
-  Sei $n ∈ ℕ⁺$. Für $x, y ∈ ℤ$ setzen wir
-  $ [x] + [y] := [x + y], quad [x] - [y] := [x - y], quad [x] ⋅ [y] := [x ⋅ y]. $
+  Sei $n ∈ ℕ⁺$. Für $[x],[y] ∈ quot(ℤ,≡_n)$ definieren wir:
+  $ [x] + [y] := [x + y], quad -[x] := [-x] quad [x] - [y] := [x - y], quad [x] ⋅ [y] := [x ⋅ y]. $
 ]<restklassenOperationen>
 
-#skript[
-  Man verrechnet also zwei Restklassen, indem man aus jeder einen beliebigen Repräsentanten wählt, mit diesen rechnet und die Restklasse des Ergebnisses nimmt. In @abbSpirale gilt zum Beispiel $[2] + [11] = [14 + 23] = [37] = [1]$. Dass dabei unabhängig von der Wahl der Repräsentanten stets derselbe Strahl herauskommt, ist nicht selbstverständlich:
-]
-
-#beispiel[Eine Vorschrift, die nicht funktioniert][
-  Sei $n = 12$. Wir versuchen, eine Funktion auf den Restklassen durch $[x] ↦ ⌊x/3⌋$ zu definieren. Dann müsste $[3] ↦ 1$ und $[15] ↦ 5$ gelten. Wegen $3 ≡_12 15$ ist aber $[3] = [15]$. Das Ergebnis hängt also von der Wahl des Repräsentanten ab, und die Vorschrift definiert keine Funktion.
-]
-
-#definition[Wohldefiniertheit][
-  Eine Definition heißt *wohldefiniert*, wenn sie jedem Argument genau einen Wert zuordnet. Bei Definitionen über Repräsentanten heißt das: Das Ergebnis hängt nicht von der Wahl der Repräsentanten ab.
-]<wohldefiniert>
-
-#bemerkung[
-  Das Wort ist uns schon bei der Mächtigkeit endlicher Mengen begegnet (siehe die Bemerkung nach @endlicheMenge). Dort war zu prüfen, dass die Zahl $|A|$ eindeutig bestimmt ist.
-]
-
-#satz[
-  Die Addition, Subtraktion und Multiplikation aus @restklassenOperationen sind wohldefiniert.
-]<rechnenWohldefiniert>
-
-#beweis[
-  Seien $x, x', y, y' ∈ ℤ$ mit $[x] = [x']$ und $[y] = [y']$, also $x ≡_n x'$ und $y ≡_n y'$. Nach @zwischenergebnisse gilt $x ⋅ y ≡_n x' ⋅ y'$, also $[x ⋅ y] = [x' ⋅ y']$. Ebenso für $+$ und $-$.
+#beobachtung[Die Operationen sind wohldefiniert][
+  Wir schauen die Operation „$+$“ nochmal genauer an. Die Summe $K = K₁ + K₂$ zweier Restklassen $K₁,K₂ ∈ quot(ℤ,≡_n)$ wird wie folgt bestimmt
+  + Wähle einen Repräsentanten $x ∈ K₁$ beliebig.
+  + Wähle einen Repräsentanten $y ∈ K₂$ beliebig.
+  + Berechne $z := x+y$ in $ℤ$.
+  + Bilde die Klasse $K := [z]$ bezüglich $≡_n$.
+  Potentiell problematisch ist hier „wähle … beliebig“. Wenn das Ergebnis $K$ abhängig von der getroffenen Wahl verschieden ausfallen kann, wäre $K$ nicht _wohldefiniert_#footnote[Das Wort ist uns in @endlicheMenge schon mal begegnet.]. Tatsächlich beeinflusst die Wahl aber nur das Zwischenergebnis $z$, nicht das Endergebnis $K$ (siehe @zwischenergebnisse).
 ]
 
 #notation[$ℤ_n$][
-  Die Menge $quot(ℤ, ≡_n)$ mit Addition, Subtraktion und Multiplikation bezeichnet man mit $ℤ_n$.
+  Die Menge $quot(ℤ, ≡_n)$ ausgestattet mit den Operationen aus @restklassenOperationen bezeichnet man mit $ℤ_n$.
+]
+
+#uebung[
+  Beantworten Sie folgende Verständnisfragen.
+  + Wieviele Elemente hat $ℤ_n$?
+  + Seien $a,b,c ∈ ℤ_n$. Wie schreibt man auf, dass $a$ und $b$ sich zu $c$ summieren?
+]
+
+#loesung[
+  + Genau $n$ Elemente, nämlich $[0]$, $[1]$, … , $[n-1]$.
+  + $a+b = c$. Hierbei kommt „$+$“ aus @restklassenOperationen und „$=$“ ist die Gleichheit von Mengen.
 ]
 
 == Übersicht Algebraische Strukturen

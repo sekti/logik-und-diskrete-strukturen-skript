@@ -29,10 +29,12 @@
 // modulo n auf Strahlen. Außen wächst der Radius pro Umlauf um `abstand`, nach innen
 // schrumpft er pro Umlauf um den Faktor `faktor`, sodass die negativen Zahlen
 // unendlich oft um den Mittelpunkt kreisen. Hervorgehoben werden die Zahlen in
-// `markiert` und die Strahlen ihrer Restklassen. Bei `gedreht: true` zeigt die
+// `markiert` und die Strahlen der Restklassen in `strahlen` (bei `auto` die
+// Restklassen der markierten Zahlen). Ist `streifen` ein Paar (a, b), so markiert ein
+// roter Streifen entlang der Spirale die Zahlen a, …, b. Bei `gedreht: true` zeigt die
 // Oberkante jeder Zahl nach außen.
-#let spiralbild(n: 12, bis: 47, markiert: (14, 23, 37), abstand: 0.85, faktor: auto,
-  rnull: 1.6, schrift: 10pt, gedreht: true) = canvas(length: 1cm, {
+#let spiralbild(n: 12, bis: 47, markiert: (14, 23, 37), strahlen: auto, streifen: none,
+  abstand: 0.85, faktor: auto, rnull: 1.6, schrift: 10pt, gedreht: true) = canvas(length: 1cm, {
   import draw: *
   let faktor = if faktor == auto { if gedreht { 1.45 } else { 1.7 } } else { faktor }
   // Radius als geglättetes Maximum von 0 und einer Geraden („softplus“):
@@ -54,7 +56,8 @@
   let zahl(k) = if k < 0 [−#(-k)] else [#k]
   let rmax = radius(bis) + 0.4
   let farbe = rgb("#3060c0")
-  let markierteKlassen = markiert.map(k => calc.rem-euclid(k, n))
+  let markierteKlassen = if strahlen == auto { markiert } else { strahlen }
+    .map(k => calc.rem-euclid(k, n))
 
   // Gezeichnete Zahlen mit Schriftgröße (in cm) und den Lücken (in cm), die Spirale
   // und Strahl für sie lassen: halbe Breite entlang der Spirale, halbe Höhe radial.
@@ -104,6 +107,14 @@
   for (a, e) in stuecke.filter(((a, e)) => e > a) {
     let ts = (a,) + range(calc.ceil(a * 8), calc.floor(e * 8) + 1).map(i => i / 8) + (e,)
     line(..ts.map(punkt), stroke: 0.5pt + luma(60%))
+  }
+
+  // Streifen entlang der Spirale, durchscheinend über Strahlen und Spirale
+  if streifen != none {
+    let (a, b) = streifen
+    let ts = range(calc.floor((a - 0.45) * 8), calc.ceil((b + 0.45) * 8) + 1).map(i => i / 8)
+    line(..ts.map(punkt), stroke: (thickness: 2.2 * halbeHoehe(a, groesse(a) / 1cm) * 1cm,
+      paint: rgb("#d03030").transparentize(70%), cap: "round", join: "round"))
   }
 
   // Zahlen
