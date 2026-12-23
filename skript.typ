@@ -4681,30 +4681,39 @@
   - kommutativ
 - Def: neutrales Element
 - Def: inverses Element
-- Def: Distributivität zweier Operationen
+- Def: Distributivität zweier Operationen (beidseitig definieren)
 - Tabellarische Übersicht über
   - Magma, Halbgruppe, Monoid (sächlich), Gruppe, abelsche Gruppe, Ring (mit 1), Körper
+  - Die Tabelle soll als Definition dienen, keine separaten Definitionen für jede Einzelstruktur,.
 - Beispiele, tabellarisch.
   → Jeweils Haken setzen bei den entsprechenden Eigenschaften:
   → Eine Spalte die sagt was also vorliegt (z.B. Gruppe oder Ring)
   Mögliche Beispiele (Bemerkungen stehen als Text außerhalb der Tabelle):
   - ∪ auf Mengen
   - floating point Addition
+  - (ℤ,-)
   - max / min auf ℕ
   - max / min auf ℕ ∪ {∞}
   - ℤ,+
   - (ℝ,+,⋅)
   - ⋅/+ auf ℕ₀
-  - ∘ für Bijektionen auf A:
-      - Für jede Funktion $f: A → B$ gilt $f ∘ id_A = f = id_B ∘ f$.
+  - A^A mit ∘
+  - Bijektionen A^A mit ∘
   - Zahlen Modulo n
-  - Freies Monoid (Stringkonkatenation)
-  - Operationen auf Rubick's Cube.
+  - Addition auf int8
+  - Strings mit Konkatenation (in der Bemerkung: *Freies Monoid* sagen)
+  - Operationen auf Rubik's Cube (als Ausblick; Tabelle ausfüllen, aber Erklärung ungenau).
 
 Satz:
   • Eindeutigkeit neutrales Element
   • linksneutral ist rechtsneutral
   • Eindeutigkeit inverses
+
+Satz: In Gruppe ist a ∘ x = b Eindeutig lösbar.
+Bemerkung: Jede Zeile/Spalte der Verknüpfungstabelle enthält jedes Element nur einmal. Beispieltabelle für $(ℤ_6,+)$ und $(ℤ_6,⋅)$ oder so.
+
+Satz: Die Invertierbaren Elemente eines Monoids bilden eine Gruppe.
+Beispiel: Bijektionen bilden Gruppe.
 
 Bemerkung: Multiplikative und additive Schreibweise. Schreibweise $a^k$ für $k ∈ ℤ$.
 
@@ -4737,17 +4746,17 @@ Bemerkung: Multiplikative und additive Schreibweise. Schreibweise $a^k$ für $k 
 - [siehe Manfreds Notizen]
 - Beispiele
   - Definition Nullteiler.
-    - Beispiel: $ℤ/2ℤ × ℤ/2ℤ$ und $ℤ/6ℤ$ ($2 ⋅ 3 = 0$).
+    - Beispiel: $ℤ_2 × ℤ_2$ und $ℤ_6$ ($2 ⋅ 3 = 0$).
   - Ring: (ℤ,+,⋅) (nicht ℕ)
-  - ℤ/nℤ ist Ring.
+  - $ℤ_n$ ist Ring.
   - Körper: ℚ, ℝ, ℂ
-  - Körper: $ℤ/2ℤ$, also ${0,1}$ mit $1 + 1 = 0$
-  - Matrizenring.
-  - Polynomring
+  - Körper: $ℤ_2$, also ${0,1}$ mit $1 + 1 = 0$
+  - Ausblick: Matrizenring.
+  - Ausblick: Polynomring. Definition der Menge der Polynome und Beispiel für eine Addition und Multiplikation.
 - Definition Einheitengruppe $R^*$.
   - Beispiel: $ℤ^* = ({-1,1},⋅)$.
-- Satz: $(ℤ/n ℤ)^*= {k + n ℤ | "ggT"(n,k) = 1}$
-  - Korollar: $ℤ/(p ℤ)$ ist Körper genau dann, wenn $p$ prim ist.
+- Satz: $(ℤ_n)^*= {k + n ℤ | "ggT"(n,k) = 1}$
+  - Korollar: $ℤ_p$ ist Körper genau dann, wenn $p$ prim ist.
   - Bemerkung: Inverse modulo $n$ berechnet man mit dem erweiterten Euklidischen Algorithmus.
 - Satz (Kleiner Satz von Fermat). Für Primzahl p und a ∈ ℤ gilt a^p ≡ a mod p
   - Beweis mit dem Satz von Lagrange: „Element hoch Gruppenordnung ist 1“. Das liefert $a^(p-1) ≡ 1$ für $p ∤ a$. Der Fall $p | a$ ist separat (aber trivial).
